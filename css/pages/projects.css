@@ -34,12 +34,34 @@
   background-color: var(--color-accent-soft);
 }
 
+/* Shown when a project has no screenshot yet: big first letter on teal */
+.project-card__image--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-accent-soft), #c9e3e3);
+  color: var(--color-accent);
+  font-size: 4rem;
+  font-weight: 700;
+}
+
 .project-card__body {
   display: flex;
   flex-direction: column;
   flex: 1;                           /* cards in one row get equal height */
   gap: var(--space-3);
   padding: var(--space-6);
+}
+
+/* Small line above the title: "Course project · 2026" */
+.project-card__context {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.project-card__title {
+  font-size: var(--font-size-lg);  /* smaller than a normal h2 */
 }
 
 .project-card__description {
@@ -68,4 +90,10 @@
   margin-top: auto;                  /* pushes links to the bottom of the card */
   padding-top: var(--space-3);
   font-weight: 600;
+}
+
+/* Message when the project list is empty */
+.project-grid__empty {
+  grid-column: 1 / -1;               /* spans the full width of the grid */
+  color: var(--color-text-muted);
 }

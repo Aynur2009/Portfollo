@@ -163,3 +163,16 @@ All personal text on the site (introduction, background, project descriptions) i
 - Remaining small task: put the real repository URL into `repoUrl` in `js/components.js`, so the GitHub icon and button work, then commit and push it.
 
 **Files created or changed:** `docs/ai-chat-log.md`
+
+### 12. Building the Projects page (Phase 6)
+
+**My question:**
+> I updated the link and pushed, now let's build the projects page
+
+**AI answer (summary):**
+- Fixed a small mistake in `js/components.js`: the text `repoUrl: ` had been pasted inside the quotes, which broke the GitHub link.
+- `js/data/projects-data.js` holds only the content: a list called `PROJECTS`, where each project has a title, context (course and year), description, screenshot, tags and links. Three entries with `[PLACEHOLDERS]` for me to fill in; the first is this portfolio.
+- `js/projects.js` holds only the logic: small functions build each part of a card (image, tags, links) and `renderProjects()` puts all cards on the page. Projects without a screenshot get a teal box with the first letter; links appear only if a URL is filled in; an empty list shows "Projects are coming soon."
+- Tested: 3 columns on desktop, 1 column on a phone.
+
+**Files created or changed:** `js/components.js`, `js/data/projects-data.js`, `js/projects.js`, `css/pages/projects.css`
