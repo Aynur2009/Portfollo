@@ -151,3 +151,15 @@ All personal text on the site (introduction, background, project descriptions) i
 - There are two repositories: the **local** one (already created with `git init`, in the `.git` folder) and the **remote** one on GitHub (not created yet).
 
 **Files created or changed:** `docs/ai-chat-log.md`
+
+### 11. Next steps after creating the GitHub repository
+
+**My question:**
+> I have created the GitHub repository. Could you guide me through the next steps, starting with git init if necessary?
+
+**AI answer (summary):**
+- `git init` was not needed: the folder was already a repository.
+- Checked the state: I had already made the first commit, connected the remote (`origin`, using an SSH address) and pushed. GitHub's `main` had the same commit as my computer, so the upload was complete.
+- Remaining small task: put the real repository URL into `repoUrl` in `js/components.js`, so the GitHub icon and button work, then commit and push it.
+
+**Files created or changed:** `docs/ai-chat-log.md`
