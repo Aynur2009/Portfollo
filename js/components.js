@@ -8,7 +8,7 @@
 // ---------- 1. Site settings: edit these values ----------
 const SITE_CONFIG = {
   name: "[YOUR NAME]",
-  repoUrl: "https://github.com/[YOUR-USERNAME]/[REPO-NAME]",
+  repoUrl: "repoUrl: https://github.com/Aynur2009/Portfollo",
   emails: [
     { label: "University", address: "amammadzada27813@ada.edu.az" },
     { label: "Personal", address: "aynurkin999@gmail.com" },
