@@ -1,0 +1,124 @@
+/* ==========================================================================
+   base.css
+   Design tokens (colors, fonts, sizes) and a small browser reset.
+   Every other CSS file uses the variables defined here, so changing a
+   value in :root updates the whole site.
+   ========================================================================== */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  /* Colors */
+  --color-bg: #f7f6f2;            /* page background: warm off-white */
+  --color-surface: #ffffff;       /* cards, navbar */
+  --color-text: #1d1f23;          /* main text: near-black */
+  --color-text-muted: #5b6270;    /* secondary text */
+  --color-border: #e3e1da;        /* thin lines and outlines */
+  --color-accent: #1f6f78;        /* main brand color: deep teal */
+  --color-accent-dark: #17545b;   /* accent on hover */
+  --color-accent-soft: #e2f0f0;   /* light accent background */
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-lg: 1.25rem;    /* 20px */
+  --font-size-xl: 1.75rem;    /* 28px */
+  --font-size-2xl: clamp(2.25rem, 5vw, 3.5rem); /* grows with screen width */
+  --line-height: 1.65;
+
+  /* Spacing scale: use these instead of random pixel values */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Shapes and effects */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-full: 999px;
+  --shadow-sm: 0 1px 2px rgba(20, 24, 31, 0.06);
+  --shadow-md: 0 6px 20px rgba(20, 24, 31, 0.08);
+  --transition: 180ms ease;
+
+  /* Layout */
+  --max-width: 1080px;
+  --header-height: 64px;
+}
+
+/* ---------- 2. Reset ---------- */
+/* Make width/height include padding and border (much easier to reason about) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove default browser margins */
+body,
+h1, h2, h3, h4,
+p,
+ul, ol,
+figure {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- 3. Global typography ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: var(--font-size-2xl); }
+h2 { font-size: var(--font-size-xl); }
+h3 { font-size: var(--font-size-lg); }
+
+a {
+  color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--color-accent-dark);
+}
+
+/* Visible outline for keyboard users only (not on mouse click) */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Respect users who turned off animations in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

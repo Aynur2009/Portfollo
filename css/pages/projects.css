@@ -1,0 +1,71 @@
+/* ==========================================================================
+   projects.css
+   Styles used only on projects.html: the grid and the project cards.
+   The cards are created by js/projects.js (Phase 6).
+   ========================================================================== */
+
+/* As many 300px+ columns as fit: 3 on desktop, 2 on tablet, 1 on phone */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-8);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;                  /* keeps the image inside rounded corners */
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.project-card__image {
+  width: 100%;
+  aspect-ratio: 16 / 9;              /* all images the same shape */
+  object-fit: cover;
+  background-color: var(--color-accent-soft);
+}
+
+.project-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;                           /* cards in one row get equal height */
+  gap: var(--space-3);
+  padding: var(--space-6);
+}
+
+.project-card__description {
+  color: var(--color-text-muted);
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+}
+
+.project-card__tag {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+}
+
+.project-card__links {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: auto;                  /* pushes links to the bottom of the card */
+  padding-top: var(--space-3);
+  font-weight: 600;
+}

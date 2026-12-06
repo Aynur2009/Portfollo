@@ -1,0 +1,83 @@
+/* ==========================================================================
+   about.css
+   Styles used only on about.html: sections, education timeline, skills.
+   ========================================================================== */
+
+.about-section {
+  margin-bottom: var(--space-12);
+}
+
+/* Section title with a short accent line under it */
+.about-section h2 {
+  margin-bottom: var(--space-6);
+}
+
+.about-section h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: var(--space-3);
+  border-radius: 2px;
+  background-color: var(--color-accent);
+}
+
+/* Normal lists inside sections (certificates, activities) */
+.about-section > ul:not(.timeline):not(.skill-list) {
+  display: grid;
+  gap: var(--space-3);
+  padding-left: var(--space-6);
+}
+
+/* ---------- Education timeline ---------- */
+.timeline {
+  list-style: none;
+  padding: 0;
+  border-left: 2px solid var(--color-border);
+}
+
+.timeline__item {
+  position: relative;
+  padding: 0 0 var(--space-8) var(--space-8);
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+/* The dot on the timeline line */
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: -9px;                        /* centers the 16px dot on the 2px line */
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  border: 3px solid var(--color-accent);
+}
+
+.timeline__meta {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin: var(--space-1) 0 var(--space-2);
+}
+
+/* ---------- Skills as small "chips" ---------- */
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+}
+
+.skill-list li {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+  font-weight: 500;
+  font-size: var(--font-size-sm);
+}

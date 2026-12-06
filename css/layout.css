@@ -1,0 +1,60 @@
+/* ==========================================================================
+   layout.css
+   The overall page frame: how header, main and footer sit on the page,
+   the content width, and shared section spacing.
+   ========================================================================== */
+
+/* Body as a vertical column: header on top, main fills the middle,
+   footer is pushed to the bottom even when the page has little content */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;              /* center horizontally */
+  padding: var(--space-12) var(--space-6);
+}
+
+/* Reusable wrapper with the same width as <main> (used in navbar/footer) */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+/* Page title block used at the top of About and Projects */
+.page-intro {
+  max-width: 680px;
+  margin-bottom: var(--space-12);
+}
+
+.page-intro h1 {
+  margin-bottom: var(--space-4);
+}
+
+.page-intro p {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Responsive ---------- */
+/* Phones: less padding so content gets more of the narrow screen */
+@media (max-width: 600px) {
+  main {
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .container {
+    padding: 0 var(--space-4);
+  }
+
+  .page-intro {
+    margin-bottom: var(--space-8);
+  }
+}

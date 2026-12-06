@@ -1,0 +1,153 @@
+# AI Chat Log
+
+This file records how I used an AI assistant (Claude, in the Claude desktop app) while building this portfolio.
+My questions are copied exactly as I wrote them. The AI's answers are summarized, with a list of the files it created or changed.
+
+All personal text on the site (introduction, background, project descriptions) is written by me, not by the AI.
+
+---
+
+## Session 1 – 2026-12-06
+
+### 1. What are HTML, CSS and JavaScript?
+
+**My question:**
+> I am currently studying at ADA university and I have project which demands my own portfollo site. It will consist of basic HTML, CSS and JavaScript codes. I want you explain me what is html, css and javascript and what they stand for?
+
+**AI answer (summary):**
+- **HTML** = HyperText Markup Language. It describes the *structure* of a page with tags (`<h1>`, `<p>`, `<img>`, `<a>`). It is not a programming language.
+- **CSS** = Cascading Style Sheets. It controls the *look* (colors, fonts, layout). "Cascading" means that when several rules match the same element, they are applied in priority order.
+- **JavaScript** does not stand for anything and is not related to Java. It is a programming language that makes the page *interactive*.
+- The three are kept in separate files and linked from the HTML: CSS in `<head>`, scripts at the end of `<body>`.
+
+### 2. Checking my understanding
+
+**My question:**
+> Okay, this means we use Javascript for adding more functionality and convert our site from static to dynamic? And html for struct our site like skeleton of our body and css for adding more design and color like human skin
+
+**AI answer (summary):**
+- Correct: HTML = skeleton, CSS = skin and clothes, JavaScript = brain and muscles.
+- Difference between **client-side** interactivity (JavaScript running in the browser, which is what this site uses) and **server-side** dynamic sites (a server building pages, often with a database).
+- An HTML/CSS/JS site is still called a "static site" for hosting, so it can be hosted free on GitHub Pages.
+- Rule of thumb: use CSS for looks and simple animations, JavaScript only when logic or user interaction is needed.
+
+### 3. Git, GitHub, `git add` and `git commit`
+
+**My question:**
+> Okay then, now i will understand what we will do. I need build my own portfollo site with using this tools and also git and github. Can you explain what is this terms and why we need to use it and in addition what is doing git commit and git add?
+
+**AI answer (summary):**
+- **Git** is a version control program on my computer that saves snapshots of the project. **GitHub** is a website that stores Git repositories online.
+- Reasons to use them: history, safe undo, backup, free hosting with GitHub Pages, a skill used in industry, and a way to show the instructor how the project was built.
+- Git's three areas: working directory → (`git add`) → staging area → (`git commit`) → repository → (`git push`) → GitHub.
+- Analogy: `git add` = putting items in a box, `git commit` = sealing and labelling the box, `git push` = sending it to the post office.
+- Tips: commit often in small steps, and write messages like commands ("Add footer").
+
+### 4. Planning the site
+
+**My question:**
+> Okay it is clear now for me. We will push our changes to github for control our site version every time and it can help us not confusing where we stoped and if we lose our site's source code we can easily find it in github. But additionaly you need help and explain me how we will start to build our site and explain flowchart also structure of folders and files. I will explain you what this site will have.
+>
+> Firstly, home page with a profile photo and a text summarizing who you are and etc,
+> About Page which is introducing my background, qualifications, conducted activities etc,
+> Project page, here i need to introduce my projects and each sould have description photo and etc
+> Text in website should not be generic AI-written sentences
+>
+> Additionally, it also need to have Navigation bar and Footer
+> Icon which is send you to github repo of this site and Modularized and clean code/repository structure and also README.md file in github repo explainig project
+
+**AI answer (summary):**
+- A **site map** (Home, About, Projects, with a shared navbar, footer and GitHub icon) and a **page load flow** (HTML → CSS → JS).
+- The **folder structure**: `css/` split into base, layout, components and page files; `js/` split into components, nav, projects and a data file; `assets/` for images and icons.
+- Why it is modular: the navbar and footer are written once in `components.js`; project content is kept in a data file apart from the code that draws the cards.
+- A **build plan** in 10 phases (0 = setup … 9 = publish), with a commit after each.
+- The AI uses `[PLACEHOLDERS]` for all personal text, and I write the content myself.
+
+### 5. Starting the project (Phases 0 and 1)
+
+**My question:**
+> I installed Git already and yes i have one github account i will use Vscode.
+>
+> Okay now please start writing first codes and explain me why you started from there and explain the flow
+
+**AI answer (summary):**
+- Started with Git and folders first, so the history starts at version one and every file has a clear place; then HTML, because CSS and JS need elements to exist first.
+- Explained the page pattern: CSS links in `<head>`, empty `<header>`/`<footer>` slots filled by JavaScript, scripts at the end of `<body>`, and why script order matters on the Projects page.
+- Explained the BEM class naming (`hero__photo`, `button--primary`).
+- Left the first commit for me to make with `git add .` and `git commit`.
+
+**Files created:**
+`.gitignore`, `README.md`, `index.html`, `about.html`, `projects.html`, empty files in `css/` and `js/`, and the `assets/` folders.
+
+### 6. Saving this chat
+
+**My question:**
+> I want to add one thing in md file i need to save my chat with ai also.
+
+**AI answer (summary):**
+- Created this file (`docs/ai-chat-log.md`) and linked it from the README.
+
+**Files created or changed:** `docs/ai-chat-log.md`, `README.md`
+
+**My follow-up:**
+> Yes, keep it updated
+
+**AI answer (summary):**
+- The AI will add every new question and a summary of its answer to this file from now on.
+
+### 7. Adding the design (CSS)
+
+**My question:**
+> Okay i saw the skeleton of our site but it looks not so good we need to ad some css codes for make it more pretty. Can you add design codes in css files?
+
+**AI answer (summary):**
+- `base.css` defines **CSS variables** (colors, font sizes, spacing, shadows) in `:root`, plus a small reset. All other files use these variables, so the theme can be changed in one place.
+- `layout.css` makes the body a flex column so the footer stays at the bottom, and limits the content width.
+- `components.css` styles the navbar (sticky, with a hamburger menu on phones), the footer and the buttons. The navbar and footer HTML will be added by JavaScript in Phase 2.
+- Page files: a hero with a round photo on Home, a timeline and skill "chips" on About, a responsive card grid on Projects.
+- Every page has responsive rules (`@media`) for phones and tablets.
+- Added the `site-header` and `site-footer` classes to the three HTML pages.
+
+**Files created or changed:** all files in `css/`, `index.html`, `about.html`, `projects.html`
+
+### 8. Navigation bar and footer (Phase 2)
+
+**My question:**
+> I like the design and the color which you choose. Yes please add navigation bar and footer. In nav bar you need to have buttons like home. Projects, Contact and about. In footer ypu can add my emails personal email and corporotiv email I will sen you them now
+>
+> amammadzada27813@ada.edu.az  this is my corporotiv email
+>
+> aynurkin999@gmail.com and this is my personal email
+
+**AI answer (summary):**
+- `components.js` builds the navbar and footer from a settings object (`SITE_CONFIG`: name, GitHub repo link, emails) and a list of nav links. They are written once and appear on every page.
+- Navbar: Home, About, Projects, Contact and a GitHub icon. "Contact" jumps to the footer, which has the id `contact`.
+- Footer: "Get in touch" with the university and personal emails as `mailto:` links, a "View this site on GitHub" button, and a copyright line whose year updates automatically.
+- `nav.js` highlights the current page (each `<body>` has `data-page="..."`) and runs the phone menu: the hamburger button opens and closes it, turns into an X, and closes on Escape or when a link is clicked.
+- Tested on desktop and phone sizes with a local web server.
+
+**Files created or changed:** `js/components.js`, `js/nav.js`, `css/components.css`, `index.html`, `about.html`, `projects.html`
+
+### 9. Pushing to GitHub myself
+
+**My question:**
+> Okay now i wanna push my changes myself. What first i need to do?
+
+**AI answer (summary):**
+- Checked the repository: all files were staged with `git add .`, but there was no commit and no GitHub remote yet.
+- Steps: (1) make the first commit, (2) create an **empty** repository on github.com (no README, .gitignore or license, to avoid conflicts), (3) connect it with `git remote add origin <url>`, (4) upload with `git push -u origin main`.
+- `origin` is the usual nickname for the GitHub copy; `-u` remembers it, so next time only `git push` is needed.
+- GitHub asks you to sign in through the browser on the first push.
+
+**Files created or changed:** `docs/ai-chat-log.md`
+
+### 10. Does pushing create the repository?
+
+**My question:**
+> I think i dont have any repo yet. I need to push my codes for creating repo, right or not?
+
+**AI answer (summary):**
+- No. `git push` only uploads to a repository that already exists; it can't create one. The empty repository has to be created on github.com first, then you connect to it and push.
+- There are two repositories: the **local** one (already created with `git init`, in the `.git` folder) and the **remote** one on GitHub (not created yet).
+
+**Files created or changed:** `docs/ai-chat-log.md`

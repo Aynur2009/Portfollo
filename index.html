@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of [YOUR NAME], student at ADA University.">
+  <title>[YOUR NAME] | Home</title>
+
+  <!-- Shared styles (used by every page) -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <!-- Styles only for this page -->
+  <link rel="stylesheet" href="css/pages/home.css">
+</head>
+<body data-page="home">
+
+  <!-- Empty slot: js/components.js fills it with the navigation bar -->
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <section class="hero">
+      <img
+        class="hero__photo"
+        src="assets/images/profile.jpg"
+        alt="Portrait of [YOUR NAME]"
+      >
+
+      <div class="hero__text">
+        <p class="hero__greeting">Hi, I'm</p>
+        <h1 class="hero__name">[YOUR NAME]</h1>
+        <p class="hero__role">[YOUR PROGRAM] student at ADA University</p>
+        <p class="hero__summary">
+          [2–3 SENTENCES IN YOUR OWN WORDS: who you are, what you like building,
+          what you are looking for]
+        </p>
+
+        <div class="hero__actions">
+          <a class="button button--primary" href="projects.html">See my projects</a>
+          <a class="button button--secondary" href="about.html">More about me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Empty slot: js/components.js fills it with the footer -->
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Scripts at the end, so the HTML above already exists when they run -->
+  <script src="js/components.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>
