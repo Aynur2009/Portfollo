@@ -1,77 +1,152 @@
 /* ==========================================================================
    projects.css
    Styles used only on projects.html: the grid and the project cards.
-   The cards are created by js/projects.js (Phase 6).
+   The cards are created by js/projects.js. Each card has two layers:
+     .project-card          appears when scrolled into view (motion.js)
+     .project-card__inner   the visible card; tilts and glows under the mouse
    ========================================================================== */
 
-/* As many 300px+ columns as fit: 3 on desktop, 2 on tablet, 1 on phone */
+/* Two big cards per row on desktop, one on phones */
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-8);
 }
 
+/* ---------- 1. The card ---------- */
 .project-card {
+  display: flex;                     /* the inner card fills the full row height */
+}
+
+.project-card__inner {
+  /* Set by js/projects.js while the mouse moves over the card */
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --spot-x: 50%;
+  --spot-y: 50%;
+
+  position: relative;
   display: flex;
   flex-direction: column;
-  overflow: hidden;                  /* keeps the image inside rounded corners */
+  width: 100%;
+  overflow: hidden;                  /* keeps the photo inside the rounded corners */
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  transition: transform var(--transition), box-shadow var(--transition);
+  transform: perspective(800px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition:
+    transform 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out),
+    border-color 0.5s var(--ease-out);
 }
 
-.project-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
+/* Hover (mouse) or keyboard focus on a link inside: the card lifts a little */
+.project-card__inner:hover,
+.project-card__inner:focus-within {
+  transform: perspective(800px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-4px);
+  box-shadow: var(--shadow-rose);
+  border-color: var(--color-rose);
 }
 
-.project-card__image {
-  width: 100%;
-  aspect-ratio: 16 / 9;              /* all images the same shape */
-  object-fit: cover;
+/* ---------- 2. Photo ---------- */
+.project-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;                  /* the photo zooms inside this frame */
   background-color: var(--color-accent-soft);
 }
 
-/* Shown when a project has no screenshot yet: big first letter on teal */
+.project-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform 0.8s var(--ease-out),
+    filter 0.6s var(--ease-out);
+}
+
+/* Black-and-white photos that get their color back on hover.
+   Only with a mouse: on phones there is no hover, so photos stay in color. */
+@media (hover: hover) {
+  img.project-card__image {
+    filter: grayscale(0.85) contrast(1.05);
+  }
+
+  .project-card__inner:hover .project-card__image,
+  .project-card__inner:focus-within .project-card__image {
+    filter: none;
+    transform: scale(1.06);
+  }
+}
+
+/* No photo yet: the first letter on a rose-to-teal "circuit board" */
 .project-card__image--placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--color-accent-soft), var(--color-teal-soft));
-  color: var(--color-accent);
-  font-size: 4rem;
-  font-weight: 700;
+  background:
+    radial-gradient(var(--color-dot) 1.2px, transparent 1.2px) 0 0 / 18px 18px,
+    linear-gradient(135deg, var(--color-accent-soft), var(--color-teal-soft));
 }
 
+.project-card__image--placeholder span {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 7rem;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+/* "01 / 04" pill on the top-left of the photo */
+.project-card__number {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- 3. Text ---------- */
 .project-card__body {
   display: flex;
   flex-direction: column;
   flex: 1;                           /* cards in one row get equal height */
   gap: var(--space-3);
-  padding: var(--space-6);
+  padding: var(--space-6) var(--space-6) var(--space-8);
 }
 
-/* Small line above the title: "Course project · 2026" */
+/* Small mono line above the title: "Team project" */
 .project-card__context {
-  font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: var(--color-accent);
 }
 
 .project-card__title {
-  font-size: var(--font-size-lg);  /* smaller than a normal h2 */
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);   /* 24px → 30px, serif like other headings */
+  line-height: 1.2;
 }
 
 .project-card__description {
   color: var(--color-text-muted);
+  line-height: 1.7;
 }
 
 .project-card__tags {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+  margin-top: var(--space-2);
   list-style: none;
   padding: 0;
 }
@@ -79,21 +154,67 @@
 .project-card__tag {
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-full);
-  background-color: var(--color-bg);
   border: 1px solid var(--color-border);
-  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
 }
 
+/* "Code →" in mono rose, like "read more →" on the concept board */
 .project-card__links {
   display: flex;
-  gap: var(--space-4);
+  gap: var(--space-6);
   margin-top: auto;                  /* pushes links to the bottom of the card */
   padding-top: var(--space-3);
+}
+
+.project-card__links a {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
   font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.project-card__links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- 4. Rose spotlight that follows the mouse ----------
+   A soft rose circle centered on --spot-x / --spot-y (set by projects.js).
+   It covers the card but lets clicks pass through (pointer-events: none). */
+.project-card__spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    260px circle at var(--spot-x) var(--spot-y),
+    color-mix(in srgb, var(--color-rose) 22%, transparent),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.project-card__inner:hover .project-card__spotlight {
+  opacity: 1;
 }
 
 /* Message when the project list is empty */
 .project-grid__empty {
   grid-column: 1 / -1;               /* spans the full width of the grid */
   color: var(--color-text-muted);
+}
+
+/* ---------- 5. Responsive ---------- */
+@media (max-width: 760px) {
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .project-card__body {
+    padding: var(--space-6);
+  }
 }

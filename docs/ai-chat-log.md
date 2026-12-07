@@ -327,3 +327,28 @@ The full conversation, with every answer in full, is in [ai-chat-full.md](ai-cha
 - All my text is unchanged. Tested at 1280×800 and 375×812, light and dark mode.
 
 **Files created or changed:** `about.html`, `css/pages/about.css`, `css/layout.css`, `js/motion.js`, `js/components.js`
+
+### 21. Step 5 of the redesign: project cards
+
+**My question:**
+> I checked Step 4 and everything looks good. I really like the timeline animation and how the About page looks now.
+>
+> Let's move on to Step 5 and work on the Projects page. I want the project cards to look more creative and visually interesting, following the same Circuit & Rose design.
+>
+> Please add the animations we discussed, like the grayscale-to-color effect, subtle 3D hover movement and the rose spotlight following the mouse. Also, make sure the project images and descriptions are presented nicely.
+>
+> Keep all my existing project information and links unchanged. Don't invent any new projects or details. Make sure the cards look good on mobile too.
+>
+> As usual, test everything, commit the changes separately and push them to GitHub. Then show me the result and wait for my feedback before moving to Step 6.
+
+**AI answer (summary):**
+- **Page title** like the About page: "03 — projects" label and a sliding "Projects" title.
+- **Bigger cards, two per row** (one on phones) instead of three small ones, so the photos and text have more room.
+- **Each card**: a "01 / 04" number on the photo, the context as a small mono rose line, a serif title, the description, tags in mono, and the "Code →" link in rose.
+- **Hover effects (mouse only)**: black-and-white photos get their color back and zoom in slightly, the card tilts a little towards the mouse (max 5°) and lifts with a rose border, and a soft rose spotlight follows the mouse.
+- On phones there is no hover, so photos are always in color and nothing tilts. With "reduce motion" on, the cards don't tilt.
+- The cards appear one after another when scrolled into view.
+- The concept card had a "read more →" link, but the projects have no separate pages, so I kept only the real links.
+- No project text, image or link was changed. Tested at 1280×800 and 375×812, light and dark mode, with real mouse hover.
+
+**Files created or changed:** `projects.html`, `js/projects.js`, `css/pages/projects.css`

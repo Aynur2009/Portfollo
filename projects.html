@@ -19,13 +19,18 @@
   <header id="site-header" class="site-header"></header>
 
   <main>
+    <!-- Page title: same style as the About page -->
     <section class="page-intro">
-      <h1>Projects</h1>
+      <p class="label page-intro__label" aria-hidden="true">03 — projects</p>
+      <h1 class="page-intro__title">
+        <span class="line-mask"><span class="page-intro__title-line">Projects</span></span>
+      </h1>
     </section>
 
     <!-- Empty list: js/projects.js creates one card per project
-         using the data in js/data/projects-data.js -->
-    <section class="project-grid" id="project-list" aria-label="Project list"></section>
+         using the data in js/data/projects-data.js.
+         data-reveal-stagger: the cards appear one after another (js/motion.js) -->
+    <section class="project-grid" id="project-list" aria-label="Project list" data-reveal-stagger></section>
 
     <noscript>
       <p>Please enable JavaScript to see the project list.</p>
