@@ -5,6 +5,35 @@
    The navbar and footer HTML is created by js/components.js (Phase 2).
    ========================================================================== */
 
+/* ---------- Skip link ----------
+   Hidden above the screen; appears when a keyboard user presses Tab,
+   so they can jump over the navbar straight to the page content. */
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 300;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-150%);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* <main> receives focus from the skip link; an outline around the
+   whole page would only be distracting */
+main:focus {
+  outline: none;
+}
+
 /* ---------- Site header (navigation bar) ---------- */
 .site-header {
   position: sticky;            /* stays at the top while scrolling */
@@ -250,7 +279,7 @@
 
   .navbar__menu.is-open {      /* class toggled by js/nav.js */
     display: flex;
-    animation: fade-up var(--duration-base) var(--ease-out) both;
+    animation: fade-up var(--duration-fast) var(--ease-out) both; /* quick: menus are opened often */
   }
 
   /* No sliding pill in the dropdown: the current page gets its own background */

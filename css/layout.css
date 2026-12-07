@@ -42,7 +42,8 @@ main {
   margin-bottom: var(--space-6);
 }
 
-.page-intro p {
+/* :not(.label): the small "02 — about" label keeps its own mono style */
+.page-intro p:not(.label) {
   font-size: var(--font-size-lg);
   color: var(--color-text-muted);
 }

@@ -1,8 +1,7 @@
 # Personal Portfolio
 
 A personal portfolio website built with plain HTML, CSS and JavaScript, as a project for ADA University.
-
-> 🚧 Work in progress. This README will be completed when the site is finished.
+No frameworks or libraries: every animation and interaction is written by hand.
 
 ## Pages
 
@@ -10,45 +9,88 @@ A personal portfolio website built with plain HTML, CSS and JavaScript, as a pro
 - **About** (`about.html`): background, education, skills and interests
 - **Projects** (`projects.html`): projects with descriptions, images and links
 
+The navbar and the footer (with my contact emails) are shared by all pages.
+
+## Design: "Circuit & Rose"
+
+The design mixes a soft rose color palette with ideas from my robotics and logic gate projects:
+
+- **NOT gate logo**: the gate I built myself is the logo. Clicking it switches between light and dark mode
+  (NOT light = dark). The choice is saved and remembered on every page.
+- **Line-follower track**: a line is drawn around my portrait on the Home page, with a small "robot" dot
+  driving along it, like the line-follower robot from my robotics project.
+- **Numbered sections** (01 Home, 02 About, 03 Projects, 04 Contact) and large serif headings.
+- **Self-drawing timeline** on the About page: the line grows while you scroll through my education.
+- **Project cards**: black-and-white photos that get their color back on hover, a small 3D tilt and a
+  rose spotlight that follows the mouse.
+- **Footer**: "Let's talk" with a copy button next to each email address.
+
+### Accessibility
+
+- Works with the keyboard: visible focus outlines and a "Skip to content" link.
+- If "reduce motion" is turned on in the system settings, animations are switched off
+  and all content is shown right away.
+- Images have alt text; decorative elements are hidden from screen readers.
+- Nothing is hidden behind an animation: without JavaScript the page text is still visible
+  (the navbar, footer and project cards are built by JavaScript, so they need it).
+
 ## Tech stack
 
 - HTML5
-- CSS3
+- CSS3 (custom properties, grid, flexbox, transitions)
 - JavaScript (no frameworks)
+- Git and GitHub
 
 ## Project structure
 
 ```
-├── index.html          Home page
-├── about.html          About page
-├── projects.html       Projects page
+├── index.html            Home page
+├── about.html            About page
+├── projects.html         Projects page
 ├── css/
-│   ├── base.css        Colors, fonts, reset
-│   ├── layout.css      Page structure and responsive rules
-│   ├── components.css  Navbar, footer, buttons, cards
-│   └── pages/          Styles for one page each
+│   ├── base.css          Colors, fonts, light/dark theme values, reset
+│   ├── layout.css        Page structure, page titles, responsive rules
+│   ├── components.css    Navbar, footer, buttons
+│   ├── animations.css    All keyframes, scroll reveals, reduced-motion rules
+│   └── pages/            Styles for one page each (home, about, projects)
 ├── js/
-│   ├── components.js   Builds the shared navbar and footer
-│   ├── nav.js          Active link and mobile menu
-│   ├── projects.js     Renders project cards
-│   └── data/           Project content
-├── assets/             Images and icons
+│   ├── theme.js          Light/dark mode (loaded first, so there is no flash)
+│   ├── components.js     Builds the shared navbar and footer, copy-email button
+│   ├── nav.js            Active link, mobile menu, sliding navbar pill
+│   ├── projects.js       Builds the project cards, hover effects
+│   ├── motion.js         Scroll animations and the About timeline
+│   └── data/
+│       └── projects-data.js  The content of the project cards
+├── assets/
+│   ├── icons/            Browser tab icon (favicon)
+│   └── images/           Profile photo and project photos
 └── docs/
-    ├── ai-chat-log.md  Summary of my conversations with an AI assistant
-    └── ai-chat-full.md Full transcript of those conversations
+    ├── ai-chat-log.md    Summary of my conversations with an AI assistant
+    └── ai-chat-full.md   Full transcript of those conversations
 ```
+
+To add a project, copy one block in `js/data/projects-data.js` and change the values.
+To change the contact emails or the GitHub link, edit `SITE_CONFIG` at the top of `js/components.js`.
+
+## How to run
+
+1. Clone the repository:
+   ```
+   git clone https://github.com/Aynur2009/Portfollo.git
+   ```
+2. Open the folder in VS Code and start the **Live Server** extension
+   (right-click `index.html` → "Open with Live Server").
+
+Opening `index.html` directly in the browser also works, but Live Server is recommended:
+it reloads the page automatically after every change, and the copy-email button works best
+on `http://localhost` or `https://`.
 
 ## AI assistance
 
-I used an AI assistant (Claude) to learn the concepts and to help with the code structure.
+I used an AI assistant (Claude) to learn the concepts and to help with the code structure and design.
 
 - [docs/ai-chat-log.md](docs/ai-chat-log.md): my questions and a short summary of each answer
 - [docs/ai-chat-full.md](docs/ai-chat-full.md): the full conversation, with every answer in full
 
 The personal text on the site is written by me. The descriptions of my logic gates, teaching
 and GENIUS Olympiad projects were drafted by the AI from my own explanations, at my request.
-
-## How to run
-
-1. Clone the repository.
-2. Open `index.html` in a browser, or use the VS Code **Live Server** extension.
