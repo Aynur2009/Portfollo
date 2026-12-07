@@ -1,79 +1,321 @@
 /* ==========================================================================
    home.css
-   Styles used only on index.html: the hero section (photo + introduction).
+   The Home page hero: text on the left, the arch portrait on the right,
+   with the robot track, rotating badge and floating tags around it.
+
+   Entrance timeline (seconds after the page opens):
+     0.15  portrait is uncovered from the bottom up, photo zooms out softly
+     0.35  "01 — Hi, I'm" fades in
+     0.45  name, line 1 slides up        0.57  name, line 2 slides up
+     0.75  role → summary → buttons fade in, one after another
+     0.90  the track line draws itself around the arch (2.2s)
+     1.30  badge appears and keeps turning slowly
+     1.50  floating tags appear
+     3.00  the robot dot starts driving along the track
    ========================================================================== */
 
+/* The decorations stick out of the portrait a little: never let them cause
+   a horizontal scrollbar on small screens */
+[data-page="home"] main {
+  overflow-x: clip;
+}
+
+/* ---------- Layout ---------- */
 .hero {
   display: grid;
-  grid-template-columns: auto 1fr;   /* photo column + text column */
+  /* text column a bit wider; minmax(0, …) stops a long word from
+     stretching its column and squeezing the portrait */
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
-  gap: var(--space-12);
-  min-height: calc(100vh - var(--header-height) - 220px);
+  gap: clamp(var(--space-8), 5vw, var(--space-16));
+  min-height: clamp(560px, calc(100vh - var(--header-height) - 6rem), 760px);
 }
 
-.hero__photo {
-  width: 260px;
-  height: 260px;
-  object-fit: cover;                 /* crop the photo instead of stretching it */
-  border-radius: 50%;
-  border: 6px solid var(--color-surface);
-  box-shadow: var(--shadow-md);
-  /* Shown while the image is missing or loading */
-  background-color: var(--color-accent-soft);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-}
-
+/* ---------- Left column: text ---------- */
 .hero__greeting {
-  font-weight: 600;
-  color: var(--color-accent);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-4);
+  animation: fade-up var(--duration-slow) var(--ease-out) 0.35s both;
 }
 
 .hero__name {
-  margin: var(--space-2) 0 var(--space-3);
+  font-size: var(--font-size-display);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin-bottom: var(--space-6);
+}
+
+/* Each line slides up from behind its .line-mask (see animations.css) */
+.hero__name-line {
+  display: inline-block;
+  animation: slide-up var(--duration-slow) var(--ease-out) 0.45s both;
+}
+
+.line-mask + .line-mask .hero__name-line {
+  animation-delay: 0.57s;
+}
+
+.hero__name em {
+  font-style: italic;
+}
+
+/* "zade" drawn as an outline only */
+.hero__name-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-text);
+}
+
+@supports not (-webkit-text-stroke: 1px) {
+  .hero__name-outline { color: var(--color-text); }
 }
 
 .hero__role {
   font-size: var(--font-size-lg);
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-6);
+  font-weight: 500;
+  margin-bottom: var(--space-4);
 }
 
 .hero__summary {
-  max-width: 560px;                  /* long lines are hard to read */
-  margin-bottom: var(--space-8);
+  max-width: 34rem;                  /* long lines are hard to read */
+  font-size: 1.0625rem;
+  color: var(--color-text-muted);
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
+  margin-top: var(--space-8);
 }
 
-/* Tablets and phones: stack photo above the text, centered */
-@media (max-width: 820px) {
+/* Role, summary and buttons fade in one after another */
+.hero__role,
+.hero__summary,
+.hero__actions {
+  animation: fade-up var(--duration-slow) var(--ease-out) both;
+}
+.hero__role    { animation-delay: 0.75s; }
+.hero__summary { animation-delay: 0.85s; }
+.hero__actions { animation-delay: 0.95s; }
+
+/* ---------- Right column: portrait and decorations ---------- */
+.hero__visual {
+  position: relative;
+  justify-self: center;
+  width: min(400px, 100%);
+}
+
+/* Soft rose glow behind the arch, like the photo's backdrop spilling out */
+.hero__visual::before {
+  content: "";
+  position: absolute;
+  inset: -12% -18%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-rose) 30%, transparent), transparent);
+  z-index: -1;
+  animation: fade-in 1.6s ease 0.4s both;
+}
+
+/* The arch: round top, slightly rounded bottom corners */
+.hero__arch {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 999px 999px 28px 28px;
+  background-color: var(--color-accent-soft);  /* visible while the photo loads */
+  box-shadow: var(--shadow-rose);
+}
+
+.hero__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;          /* keep the face in the upper part of the arch */
+  animation: photo-settle 1.6s var(--ease-out) 0.15s both;
+}
+
+/* A "curtain" in the page color covers the photo, then slides up and away:
+   the portrait appears from the bottom up */
+.hero__arch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-bg);
+  animation: curtain-up 1.1s var(--ease-in-out) 0.15s both;
+}
+
+@keyframes photo-settle {
+  from { transform: scale(1.15); }
+  to   { transform: scale(1); }
+}
+
+@keyframes curtain-up {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-101%); }
+}
+
+/* The track: the SVG is a bit larger than the arch (5.5% / 4.125% on each
+   side, matching the 22px margin in its 444 × 577 viewBox), so it scales
+   together with the portrait on every screen size */
+.hero__track {
+  position: absolute;
+  top: -4.125%;
+  left: -5.5%;
+  width: 111%;
+  height: 108.25%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hero__track-line {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;  /* same thickness at every size */
+  stroke-dasharray: 1;                 /* pathLength="1" in the HTML: 1 = the whole line */
+  stroke-dashoffset: 1;                /* start fully hidden… */
+  animation: draw-line 2.2s var(--ease-in-out) 0.9s both;  /* …then draw it */
+}
+
+.hero__robot {
+  fill: var(--color-rose);
+  stroke: var(--color-bg);
+  stroke-width: 2;
+  animation: fade-in 0.5s ease 3s both;
+}
+
+/* Rotating badge in the lower-left corner of the arch */
+.hero__badge {
+  position: absolute;
+  left: -46px;
+  bottom: 54px;
+  width: 128px;
+  height: 128px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  animation: badge-in var(--duration-slow) var(--ease-out) 1.3s both;
+}
+
+.hero__badge-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spin 18s linear infinite;
+}
+
+.hero__badge-ring text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  fill: var(--color-text);
+}
+
+.hero__badge-letter {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+@keyframes badge-in {
+  from { opacity: 0; transform: scale(0.8) rotate(-20deg); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Floating tags */
+.hero__tag {
+  position: absolute;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  /* first appear, then float gently up and down */
+  animation:
+    fade-up var(--duration-slow) var(--ease-out) 1.5s both,
+    float 5s ease-in-out 2.4s infinite;
+}
+
+.hero__tag--robotics {
+  top: 70px;
+  right: -28px;
+}
+
+.hero__tag--coding {
+  top: 150px;
+  left: -36px;
+  animation-delay: 1.65s, 3s;
+}
+
+/* Stop the looping animations while the hero is off screen
+   (the class is added by js/motion.js) */
+.hero.is-offscreen *,
+.hero.is-offscreen *::before {
+  animation-play-state: paused;
+}
+
+/* ---------- Tablet: one column, portrait under the text ---------- */
+@media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-    gap: var(--space-8);
+    gap: var(--space-16);
     min-height: auto;
+    padding-bottom: var(--space-8);
   }
 
-  .hero__photo {
-    width: 180px;
-    height: 180px;
+  .hero__visual {
+    width: min(340px, 78%);
+  }
+}
+
+/* ---------- Phone: smaller decorations, fewer tags ---------- */
+@media (max-width: 560px) {
+  .hero {
+    gap: var(--space-12);
   }
 
-  .hero__summary {
-    margin-left: auto;
-    margin-right: auto;
+  .hero__visual {
+    width: min(280px, 76%);
   }
 
-  .hero__actions {
-    justify-content: center;
+  .hero__badge {
+    width: 96px;
+    height: 96px;
+    left: -24px;
+    bottom: 36px;
+  }
+
+  .hero__badge-letter {
+    font-size: 1.5rem;
+  }
+
+  .hero__tag {
+    font-size: 0.75rem;
+  }
+
+  .hero__tag--robotics {
+    top: 40px;
+    right: -18px;
+  }
+
+  /* One floating tag is enough on a small screen */
+  .hero__tag--coding {
+    display: none;
+  }
+}
+
+/* ---------- Reduced motion ----------
+   animations.css already makes every animation finish instantly.
+   The robot dot moves with SVG animation (not CSS), so hide it here. */
+@media (prefers-reduced-motion: reduce) {
+  .hero__robot {
+    display: none;
   }
 }

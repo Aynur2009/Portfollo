@@ -272,3 +272,22 @@ The full conversation, with every answer in full, is in [ai-chat-full.md](ai-cha
 - No content was changed. Tested all three pages in light and dark mode.
 
 **Files created or changed:** `css/base.css`, `css/animations.css` (new), `js/motion.js` (new), `css/components.css`, `css/pages/projects.css`, `index.html`, `about.html`, `projects.html`
+
+### 18. Step 2 of the redesign: the Home page hero
+
+**My question:**
+> I checked Step 1 and everything looks good. I like the new color palette and typography. Let's move on to Step 2: the Home page hero section.
+> Please follow the Circuit & Rose concept we agreed on: add my portrait in the arch-shaped frame, create the animated reveal effect for the photo, add the curved track line around the arch with the small moving rose dot, add the rotating circular badge and floating tags, make the name animation look elegant and smooth. (…) Keep my existing personal information and summary text unchanged. Make sure the design works well on mobile and doesn't become overcrowded on smaller screens. (…)
+>
+> One thing I want to clarify: I really liked the visual concept board you created earlier. I want the actual website to follow that design as closely as possible, not just use the same colors and fonts. (…) If something from the concept board cannot be implemented properly, explain why before changing the design.
+
+**AI answer (summary):**
+- Added my portrait as `assets/images/profile.jpg` and rebuilt the hero from the concept board: text on the left (wider column), arch portrait on the right, same proportions, decorations and timing.
+- Entrance: the photo is uncovered from the bottom up while zooming out softly; the name slides up line by line ("Aynur" / "*Mammad*zade" with "zade" as an outline); the label, role, summary and buttons fade in one after another; the track line draws itself; then the badge, tags and robot dot appear.
+- The robot dot drives along the track with SVG `animateMotion`; the badge text turns slowly. These loops pause when the hero is off screen, and with reduced motion everything appears instantly and the dot is hidden.
+- One change from the concept: the name is capped at 96px instead of 112px, because at 112px "Mammadzade" did not fit the text column and squeezed the photo.
+- Tablet: one column, portrait under the text. Phone: smaller portrait and badge, only one floating tag.
+- My role and summary text are unchanged; the photo's alt text now says "Portrait of Aynur Mammadzade".
+- Tested at 1280×800, 768×1024 and 375×812, in light and dark mode.
+
+**Files created or changed:** `index.html`, `css/pages/home.css`, `css/base.css`, `js/motion.js`, `assets/images/profile.jpg` (new)

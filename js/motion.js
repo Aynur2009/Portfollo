@@ -64,4 +64,34 @@ function initScrollReveal() {
   targets.forEach(observeReveal);
 }
 
+// ---------- Pause looping animations off screen ----------
+// Elements with [data-pause-offscreen] get the class "is-offscreen" while
+// they are not visible; their CSS uses it to pause animations. SVG
+// animations (like the robot dot) are paused with pauseAnimations().
+function initOffscreenPause() {
+  const sections = document.querySelectorAll("[data-pause-offscreen]");
+
+  sections.forEach((section) => {
+    const svgs = section.querySelectorAll("svg");
+
+    // Reduced motion: stop SVG animations right away and never start them
+    if (prefersReducedMotion) {
+      svgs.forEach((svg) => svg.pauseAnimations && svg.pauseAnimations());
+      return;
+    }
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      const visible = entry.isIntersecting;
+      section.classList.toggle("is-offscreen", !visible);
+      svgs.forEach((svg) => {
+        if (!svg.pauseAnimations) return;
+        visible ? svg.unpauseAnimations() : svg.pauseAnimations();
+      });
+    });
+    observer.observe(section);
+  });
+}
+
 initScrollReveal();
+initOffscreenPause();

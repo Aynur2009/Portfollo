@@ -20,16 +20,21 @@
   <header id="site-header" class="site-header"></header>
 
   <main>
-    <section class="hero">
-      <img
-        class="hero__photo"
-        src="assets/images/profile.jpg"
-        alt="Portrait of [YOUR NAME]"
-      >
+    <!-- data-pause-offscreen: js/motion.js pauses the looping animations
+         (badge, tags, robot dot) when the hero is scrolled out of view -->
+    <section class="hero" data-pause-offscreen>
 
+      <!-- Left column: text -->
       <div class="hero__text">
-        <p class="hero__greeting">Hi, I'm</p>
-        <h1 class="hero__name">Aynur Mammadzade</h1>
+        <p class="hero__greeting label"><span aria-hidden="true">01 — </span>Hi, I'm</p>
+
+        <!-- The name is split into two lines that slide up one after another.
+             aria-label gives screen readers the plain name. -->
+        <h1 class="hero__name" aria-label="Aynur Mammadzade">
+          <span class="line-mask" aria-hidden="true"><span class="hero__name-line">Aynur</span></span>
+          <span class="line-mask" aria-hidden="true"><span class="hero__name-line"><em>Mammad</em><span class="hero__name-outline">zade</span></span></span>
+        </h1>
+
         <p class="hero__role">IT(Information Technology) student at ADA University</p>
         <p class="hero__summary">
           I am a curious and motivated person who is passionate about learning, coding, and robotics. I enjoy exploring new technologies, keeping up with the latest innovations, and discovering creative ways to solve problems. I am always eager to improve my skills, gain new knowledge, and turn my ideas into reality.
@@ -39,6 +44,50 @@
           <a class="button button--primary" href="projects.html">See my projects</a>
           <a class="button button--secondary" href="about.html">More about me</a>
         </div>
+      </div>
+
+      <!-- Right column: portrait in an arch, with decorations around it -->
+      <div class="hero__visual">
+        <div class="hero__arch">
+          <img
+            class="hero__photo"
+            src="assets/images/profile.jpg"
+            alt="Portrait of Aynur Mammadzade"
+            width="1225" height="1600"
+            fetchpriority="high"
+          >
+        </div>
+
+        <!-- The "line-follower track": the black tape from the robotics project,
+             drawn around the arch. The small circle is the robot driving on it. -->
+        <svg class="hero__track" viewBox="0 0 444 577" aria-hidden="true" focusable="false">
+          <path id="hero-track" class="hero__track-line" pathLength="1"
+                d="M 6 577 L 6 222 A 216 216 0 0 1 438 222 L 438 452 L 470 452"/>
+          <circle class="hero__robot" r="7">
+            <animateMotion dur="9s" begin="3s" repeatCount="indefinite"
+                           keyPoints="0;1;0" keyTimes="0;0.5;1"
+                           calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1">
+              <mpath href="#hero-track"/>
+            </animateMotion>
+          </circle>
+        </svg>
+
+        <!-- Rotating circular badge -->
+        <div class="hero__badge" aria-hidden="true">
+          <svg class="hero__badge-ring" viewBox="0 0 128 128" focusable="false">
+            <defs>
+              <path id="badge-circle" d="M 64 64 m -46 0 a 46 46 0 1 1 92 0 a 46 46 0 1 1 -92 0"/>
+            </defs>
+            <text textLength="286" lengthAdjust="spacing">
+              <textPath href="#badge-circle">IT student · ADA University · 2026 ·</textPath>
+            </text>
+          </svg>
+          <span class="hero__badge-letter">A</span>
+        </div>
+
+        <!-- Floating tags -->
+        <span class="hero__tag hero__tag--robotics" aria-hidden="true">◉ robotics</span>
+        <span class="hero__tag hero__tag--coding" aria-hidden="true">&lt;/&gt; coding</span>
       </div>
     </section>
   </main>

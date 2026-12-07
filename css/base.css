@@ -45,7 +45,7 @@
   --font-size-lg: 1.25rem;    /* 20px */
   --font-size-xl: clamp(1.75rem, 3vw, 2.25rem);  /* 28px → 36px */
   --font-size-2xl: clamp(2.5rem, 6vw, 4.5rem);   /* 40px → 72px: page titles */
-  --font-size-display: clamp(3.25rem, 9vw, 7rem); /* 52px → 112px: the hero name */
+  --font-size-display: clamp(3rem, 7.5vw, 6rem); /* 48px → 96px: the hero name */
   --line-height: 1.65;
 
   /* Spacing scale: use these instead of random pixel values */
