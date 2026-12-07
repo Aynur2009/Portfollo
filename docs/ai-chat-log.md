@@ -291,3 +291,23 @@ The full conversation, with every answer in full, is in [ai-chat-full.md](ai-cha
 - Tested at 1280×800, 768×1024 and 375×812, in light and dark mode.
 
 **Files created or changed:** `index.html`, `css/pages/home.css`, `css/base.css`, `js/motion.js`, `assets/images/profile.jpg` (new)
+
+### 19. Step 3 of the redesign: navbar, NOT gate logo, dark mode and buttons
+
+**My question:**
+> I checked Step 2 and I really like how it turned out. The photo and the animations look nice, and I think the design is getting closer to what we wanted.
+>
+> Let's move on to Step 3 now. I want you to work on the navbar, the NOT gate logo and the dark mode switch. Also, make the buttons more interesting with the hover animations we discussed earlier.
+>
+> Please keep the same design style and make sure everything fits naturally with the Home page. I don't want the new elements to look like they belong to a different website.
+>
+> As always, test everything, make sure nothing breaks, and commit and push the changes to GitHub when you're done. Then show me what you've changed and wait for my feedback before moving on to the next step.
+
+**AI answer (summary):**
+- **NOT gate logo** next to "Aynur" in the navbar. It is a real button: clicking it switches between light and dark (NOT(light) = dark). The wires show the logic: in light mode the input wire is rose, in dark mode the output wire is rose and the "NOT" bubble is filled. On hover the gate fills with rose and the bubble pops.
+- **Dark mode switch** (new `js/theme.js`): the new theme grows out of the logo as a circle (View Transitions). The choice is saved and remembered on every page; without a saved choice the site follows the computer's setting. The file loads in `<head>`, so there is no white flash.
+- **Sliding pill**: one rose pill slides behind whichever navbar link you hover or tab to, and returns to the current page. On phones the dropdown keeps the simple highlighted link.
+- **Buttons**: a color fills them from the bottom on hover (primary: ink → rose, secondary: outline → ink), with a small press effect. "See my projects" got an arrow that turns ↗ on hover. The primary button is now ink-colored like on the concept board.
+- Tested on desktop and phone, light and dark, the theme saved across pages, and the hover states.
+
+**Files created or changed:** `js/theme.js` (new), `js/components.js`, `js/nav.js`, `css/components.css`, `css/animations.css`, `index.html`, `about.html`, `projects.html`

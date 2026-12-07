@@ -83,7 +83,18 @@
   padding-bottom: 0.08em; /* room for letters like "g" and "y" */
 }
 
-/* ---------- 4. Reduced motion ----------
+/* ---------- 4. Theme switch: a circle growing out of the NOT gate ----------
+   js/theme.js uses the browser's View Transitions: the browser takes a picture
+   of the old page, applies the new theme, then theme.js grows the new page
+   out of a circle with clip-path. These rules switch off the browser's default
+   cross-fade, but only during a theme switch (class added by theme.js). */
+.is-theme-switching::view-transition-old(root),
+.is-theme-switching::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------- 5. Reduced motion ----------
    When the user asks their system for less motion, every animation and
    transition finishes instantly and revealed elements are simply shown. */
 @media (prefers-reduced-motion: reduce) {

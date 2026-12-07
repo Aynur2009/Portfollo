@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="css/animations.css">
   <!-- Styles only for this page -->
   <link rel="stylesheet" href="css/pages/home.css">
+  <!-- Loaded early so the saved light/dark theme is applied before the page is drawn -->
+  <script src="js/theme.js"></script>
 </head>
 <body data-page="home">
 
@@ -41,7 +43,7 @@
         </p>
 
         <div class="hero__actions">
-          <a class="button button--primary" href="projects.html">See my projects</a>
+          <a class="button button--primary" href="projects.html">See my projects <span class="button__arrow" aria-hidden="true">→</span></a>
           <a class="button button--secondary" href="about.html">More about me</a>
         </div>
       </div>

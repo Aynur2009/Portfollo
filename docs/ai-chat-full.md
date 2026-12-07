@@ -1574,3 +1574,101 @@ Those 404 errors are labelled "from an earlier page load". To make sure none of 
 
 Every file, including `profile.jpg`, loads with **200 OK**. The 404s were from before the photo was added. Testing is done, so next I'll update the chat logs.
 
+The logs are updated. Now the Git routine: review the changes first.
+
+All seven changes belong to Step 2. The only change in `base.css` is the hero-name size fix. Committing and pushing:
+
+The commit was created, but **the push failed**. That last line is the end of a GitHub access error. Here's the full message:
+
+Step 2 is done and pushed to GitHub as **`5378b81` Redesign step 2: Circuit & Rose hero section**. I followed the concept board as the blueprint, with one small difference that I explain below.
+
+**About the push:** the first push failed with a GitHub access/connection error. Following your rule, I stopped and checked before doing anything else. The retry succeeded right away, and your computer and GitHub are back in sync. It was a temporary network or SSH hiccup, not a problem with your repository.
+
+#### What changed
+
+**Layout (as on the concept):** text on the left in the wider column, your portrait on the right at the concept's size (400px wide, 3:4 arch), with the same decorations in the same places.
+
+**Entrance animation (about 3 seconds, only once):**
+1. Your **portrait is uncovered from the bottom up**, a curtain sliding away, while the photo **zooms out softly**.
+2. **`01 — HI, I'M`** fades in, in the mono label style.
+3. Your **name slides up line by line**: "Aynur", then "*Mammad*zade", with *Mammad* in italic rose and **zade** as an outline.
+4. Your role, summary and buttons fade in one after another.
+5. The **track line draws itself** around the arch (the black tape track from your robotics photo).
+6. The **rotating badge** ("IT student · ADA University · 2026" around an italic *A*) and the **floating tags** (`◉ robotics`, `</> coding`) appear.
+7. The **robot dot** starts driving slowly back and forth along the track.
+
+**Your content is unchanged:** "Hi, I'm", your role line and your full summary are exactly as before. Only the photo's alt text changed, from `[YOUR NAME]` to "Portrait of Aynur Mammadzade".
+
+#### One difference from the concept, and why
+
+On the concept board the name was up to **112px**. On your real site at 112px, "Mammadzade" was **630px wide** but the text column only has room for **580px**. The column stretched and **squeezed your portrait** down to 321px. I capped the name at **96px**: it still fills the column the same way, and the portrait keeps the concept's full size. I also made the grid stop long words from ever stretching a column again.
+
+#### Mobile, without crowding
+
+| Screen | What happens |
+|---|---|
+| **Desktop** | Two columns, like the concept |
+| **Tablet** (≤ 900px) | One column, portrait under the text (340px) |
+| **Phone** (≤ 560px) | Portrait 280px, a smaller badge, **only one floating tag**, name at 48px |
+
+I tested at 1280×800, 768×1024 and 375×812. No sideways scrolling at any size.
+
+`★ Insight ─────────────────────────────────────`
+- **The reveal uses `transform`, not `clip-path`.** On the concept I used `clip-path`, which makes the browser repaint every frame. On the real site, a page-colored "curtain" (`::after`) slides up with `transform`, which runs smoothly on the graphics card. Same look, cheaper to animate.
+- **The robot uses SVG's own animation (`<animateMotion>`)** to follow the exact track path. It's the only animation CSS can't pause, so `motion.js` calls `svg.pauseAnimations()` when the hero leaves the screen or when reduced motion is on.
+- **`pathLength="1"` on the track** lets the CSS say "draw 100% of the line" (`stroke-dasharray: 1`) without knowing how long the line really is. It works at every screen size.
+`─────────────────────────────────────────────────`
+
+#### How to test it with Live Server
+
+1. Open `index.html` with **Live Server**.
+2. **Watch the entrance**: refresh (**F5**) a few times and follow the sequence above.
+3. **Wait about 3 seconds**: the small rose dot starts moving along the black line.
+4. **Phone and tablet**: **F12** → device toolbar (**Ctrl + Shift + M**) → choose a phone such as iPhone 12, then refresh. Check that only one tag shows and nothing sticks out sideways.
+5. **Dark mode preview** (the real switch comes in Step 3): in the Console, run `document.documentElement.dataset.theme = "dark"`.
+6. **Reduced motion**: DevTools → **Ctrl + Shift + P** → type "reduced motion" → choose **Emulate CSS prefers-reduced-motion: reduce**, then refresh. Everything appears instantly and the dot is hidden.
+
+The navbar and buttons still look the same as before. Their redesign (NOT gate logo with the dark-mode switch, sliding pill, buttons that fill on hover) is **Step 3**. I'll wait for your approval before starting it.
+
+---
+
+## 20. Me  (2026-12-07)
+
+> I checked Step 2 and I really like how it turned out. The photo and the animations look nice, and I think the design is getting closer to what we wanted.
+> 
+> Let's move on to Step 3 now. I want you to work on the navbar, the NOT gate logo and the dark mode switch. Also, make the buttons more interesting with the hover animations we discussed earlier.
+> 
+> Please keep the same design style and make sure everything fits naturally with the Home page. I don't want the new elements to look like they belong to a different website.
+> 
+> As always, test everything, make sure nothing breaks, and commit and push the changes to GitHub when you're done. Then show me what you've changed and wait for my feedback before moving on to the next step.
+
+### Claude
+
+Step 3 it is. I'll keep everything in the same Circuit & Rose language as the hero, and follow the concept board for the logo, the sliding pill and the buttons.
+
+I've reviewed it. First, the **dark mode switch**: a new `js/theme.js`. It loads in the `<head>`, so a saved dark theme is applied *before* the page is drawn, with no white flash.
+
+Renaming `root` to something more specific, since all scripts share one global scope and a generic name could clash later:
+
+Now the navbar markup in `components.js`: the NOT gate button next to the name, plus the sliding pill.
+
+Next, the sliding pill logic in `nav.js`:
+
+Now the CSS. I'll rewrite the navbar section of `components.css` with the gate logo, the pill and the new link styles, keeping the mobile menu working as before:
+
+The navbar section is in place and the footer section is untouched. Now the **buttons**:
+
+Last pieces: the View Transition rules for the circular theme switch, and loading `theme.js` in the `<head>` of all three pages:
+
+Everything is wired up. Now testing, starting with the desktop navbar and buttons:
+
+The hover failed (the page had refreshed, so the element reference was stale). Retrying with the new one:
+
+The pill slid over to "Projects". Next I'll click the NOT gate to switch themes, then reload to confirm the choice is remembered:
+
+Switched to light and saved, even though the system is dark. Next, persistence across pages, and the button hover:
+
+The hover works: the fill has slid up (`transform: none`), the text turned white, and the arrow rotated -45°. The page scrolled while hovering, so I'll take a screenshot to see it:
+
+The button fills with rose and the arrow points up-right ↗. Last test, the phone: the hamburger menu, the logo, and that the pill hides in the dropdown.
+

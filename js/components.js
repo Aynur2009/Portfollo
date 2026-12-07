@@ -8,6 +8,7 @@
 // ---------- 1. Site settings: edit these values ----------
 const SITE_CONFIG = {
   name: "Aynur Mammadzade",
+  shortName: "Aynur",            // shown next to the NOT gate logo in the navbar
   repoUrl: "https://github.com/Aynur2009/Portfollo",
   emails: [
     { label: "University", address: "amammadzada27813@ada.edu.az" },
@@ -35,6 +36,15 @@ const GITHUB_ICON = `
     1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
   </svg>`;
 
+// NOT gate symbol: input wire, triangle (the gate), small circle (the "NOT"), output wire
+const NOT_GATE_ICON = `
+  <svg class="not-gate" viewBox="0 0 40 24" aria-hidden="true" focusable="false">
+    <line class="not-gate__wire not-gate__wire--in" x1="0" y1="12" x2="9" y2="12"/>
+    <path class="not-gate__body" d="M9 3 L27 12 L9 21 Z"/>
+    <circle class="not-gate__bubble" cx="30.5" cy="12" r="3.25"/>
+    <line class="not-gate__wire not-gate__wire--out" x1="34" y1="12" x2="40" y2="12"/>
+  </svg>`;
+
 // ---------- 2. Navigation bar ----------
 function renderHeader() {
   const header = document.getElementById("site-header");
@@ -50,7 +60,13 @@ function renderHeader() {
 
   header.innerHTML = `
     <nav class="navbar container" aria-label="Main navigation">
-      <a class="navbar__brand" href="index.html">${SITE_CONFIG.name}</a>
+      <div class="navbar__brand-group">
+        <!-- The NOT gate I built, used as the logo. Clicking it inverts the theme (js/theme.js). -->
+        <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+          ${NOT_GATE_ICON}
+        </button>
+        <a class="navbar__brand" href="index.html">${SITE_CONFIG.shortName}</a>
+      </div>
 
       <button class="navbar__toggle" type="button"
               aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
@@ -60,6 +76,8 @@ function renderHeader() {
       </button>
 
       <ul class="navbar__menu" id="nav-menu">
+        <!-- The pill that slides behind the links (moved by js/nav.js) -->
+        <li class="navbar__pill" aria-hidden="true"></li>
         ${linkItems}
         <li>
           <a class="navbar__github" href="${SITE_CONFIG.repoUrl}"

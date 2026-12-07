@@ -11,8 +11,9 @@
   top: 0;
   z-index: 100;                /* above the page content */
   background-color: var(--color-header-bg);
-  backdrop-filter: blur(8px);  /* frosted-glass effect over content */
+  backdrop-filter: blur(10px); /* frosted-glass effect over content */
   border-bottom: 1px solid var(--color-border);
+  transition: background-color var(--duration-base) ease, border-color var(--duration-base) ease;
 }
 
 .navbar {
@@ -20,6 +21,13 @@
   align-items: center;
   justify-content: space-between;
   height: var(--header-height);
+}
+
+/* Logo (NOT gate) + name */
+.navbar__brand-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .navbar__brand {
@@ -34,33 +42,130 @@
   color: var(--color-accent);
 }
 
+/* ---------- NOT gate logo = theme switch ---------- */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-accent-soft);
+}
+
+.not-gate {
+  width: 38px;
+  height: 23px;
+  overflow: visible;
+}
+
+.not-gate__wire,
+.not-gate__body,
+.not-gate__bubble {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition: fill var(--duration-base) ease, stroke var(--duration-base) ease;
+}
+
+/* The bubble rotates around its own center when it "pops" */
+.not-gate__bubble {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill var(--duration-base) ease, transform var(--duration-base) var(--ease-out);
+}
+
+/* Hover: the gate fills with rose and the bubble pops */
+.theme-toggle:hover .not-gate__body {
+  fill: var(--color-rose);
+}
+
+.theme-toggle:hover .not-gate__bubble {
+  transform: scale(1.35);
+}
+
+/* Logic shown on the wires: in light mode the input carries the signal (1),
+   in dark mode the inverted output does: NOT(light) = dark */
+.theme-toggle[aria-pressed="false"] .not-gate__wire--in,
+.theme-toggle[aria-pressed="true"] .not-gate__wire--out {
+  stroke: var(--color-accent);
+}
+
+/* In dark mode the bubble is filled: the "NOT" is switched on */
+.theme-toggle[aria-pressed="true"] .not-gate__bubble {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+}
+
+/* Small press feedback */
+.theme-toggle:active .not-gate {
+  transform: scale(0.92);
+}
+
+/* ---------- Links and the sliding pill ---------- */
 .navbar__menu {
+  position: relative;          /* the pill is positioned inside this list */
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
   list-style: none;
   padding: 0;
 }
 
 .navbar__link {
+  position: relative;
+  z-index: 1;                  /* above the pill */
   display: block;
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-full);
   color: var(--color-text-muted);
+  font-size: 0.9375rem;
   font-weight: 500;
   text-decoration: none;
-  transition: background-color var(--transition), color var(--transition);
+  transition: color var(--transition);
 }
 
-.navbar__link:hover {
-  color: var(--color-text);
-  background-color: var(--color-border);
-}
-
-/* The link of the page you are on (class added by js/nav.js) */
+.navbar__link:hover,
 .navbar__link.is-active {
-  color: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* The pill: one shape that slides behind whichever link it is told to.
+   js/nav.js sets --pill-x and --pill-width. */
+.navbar__pill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--pill-width, 0px);
+  height: 2.375rem;
+  margin-top: -1.1875rem;      /* half the height: centers it vertically */
+  border-radius: var(--radius-full);
   background-color: var(--color-accent-soft);
+  transform: translateX(var(--pill-x, 0px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.navbar__pill.is-visible {
+  opacity: 1;
+}
+
+/* The slide is switched on only after the first placement,
+   so the pill doesn't fly in from the left when the page opens */
+.navbar__pill.is-ready {
+  transition:
+    transform var(--duration-base) var(--ease-in-out),
+    width var(--duration-base) var(--ease-in-out),
+    opacity var(--duration-fast) ease;
 }
 
 /* GitHub icon link */
@@ -73,12 +178,13 @@
   margin-left: var(--space-2);
   border-radius: var(--radius-full);
   color: var(--color-text);
-  transition: background-color var(--transition), color var(--transition);
+  transition: background-color var(--transition), color var(--transition), transform var(--duration-base) var(--ease-out);
 }
 
 .navbar__github:hover {
   color: var(--color-accent);
   background-color: var(--color-accent-soft);
+  transform: rotate(-8deg) scale(1.08);
 }
 
 .navbar__github svg {
@@ -135,6 +241,7 @@
     right: 0;
     flex-direction: column;
     align-items: stretch;
+    gap: var(--space-1);
     padding: var(--space-4);
     background-color: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
@@ -143,6 +250,17 @@
 
   .navbar__menu.is-open {      /* class toggled by js/nav.js */
     display: flex;
+    animation: fade-up var(--duration-base) var(--ease-out) both;
+  }
+
+  /* No sliding pill in the dropdown: the current page gets its own background */
+  .navbar__pill {
+    display: none;
+  }
+
+  .navbar__link.is-active {
+    color: var(--color-accent);
+    background-color: var(--color-accent-soft);
   }
 
   .navbar__github {
@@ -237,45 +355,85 @@
 }
 
 /* ---------- Buttons ---------- */
-/* Base button: used as <a class="button"> or <button class="button"> */
+/* Base button: used as <a class="button"> or <button class="button">.
+   On hover, a second color "fills up" the button from the bottom:
+   that fill is the ::before layer, which slides up behind the text. */
 .button {
+  position: relative;
+  isolation: isolate;          /* keeps the ::before layer (z-index -1) inside the button */
+  overflow: hidden;            /* hides the fill while it waits below the button */
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-6);
-  border: 2px solid transparent;
+  padding: 0.875rem var(--space-6);
+  border: 1.5px solid var(--color-text);
   border-radius: var(--radius-full);
   font-weight: 600;
   font-size: var(--font-size-base);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--transition), color var(--transition),
-              border-color var(--transition), transform var(--transition);
+  transition: color var(--duration-base) var(--ease-in-out), transform var(--duration-fast) ease;
 }
 
-.button:hover {
-  transform: translateY(-2px); /* small lift on hover */
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  transform: translateY(101%); /* waiting just below the button */
+  transition: transform var(--duration-base) var(--ease-in-out);
 }
 
-/* Filled button: the main action */
+.button:hover::before,
+.button:focus-visible::before {
+  transform: none;             /* slides up and fills the button */
+}
+
+/* Pressed: a tiny push-in */
+.button:active {
+  transform: scale(0.97);
+}
+
+/* Filled button: ink, fills with rose */
 .button--primary {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.button--primary::before {
   background-color: var(--color-accent);
+}
+
+.button--primary:hover,
+.button--primary:focus-visible {
   color: var(--color-on-accent);
 }
 
-.button--primary:hover {
-  background-color: var(--color-accent-dark);
-  color: var(--color-on-accent);
-}
-
-/* Outlined button: the second action */
+/* Outlined button: transparent, fills with ink */
 .button--secondary {
-  border-color: var(--color-text);
+  background-color: transparent;
   color: var(--color-text);
 }
 
-.button--secondary:hover {
+.button--secondary::before {
   background-color: var(--color-text);
+}
+
+.button--secondary:hover,
+.button--secondary:focus-visible {
   color: var(--color-bg);
+}
+
+/* Optional arrow inside a button: <span class="button__arrow" aria-hidden="true">→</span>
+   On hover it moves forward and turns to point up-right */
+.button__arrow {
+  display: inline-block;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.button:hover .button__arrow,
+.button:focus-visible .button__arrow {
+  transform: translateX(3px) rotate(-45deg);
 }
