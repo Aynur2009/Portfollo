@@ -203,3 +203,25 @@ All personal text on the site (introduction, background, project descriptions) i
 - Tested: all three photos load and the cards display correctly.
 
 **Files created or changed:** `js/data/projects-data.js`, three images in `assets/images/projects/`
+
+### 14. Filling in the About page
+
+**My question:**
+> Okay i like the view of the site now it looks more natural and modern.
+> Next step is adding info about me.  I currently studying in ADA university i have started this year 2026 And my field is IT I love the atmosphere of our university it is very modern and convenient for students. Teachers teaching  methodology is very understandable
+>
+> I studied at KASPI School from 2015 to 2026. KASPI helped me improve myself not only in education but also in communication and working with other people. I spent many years there and made a lot of good memories. It was an important part of my life and helped me become the person I am today.
+>
+> For the skills section I want to add communication, teamwork, problem solving, fast learning and creativity. I like working with other people and I am always interested in learning new things.
+>
+> For activities and interests, you can add coding, reading books, robotics and exploring new technologies. I enjoy spending my free time learning something new, especially about programming and technology.
+>
+> And please, remove Certificates & qualifications part I do not need it
+
+**AI answer (summary):**
+- Put my own text into `about.html`, only fixing small grammar mistakes (for example "I currently studying" → "I started studying").
+- Intro: my sentences about liking teamwork and learning new things. Education: ADA University (Information Technology, 2026 – present) and KASPI School (2015 – 2026).
+- Skills and "Activities & interests" are shown as rounded chips.
+- Removed the "Certificates & qualifications" section. Also set the page title to "Aynur | About", to match the Home page.
+
+**Files created or changed:** `about.html`

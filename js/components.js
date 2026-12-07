@@ -7,7 +7,7 @@
 
 // ---------- 1. Site settings: edit these values ----------
 const SITE_CONFIG = {
-  name: "[YOUR NAME]",
+  name: "Aynur Mammadzade",
   repoUrl: "https://github.com/Aynur2009/Portfollo",
   emails: [
     { label: "University", address: "amammadzada27813@ada.edu.az" },
