@@ -89,39 +89,133 @@ function renderHeader() {
     </nav>`;
 }
 
+// Small icons for the copy button: two sheets of paper, and a check mark
+const COPY_ICON = `
+  <svg class="footer__copy-icon footer__copy-icon--copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <rect x="9" y="9" width="11" height="11" rx="2"/>
+    <path d="M5 15V6a2 2 0 0 1 2-2h8"/>
+  </svg>
+  <svg class="footer__copy-icon footer__copy-icon--check" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M5 12.5l4.5 4.5L19 7.5"/>
+  </svg>`;
+
 // ---------- 3. Footer ----------
+// "04 — contact", a big "Let's talk" with a circuit trace under it,
+// one row per email (with a copy button), then the GitHub link.
+function createEmailRow(email) {
+  return `
+    <li class="footer__email">
+      <span class="footer__label">${email.label}</span>
+      <a class="footer__email-link" href="mailto:${email.address}">${email.address}</a>
+      <button class="footer__copy" type="button" data-copy="${email.address}"
+              aria-label="Copy ${email.label.toLowerCase()} email address">
+        ${COPY_ICON}
+        <span class="footer__copy-text">Copy</span>
+      </button>
+    </li>`;
+}
+
 function renderFooter() {
   const footer = document.getElementById("site-footer");
   if (!footer) return;
 
-  const emailItems = SITE_CONFIG.emails.map(
-    (email) => `
-      <li class="footer__email">
-        <span class="footer__label">${email.label}</span>
-        <a href="mailto:${email.address}">${email.address}</a>
-      </li>`
-  ).join("");
-
+  const emailItems = SITE_CONFIG.emails.map(createEmailRow).join("");
   const year = new Date().getFullYear(); // updates itself every year
 
   footer.innerHTML = `
     <div class="footer container" id="contact">
-      <div class="footer__top" data-reveal>
-        <div class="footer__contact">
-          <h2 class="footer__title">Get in touch</h2>
-          <ul class="footer__emails">${emailItems}</ul>
-        </div>
-
-        <a class="footer__repo" href="${SITE_CONFIG.repoUrl}" target="_blank" rel="noopener">
-          ${GITHUB_ICON}
-          <span>View this site on GitHub</span>
-        </a>
+      <div class="footer__intro" data-reveal="fade">
+        <p class="label footer__number" aria-hidden="true">04 — contact</p>
+        <h2 class="footer__title">
+          <span class="line-mask"><span class="footer__title-line">Let's <em>talk</em></span></span>
+        </h2>
+        <!-- A circuit trace that draws itself under the title, ending in a dot -->
+        <svg class="footer__trace" viewBox="0 0 400 24" aria-hidden="true" focusable="false">
+          <path class="footer__trace-line" pathLength="1" d="M 2 18 H 150 L 162 6 H 300 L 312 18 H 384"/>
+          <circle class="footer__trace-dot" cx="390" cy="18" r="5"/>
+        </svg>
       </div>
 
-      <p class="footer__bottom">&copy; ${year} ${SITE_CONFIG.name}. Built with HTML, CSS and JavaScript.</p>
-    </div>`;
+      <ul class="footer__emails" data-reveal-stagger>${emailItems}</ul>
+
+      <div class="footer__bottom">
+        <p>&copy; ${year} ${SITE_CONFIG.name}. Built with HTML, CSS and JavaScript.</p>
+        <div class="footer__links">
+          <a class="footer__repo" href="${SITE_CONFIG.repoUrl}" target="_blank" rel="noopener">
+            ${GITHUB_ICON}
+            <span>View this site on GitHub</span>
+          </a>
+          <a class="footer__top-link" href="#">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Small message at the bottom of the screen ("Copied!").
+         role="status": screen readers read it out when its text changes. -->
+    <p class="toast" role="status" aria-live="polite"></p>`;
+
+  footer.addEventListener("click", handleCopyClick);
 }
 
-// ---------- 4. Run ----------
+// ---------- 4. Copy email button ----------
+let toastTimer = null;
+
+// Shows the message at the bottom of the screen for about 2 seconds
+function showToast(message) {
+  const toast = document.querySelector(".toast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
+}
+
+// Copies text to the clipboard. The modern way works on https:// and
+// localhost; the older way is a backup when the modern one is missing
+// or blocked (for example for a file opened from disk, or inside some apps).
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch (error) {
+      // Blocked by the browser: try the older way below
+    }
+  }
+  const helper = document.createElement("textarea");
+  helper.value = text;
+  helper.setAttribute("readonly", "");
+  helper.style.position = "fixed";
+  helper.style.opacity = "0";
+  document.body.appendChild(helper);
+  helper.select();
+  const copied = document.execCommand("copy");
+  helper.remove();
+  if (!copied) throw new Error("Copy was blocked");
+}
+
+// One listener on the whole footer: finds out if a copy button was clicked
+async function handleCopyClick(event) {
+  const button = event.target.closest("[data-copy]");
+  if (!button) return;
+
+  const address = button.dataset.copy;
+  const label = button.querySelector(".footer__copy-text");
+
+  try {
+    await copyText(address);
+    button.classList.add("is-copied");
+    label.textContent = "Copied";
+    showToast(`Copied! ${address}`);
+    setTimeout(() => {
+      button.classList.remove("is-copied");
+      label.textContent = "Copy";
+    }, 2000);
+  } catch (error) {
+    showToast("Could not copy. Please select the email and copy it by hand.");
+  }
+}
+
+// ---------- 5. Run ----------
 renderHeader();
 renderFooter();

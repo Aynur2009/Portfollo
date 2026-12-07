@@ -1839,3 +1839,73 @@ Card 04 reveals properly. A final quick look at the top of the page in mobile da
 
 Everything checks out in both themes and both sizes. Cleaning up, then logs, commit and push:
 
+The project data file is untouched (no diff in `js/data/`), and the transcript is clean. Committing and pushing:
+
+The new project cards are done. I tested them on desktop and mobile in light and dark mode, then committed them as `870727b` and pushed to GitHub. All your project text, photos and links are unchanged.
+
+#### What changed
+
+**Page title.** Like on the About page, a "03 — projects" label appears and "Projects" slides up.
+
+**Layout.** There are now two larger cards per row instead of three small ones, so your 4 projects fill a neat 2×2 grid and the photos have more room. Phones get one card per row.
+
+**Each card** follows the concept board:
+- a "01 / 04" number on the photo
+- the context (like "Team project") as a small rose line in a code-style font
+- a large title in the same serif font as your other headings, then the description
+- tags and the "Code →" link in the code-style font
+
+The portfolio card has no photo yet. Instead it shows a large italic rose "P" on a rose-to-teal background with the dot grid.
+
+**Hover effects** (only with a mouse):
+- the black-and-white photo gets its color back and zooms in slightly
+- the card tilts a little toward the mouse (5° at most) and lifts, with a rose border
+- a soft rose glow follows the mouse across the card
+
+**On phones** there is no hover, so the photos are always in color and nothing tilts. With "reduce motion" turned on, the cards don't tilt. The cards appear one after another as you scroll.
+
+**One change from the concept:** the concept card had a "read more →" link. Your projects have no separate pages, so it would lead nowhere. Only your real links are kept.
+
+`★ Insight ─────────────────────────────────────`
+- **Two layers, two jobs:** the scroll entrance and the tilt both need CSS `transform`. If both were on one element, one would erase the other. So the outer `<article>` handles the entrance and the inner `.project-card__inner` handles the tilt.
+- **JS only sets numbers:** `projects.js` just updates four CSS variables (`--tilt-x`, `--tilt-y`, `--spot-x`, `--spot-y`), at most once per screen refresh. CSS does the actual drawing, and the `transition` smooths the tilt.
+- **A bug the browser test caught:** the placeholder box shared the `project-card__image` class with the photos, so the rose "P" also turned gray. I limited the black-and-white effect to `img.project-card__image`.
+`─────────────────────────────────────────────────`
+
+#### How to test with Live Server
+1. Open `projects.html` with Live Server. The title slides up, then the cards appear one by one.
+2. Move the mouse slowly over a photo card. The photo turns to color, the card tilts toward the cursor, and a rose glow follows you. The glow is most visible in light mode.
+3. Press Tab to move to the "Code →" link: the portfolio card lifts as well.
+4. Switch to dark mode with the NOT gate and hover again.
+5. Press F12 and open the device toolbar with a phone size. You should see one column, colored photos and no tilt.
+
+The portfolio card still shows the placeholders `[COURSE NAME]` and `[IN YOUR OWN WORDS…]` in `js/data/projects-data.js`. Replace them with your own words whenever you're ready.
+
+---
+
+## 23. Me  (2026-12-08)
+
+> I checked Step 5 and I really like how the project cards look now. The hover effects and the new layout make the Projects page much more interesting.
+> 
+> Let's move on to Step 6 and work on the footer. I want it to look more creative and match the rest of the website. The big "Let's talk" heading and the copy email button from our original concept sound good.
+> 
+> Please make the footer feel like a natural part of the design, not just a basic section at the bottom. Add some nice animations and small details, but keep it clean.
+> 
+> Also, I noticed the placeholders in the portfolio project card. Please don't invent anything. Leave them as they are for now, and remind me to replace them with the correct information later.
+> 
+> Test everything on all pages, including mobile and dark mode. Commit and push the changes to GitHub when you're done, then show me the result and wait for my approval before Step 7.
+
+### Claude
+
+The concept board file has no footer mockup, only the plan I described when proposing the redesign. Let me find exactly what I promised then:
+
+Now the footer styles, replacing the old footer block in `components.css`:
+
+The copy logic was written together with the markup, so on to testing:
+
+The footer intro animates fully: "04 — contact", the giant "Let's *talk*", and the rose circuit trace drawn underneath with the dot at its end. Now a real click on a Copy button:
+
+Both are fixed: the email stays on one line with Copy beside the label, and the toast is a single wide pill. Last: the "Contact" and "Back to top" links on the Home page, and the console:
+
+"Contact" now lands with the footer exactly below the 68px navbar (thanks to `scroll-margin-top`), "Back to top" returns to 0, and there are no new console errors. Cleaning up, logging, committing:
+
