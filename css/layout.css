@@ -28,19 +28,37 @@ main {
   padding: 0 var(--space-6);
 }
 
-/* Page title block used at the top of About and Projects */
+/* Page title block used at the top of About and Projects.
+   Optional parts, animated once when the page opens (same style as the Home hero):
+     .page-intro__label        "02 — about" in mono, fades in
+     .page-intro__title-line   inside a .line-mask: the title slides up
+     .page-intro__text         fades in last */
 .page-intro {
-  max-width: 680px;
-  margin-bottom: var(--space-12);
+  max-width: 720px;
+  margin-bottom: var(--space-16);
 }
 
 .page-intro h1 {
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-6);
 }
 
 .page-intro p {
   font-size: var(--font-size-lg);
   color: var(--color-text-muted);
+}
+
+.page-intro__label {
+  margin-bottom: var(--space-4);
+  animation: fade-up var(--duration-slow) var(--ease-out) 0.1s both;
+}
+
+.page-intro__title-line {
+  display: inline-block;
+  animation: slide-up var(--duration-slow) var(--ease-out) 0.2s both;
+}
+
+.page-intro__text {
+  animation: fade-up var(--duration-slow) var(--ease-out) 0.45s both;
 }
 
 /* ---------- Responsive ---------- */
@@ -55,6 +73,6 @@ main {
   }
 
   .page-intro {
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-12);
   }
 }

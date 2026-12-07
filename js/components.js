@@ -106,7 +106,7 @@ function renderFooter() {
 
   footer.innerHTML = `
     <div class="footer container" id="contact">
-      <div class="footer__top">
+      <div class="footer__top" data-reveal>
         <div class="footer__contact">
           <h2 class="footer__title">Get in touch</h2>
           <ul class="footer__emails">${emailItems}</ul>

@@ -1,70 +1,164 @@
 /* ==========================================================================
    about.css
-   Styles used only on about.html: sections, education timeline, skills.
+   Styles used only on about.html: numbered sections, the education
+   timeline that draws itself while you scroll, and the skill chips.
    ========================================================================== */
 
+/* ---------- 1. Numbered sections ----------
+   Desktop: number + title in a narrow left column, content on the right.
+   The left column "sticks" while you read the content next to it.
+   Phones/tablets: one column (see section 4). */
 .about-section {
-  margin-bottom: var(--space-12);
-}
-
-/* Section title with a short accent line under it */
-.about-section h2 {
-  margin-bottom: var(--space-6);
-}
-
-.about-section h2::after {
-  content: "";
-  display: block;
-  width: 48px;
-  height: 4px;
-  margin-top: var(--space-3);
-  border-radius: 2px;
-  background-color: var(--color-accent);
-}
-
-/* Normal lists inside sections (certificates, activities) */
-.about-section > ul:not(.timeline):not(.skill-list) {
   display: grid;
-  gap: var(--space-3);
-  padding-left: var(--space-6);
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--space-12);
+  padding: var(--space-16) 0;
+  border-top: 1px solid var(--color-border);
 }
 
-/* ---------- Education timeline ---------- */
+.about-section:last-of-type {
+  padding-bottom: var(--space-8);
+}
+
+.about-section__header {
+  align-self: start;
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-8));
+}
+
+.about-section__number {
+  margin-bottom: var(--space-2);
+}
+
+.about-section__header h2 {
+  margin: 0;
+}
+
+.about-section__body {
+  max-width: 640px;
+}
+
+/* ---------- 2. Education timeline ----------
+   Layers (from back to front):
+     ::before          pale track, always full height
+     ::after           rose line that grows from top to bottom (--progress, 0 → 1)
+     .timeline__robot  rose dot riding at the tip of the line (--tip-y in px)
+   js/motion.js sets --progress and --tip-y while you scroll.
+   Default values = fully drawn, so without JavaScript everything is visible. */
 .timeline {
+  --line-x: 7px;                      /* center of the line, from the left edge */
+  --progress: 1;
+  --tip-y: 0px;
+  position: relative;
   list-style: none;
   padding: 0;
-  border-left: 2px solid var(--color-border);
+}
+
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: calc(var(--line-x) - 1px);
+  width: 2px;
+  border-radius: 1px;
+}
+
+.timeline::before {
+  background-color: var(--color-border);
+}
+
+.timeline::after {
+  background-color: var(--color-accent);
+  transform: scaleY(var(--progress));
+  transform-origin: top;
+}
+
+/* The robot dot: a small rose circle with a soft glow.
+   --tip-y is measured from the top of the list, so the dot starts at top: 0 */
+.timeline__robot {
+  position: absolute;
+  top: 0;
+  left: calc(var(--line-x) - 6px);
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  box-shadow: 0 0 0 5px var(--color-accent-soft);
+  transform: translateY(calc(var(--tip-y) - 6px));
+}
+
+/* No JavaScript or reduced motion: the line is simply drawn in full,
+   so the robot dot has nothing to ride along and is hidden */
+html:not(.motion-ready) .timeline__robot {
+  display: none;
+}
+
+/* Before JavaScript measures the timeline the dot is hidden,
+   so it never flashes in the wrong place */
+.motion-ready .timeline__robot {
+  opacity: 0;
+}
+
+.motion-ready .timeline.is-measured .timeline__robot {
+  opacity: 1;
+  transition: opacity var(--duration-base) var(--ease-out);
 }
 
 .timeline__item {
   position: relative;
-  padding: 0 0 var(--space-8) var(--space-8);
+  padding: 0 0 var(--space-12) var(--space-12);
 }
 
 .timeline__item:last-child {
   padding-bottom: 0;
 }
 
-/* The dot on the timeline line */
+/* A dot for each school: an empty ring until the line reaches it */
 .timeline__item::before {
   content: "";
   position: absolute;
-  left: -9px;                        /* centers the 16px dot on the 2px line */
-  top: 6px;
+  left: 0;
+  top: 4px;
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background-color: var(--color-surface);
-  border: 3px solid var(--color-accent);
+  border: 2px solid var(--color-border);
+  background-color: var(--color-bg);
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+/* No JavaScript or reduced motion: every dot is filled (see motion.js) */
+.timeline__item.is-reached::before,
+html:not(.motion-ready) .timeline__item::before {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  transform: scale(0.75);
+}
+
+.timeline__item h3 {
+  margin-bottom: var(--space-1);
 }
 
 .timeline__meta {
+  font-family: var(--font-mono);
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-  margin: var(--space-1) 0 var(--space-2);
+  letter-spacing: 0.02em;
+  color: var(--color-teal);
+  margin-bottom: var(--space-3);
 }
 
-/* ---------- Skills as small "chips" ---------- */
+.timeline__item p:not(.timeline__meta) {
+  color: var(--color-text-muted);
+  line-height: 1.75;
+}
+
+/* ---------- 3. Skill chips ---------- */
 .skill-list {
   display: flex;
   flex-wrap: wrap;
@@ -75,9 +169,63 @@
 
 .skill-list li {
   padding: var(--space-2) var(--space-4);
+  border: 1px solid transparent;
   border-radius: var(--radius-full);
   background-color: var(--color-accent-soft);
   color: var(--color-accent-dark);
   font-weight: 500;
   font-size: var(--font-size-sm);
+}
+
+/* Interests use the teal "circuit" color, so the two lists look different */
+.skill-list--teal li {
+  background-color: var(--color-teal-soft);
+  color: var(--color-teal);
+}
+
+/* Small lift on hover.
+   The scroll reveal already uses "transform", so the hover uses the separate
+   "translate" property: each one keeps its own speed and they never fight.
+   The list below repeats the reveal transitions (with their stagger delay),
+   because writing "transition" replaces the whole list from animations.css. */
+.skill-list li,
+.motion-ready .skill-list li {
+  transition:
+    opacity var(--duration-slow) var(--ease-out) var(--reveal-delay, 0ms),
+    transform var(--duration-slow) var(--ease-out) var(--reveal-delay, 0ms),
+    translate var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .skill-list li:hover {
+    translate: 0 -3px;
+    border-color: currentColor;
+  }
+}
+
+/* ---------- 4. Responsive ---------- */
+/* Tablets and phones: number + title above the content, nothing sticky */
+@media (max-width: 900px) {
+  .about-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+    padding: var(--space-12) 0;
+  }
+
+  .about-section__header {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-section {
+    gap: var(--space-6);
+    padding: var(--space-8) 0;
+  }
+
+  .timeline__item {
+    padding-left: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
 }

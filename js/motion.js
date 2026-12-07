@@ -93,5 +93,80 @@ function initOffscreenPause() {
   });
 }
 
+// ---------- Timeline that draws itself while you scroll ----------
+// For every <ul data-timeline>: the further you scroll, the longer the rose
+// line gets. This function only sets two CSS variables; css/pages/about.css
+// turns them into the line and the robot dot:
+//   --progress  0 (nothing drawn) → 1 (fully drawn)
+//   --tip-y     where the end of the line is, in px from the top of the list
+// Items whose dot the line has passed get the class "is-reached".
+
+// The line's end follows this point of the screen (0.6 = 60% from the top)
+const TIMELINE_READ_POINT = 0.6;
+const TIMELINE_LINE_INSET = 8; // the line starts/ends 8px inside the list (see CSS)
+
+function updateTimeline(timeline) {
+  const rect = timeline.getBoundingClientRect();
+  const readPoint = window.innerHeight * TIMELINE_READ_POINT;
+
+  // How far the reading point has moved through the list, from 0 to 1
+  const progress = Math.min(Math.max((readPoint - rect.top) / rect.height, 0), 1);
+  const lineLength = rect.height - TIMELINE_LINE_INSET * 2;
+  const tipY = TIMELINE_LINE_INSET + progress * lineLength;
+
+  timeline.style.setProperty("--progress", progress.toFixed(4));
+  timeline.style.setProperty("--tip-y", `${tipY.toFixed(1)}px`);
+
+  timeline.querySelectorAll(".timeline__item").forEach((item) => {
+    const dotCenter = item.offsetTop + 12; // the dot sits 4px down and is 16px tall
+    item.classList.toggle("is-reached", tipY >= dotCenter);
+  });
+}
+
+function initTimelines() {
+  const timelines = document.querySelectorAll("[data-timeline]");
+  if (timelines.length === 0) return;
+
+  // Reduced motion / old browser: CSS already shows the full line and filled dots
+  if (!document.documentElement.classList.contains("motion-ready")) return;
+
+  // Only timelines on screen are updated, to keep scrolling light
+  const onScreen = new Set();
+  let frameRequested = false;
+
+  // Scroll events fire very often; requestAnimationFrame groups them
+  // into at most one update per frame the screen actually draws
+  function requestUpdate() {
+    if (frameRequested) return;
+    frameRequested = true;
+    requestAnimationFrame(() => {
+      onScreen.forEach(updateTimeline);
+      frameRequested = false;
+    });
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        onScreen.add(entry.target);
+      } else {
+        onScreen.delete(entry.target);
+        updateTimeline(entry.target); // leave it in the right state (full or empty)
+      }
+    });
+    requestUpdate();
+  });
+
+  timelines.forEach((timeline) => {
+    updateTimeline(timeline);
+    timeline.classList.add("is-measured");
+    observer.observe(timeline);
+  });
+
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate);
+}
+
 initScrollReveal();
 initOffscreenPause();
+initTimelines();

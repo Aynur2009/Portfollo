@@ -1672,3 +1672,100 @@ The hover works: the fill has slid up (`transform: none`), the text turned white
 
 The button fills with rose and the arrow points up-right ↗. Last test, the phone: the hamburger menu, the logo, and that the pill hides in the dropdown.
 
+The logs are updated. Now the Git review:
+
+Everything belongs to Step 3, and there are no content changes beyond the arrow. Committing and pushing:
+
+Step 3 is done and pushed to GitHub as **`bbf5e8e` Redesign step 3: NOT gate theme switch, sliding nav pill, button fills**. The push went through on the first try, and your computer and GitHub are in sync.
+
+#### What changed
+
+##### 1. The NOT gate logo is the dark mode switch
+The navbar now opens with your **NOT gate symbol** next to **"Aynur"**, the same as on the concept board. It's a real button:
+
+- **Click it** and the theme inverts. The new theme **grows out of the logo as a circle** and spreads across the whole page.
+- **The wires show the logic:** in light mode the *input* wire is rose (signal in). In dark mode the *output* wire is rose and the little **"NOT" bubble is filled**, so NOT(light) = dark.
+- **On hover** the gate fills with rose and the bubble "pops". Hover tooltip: *"NOT(light) = dark"*.
+- **Your choice is remembered** on every page and on the next visit. A first-time visitor gets whatever their computer is set to (light or dark).
+
+##### 2. The sliding pill in the navbar
+One soft rose pill sits behind the current page. **Hover another link and it slides over**, then glides back when your mouse leaves. It also follows the **Tab key**, so keyboard users get the same effect. On phones, the dropdown menu keeps the simple highlighted link, because a sliding pill doesn't make sense in a vertical list.
+
+##### 3. Buttons that fill up
+- **"See my projects"**: ink → **fills with rose from the bottom** on hover, and its new arrow **→ turns to ↗**.
+- **"More about me"**: outline → **fills with ink** on hover.
+- Both **push in slightly** when clicked.
+- The GitHub icon tilts playfully on hover.
+
+##### One thing to point out
+On the concept board, the main button was **ink** with a rose fill on hover. I followed the concept, so "See my projects" is now **dark at rest and rose on hover**, instead of rose at rest as in Step 1. If you preferred it rose at rest, it's a one-line change.
+
+`★ Insight ─────────────────────────────────────`
+- **Why `theme.js` loads in `<head>`:** every other script runs at the end of the page. If the theme were set there, a dark-mode visitor would first see the page in **light**, then a flash to dark. Setting `data-theme` before the page is drawn avoids that. Its click handler waits for `DOMContentLoaded`, because the button doesn't exist yet at that point.
+- **One pill instead of four backgrounds:** a single element that *moves* (`transform: translateX(...)`) looks like it's travelling between links. That's what makes it feel alive. JavaScript only sets two CSS variables (`--pill-x`, `--pill-width`), and CSS does the animation.
+- **The button fill is a hidden layer:** `::before` waits just below the button (`translateY(101%)`), clipped by `overflow: hidden`, and slides up on hover. `isolation: isolate` keeps it *behind* the text but *inside* the button.
+`─────────────────────────────────────────────────`
+
+#### How to test it with Live Server
+
+1. **Theme switch:** click the **NOT gate** at the top left. Watch the circle spread from the logo, and look at the wires and bubble change. Then go to *About* and *Projects*: the theme stays the same.
+2. **Remembered:** close the tab, open the site again, and your theme is still there.
+3. **Sliding pill:** move your mouse slowly across *Home → About → Projects → Contact*, then away. Also try pressing **Tab** through the links.
+4. **Buttons:** hover "See my projects" (rose fill and ↗ arrow) and "More about me" (ink fill), then click and hold to feel the press.
+5. **Phone:** DevTools → **Ctrl + Shift + M** → pick a phone. The logo and hamburger are at the top, and the open menu highlights the current page.
+6. **Start fresh:** to see what a first-time visitor gets, run `localStorage.removeItem("theme")` in the Console and refresh.
+
+**Browser note:** the circular switch uses View Transitions, which work in Chrome, Edge and recent Safari and Firefox. Older browsers simply switch the colors instantly, so nothing breaks.
+
+I'll wait for your feedback before starting **Step 4** (scroll reveals, numbered sections and the self-drawing About timeline).
+
+---
+
+## 21. Me  (2026-12-07)
+
+> I checked everything and I really like the result. The NOT gate logo and the dark mode animation are especially cool. Everything looks good so far.
+> 
+> Let's move on to Step 4. I want you to add the scroll animations and improve the About page with the numbered sections and the animated timeline we discussed in the concept.
+> 
+> Keep the animations smooth and make sure they don't distract from the content. Also, please pay attention to the spacing and layout so the About page looks more interesting but still clean and easy to read.
+> 
+> Keep my existing text and information unchanged. Test everything on desktop and mobile, check both light and dark modes, and commit and push everything to GitHub when you're done.
+> 
+> Then show me the changes and wait for my feedback before moving on to Step 5.
+
+### Claude
+
+Step 4 it is. Before designing, I'll re-read the About page and its CSS so every word of your text is kept exactly.
+
+Now the styles. First, the page title block in `layout.css`. It's shared, so the Projects page can reuse it in Step 5:
+
+---
+
+*(The chat got too long here, so the AI continued from an automatic summary of the conversation above.)*
+
+### Claude
+
+`--space-5` and `--space-10` don't exist in the token list. I'll switch to existing tokens rather than invent new ones:
+
+Now the scroll-driven timeline logic in `motion.js`:
+
+No Python here, so the CSS fix didn't apply. I'll use Edit:
+
+I also spotted a double-count: the dot has `top: 8px`, and `--tip-y` already includes that 8px inset. I'll set `top: 0`.
+
+Now testing in the browser:
+
+The pane is narrower than 1280px, so the screenshot is cropped. I'll check the layout with measurements and scroll through the timeline:
+
+The scroll logic works: the line grows from 0 to 1, the dots light up in order, and the robot dot follows the tip. Now a visual check at the pane's real size:
+
+The two-column layout looks right: number + title on the left, timeline with filled dots on the right. Next: the robot dot mid-scroll, then dark mode.
+
+Dark mode reads well: pink line, teal meta label. The robot sits lower, out of this crop. I'll check on mobile, where the whole width fits:
+
+The footer works. Earlier the check just ran too soon (it's mid-fade at this moment). Now the chip fix:
+
+Two warning signs: the export says only 22 messages, which sounds too few, and the leak check found 1 match. I'll check both before committing:
+
+I'll teach the export script to swap the compaction summary for a short neutral note instead of printing it as one of the user's messages:
+

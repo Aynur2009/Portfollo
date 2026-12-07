@@ -19,58 +19,84 @@
   <header id="site-header" class="site-header"></header>
 
   <main>
+    <!-- Page title: label, then "About me" slides up like the name on the Home page -->
     <section class="page-intro">
-      <h1>About me</h1>
-      <p>
+      <p class="label page-intro__label" aria-hidden="true">02 — about</p>
+      <h1 class="page-intro__title">
+        <span class="line-mask"><span class="page-intro__title-line">About <em>me</em></span></span>
+      </h1>
+      <p class="page-intro__text">
         I like working with other people and I am always interested in learning new things.
         I enjoy spending my free time learning something new, especially about programming
         and technology.
       </p>
     </section>
 
-    <section class="about-section" id="education">
-      <h2>Education</h2>
-      <ul class="timeline">
-        <li class="timeline__item">
-          <h3>ADA University</h3>
-          <p class="timeline__meta">Information Technology · 2026 – present</p>
-          <p>
-            I started studying IT at ADA University this year. I love the atmosphere of our
-            university: it is very modern and convenient for students. The teachers' teaching
-            methods are very clear and easy to understand.
-          </p>
-        </li>
-        <li class="timeline__item">
-          <h3>KASPI School</h3>
-          <p class="timeline__meta">2015 – 2026</p>
-          <p>
-            KASPI helped me improve myself not only in education but also in communication and
-            working with other people. I spent many years there and made a lot of good memories.
-            It was an important part of my life and helped me become the person I am today.
-          </p>
-        </li>
-      </ul>
+    <!-- Each section: number + title on the left, content on the right (one column on phones) -->
+    <section class="about-section" id="education" aria-labelledby="education-title">
+      <header class="about-section__header" data-reveal>
+        <p class="about-section__number label" aria-hidden="true">02.1</p>
+        <h2 id="education-title">Education</h2>
+      </header>
+
+      <div class="about-section__body">
+        <!-- data-timeline: js/motion.js draws the line as you scroll,
+             and the rose "robot" dot rides at its tip -->
+        <ul class="timeline" data-timeline>
+          <li class="timeline__robot" aria-hidden="true"></li>
+          <li class="timeline__item" data-reveal>
+            <h3>ADA University</h3>
+            <p class="timeline__meta">Information Technology · 2026 – present</p>
+            <p>
+              I started studying IT at ADA University this year. I love the atmosphere of our
+              university: it is very modern and convenient for students. The teachers' teaching
+              methods are very clear and easy to understand.
+            </p>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <h3>KASPI School</h3>
+            <p class="timeline__meta">2015 – 2026</p>
+            <p>
+              KASPI helped me improve myself not only in education but also in communication and
+              working with other people. I spent many years there and made a lot of good memories.
+              It was an important part of my life and helped me become the person I am today.
+            </p>
+          </li>
+        </ul>
+      </div>
     </section>
 
-    <section class="about-section" id="skills">
-      <h2>Skills</h2>
-      <ul class="skill-list">
-        <li>Communication</li>
-        <li>Teamwork</li>
-        <li>Problem solving</li>
-        <li>Fast learning</li>
-        <li>Creativity</li>
-      </ul>
+    <section class="about-section" id="skills" aria-labelledby="skills-title">
+      <header class="about-section__header" data-reveal>
+        <p class="about-section__number label" aria-hidden="true">02.2</p>
+        <h2 id="skills-title">Skills</h2>
+      </header>
+
+      <div class="about-section__body">
+        <ul class="skill-list" data-reveal-stagger>
+          <li>Communication</li>
+          <li>Teamwork</li>
+          <li>Problem solving</li>
+          <li>Fast learning</li>
+          <li>Creativity</li>
+        </ul>
+      </div>
     </section>
 
-    <section class="about-section" id="activities">
-      <h2>Activities &amp; interests</h2>
-      <ul class="skill-list">
-        <li>Coding</li>
-        <li>Reading books</li>
-        <li>Robotics</li>
-        <li>Exploring new technologies</li>
-      </ul>
+    <section class="about-section" id="activities" aria-labelledby="activities-title">
+      <header class="about-section__header" data-reveal>
+        <p class="about-section__number label" aria-hidden="true">02.3</p>
+        <h2 id="activities-title">Activities &amp; interests</h2>
+      </header>
+
+      <div class="about-section__body">
+        <ul class="skill-list skill-list--teal" data-reveal-stagger>
+          <li>Coding</li>
+          <li>Reading books</li>
+          <li>Robotics</li>
+          <li>Exploring new technologies</li>
+        </ul>
+      </div>
     </section>
   </main>
 

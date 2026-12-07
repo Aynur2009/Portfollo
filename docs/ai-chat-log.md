@@ -311,3 +311,19 @@ The full conversation, with every answer in full, is in [ai-chat-full.md](ai-cha
 - Tested on desktop and phone, light and dark, the theme saved across pages, and the hover states.
 
 **Files created or changed:** `js/theme.js` (new), `js/components.js`, `js/nav.js`, `css/components.css`, `css/animations.css`, `index.html`, `about.html`, `projects.html`
+
+### 20. Step 4 of the redesign: scroll reveals and About page
+
+**My question:**
+> I checked everything and I really like the result. The NOT gate logo and the dark mode animation are especially cool. Everything looks good so far. Let's move on to Step 4. I want you to add the scroll animations and improve the About page with the numbered sections and the animated timeline we discussed in the concept. Keep the animations smooth and make sure they don't distract from the content. Also, please pay attention to the spacing and layout so the About page looks more interesting but still clean and easy to read. Keep my existing text and information unchanged. Test everything on desktop and mobile, check both light and dark modes, and commit and push everything to GitHub when you're done. Then show me the changes and wait for my feedback before moving on to Step 5.
+
+**AI answer (summary):**
+- **Page title**: "02 — about" label, and "About *me*" slides up from behind an edge like my name on the Home page; the intro text fades in after it.
+- **Numbered sections** (02.1 Education, 02.2 Skills, 02.3 Activities & interests): on desktop the number and title sit in a left column that stays in place (sticky) while you read the content on the right; thin lines separate the sections. On tablets and phones everything is one column.
+- **Self-drawing timeline**: while you scroll, a rose line grows down the education timeline, with a small rose "robot" dot riding at its tip (like the line-follower robot). Each school's dot fills in when the line reaches it. Written in `js/motion.js`; it only runs while the timeline is on screen, once per frame.
+- **Chips**: skills are rose, interests are teal; they appear one after another and lift a little on hover.
+- **Scroll reveals**: section titles, timeline items, chips and the footer (on every page) rise in softly the first time you scroll to them.
+- Without JavaScript or with "reduce motion" turned on, everything is shown right away, with the timeline fully drawn.
+- All my text is unchanged. Tested at 1280×800 and 375×812, light and dark mode.
+
+**Files created or changed:** `about.html`, `css/pages/about.css`, `css/layout.css`, `js/motion.js`, `js/components.js`
