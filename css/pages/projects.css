@@ -39,7 +39,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--color-accent-soft), #c9e3e3);
+  background: linear-gradient(135deg, var(--color-accent-soft), var(--color-teal-soft));
   color: var(--color-accent);
   font-size: 4rem;
   font-weight: 700;

@@ -1,29 +1,51 @@
 /* ==========================================================================
    base.css
-   Design tokens (colors, fonts, sizes) and a small browser reset.
+   Design tokens (colors, fonts, sizes, motion) and a small browser reset.
    Every other CSS file uses the variables defined here, so changing a
    value in :root updates the whole site.
+
+   Design direction: "Circuit & Rose"
+   Colors come from the portrait photo: rose backdrop, ink-black dress,
+   gold jewellery. Teal stays as a second accent.
    ========================================================================== */
 
-/* ---------- 1. Design tokens ---------- */
+/* ---------- 1. Design tokens (light theme, the default) ---------- */
 :root {
-  /* Colors */
-  --color-bg: #f7f6f2;            /* page background: warm off-white */
-  --color-surface: #ffffff;       /* cards, navbar */
-  --color-text: #1d1f23;          /* main text: near-black */
-  --color-text-muted: #5b6270;    /* secondary text */
-  --color-border: #e3e1da;        /* thin lines and outlines */
-  --color-accent: #1f6f78;        /* main brand color: deep teal */
-  --color-accent-dark: #17545b;   /* accent on hover */
-  --color-accent-soft: #e2f0f0;   /* light accent background */
+  /* Base colors */
+  --color-bg: #faf5f2;            /* "paper": warm off-white with a hint of rose */
+  --color-surface: #fffdfb;       /* cards, footer */
+  --color-text: #1a1418;          /* "ink": near-black with a warm tone */
+  --color-text-muted: #6b5e65;    /* secondary text */
+  --color-border: #eadfdc;        /* thin lines and outlines */
+  --color-header-bg: rgba(250, 245, 242, 0.86); /* see-through navbar */
+  --color-dot: rgba(26, 20, 24, 0.07);          /* dots in the page background */
 
-  /* Typography */
+  /* Main accent: rose */
+  --color-accent: #b5566b;        /* deep rose: links, buttons, active states */
+  --color-accent-dark: #93405a;   /* rose on hover */
+  --color-accent-soft: #f6e3e6;   /* light rose backgrounds (chips, pills) */
+  --color-rose: #d4808f;          /* the photo's rose: decoration only, not for text */
+  --color-on-accent: #ffffff;     /* text on top of a rose button */
+
+  /* Second accent: teal (the original site color) */
+  --color-teal: #1f6f78;
+  --color-teal-soft: #e0eeee;
+
+  /* Detail color: gold, from the jewellery in the photo */
+  --color-gold: #b8935a;
+
+  /* Typography: three families, all already installed on most computers */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
+
+  --font-size-xs: 0.75rem;    /* 12px: mono labels */
   --font-size-sm: 0.875rem;   /* 14px */
   --font-size-base: 1rem;     /* 16px */
   --font-size-lg: 1.25rem;    /* 20px */
-  --font-size-xl: 1.75rem;    /* 28px */
-  --font-size-2xl: clamp(2.25rem, 5vw, 3.5rem); /* grows with screen width */
+  --font-size-xl: clamp(1.75rem, 3vw, 2.25rem);  /* 28px → 36px */
+  --font-size-2xl: clamp(2.5rem, 6vw, 4.5rem);   /* 40px → 72px: page titles */
+  --font-size-display: clamp(3.25rem, 9vw, 7rem); /* 52px → 112px: the hero name */
   --line-height: 1.65;
 
   /* Spacing scale: use these instead of random pixel values */
@@ -35,21 +57,62 @@
   --space-8: 2rem;
   --space-12: 3rem;
   --space-16: 4rem;
+  --space-24: 6rem;
 
   /* Shapes and effects */
   --radius-sm: 6px;
-  --radius-md: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
   --radius-full: 999px;
-  --shadow-sm: 0 1px 2px rgba(20, 24, 31, 0.06);
-  --shadow-md: 0 6px 20px rgba(20, 24, 31, 0.08);
-  --transition: 180ms ease;
+  --shadow-sm: 0 1px 2px rgba(26, 20, 24, 0.06);
+  --shadow-md: 0 10px 30px -12px rgba(26, 20, 24, 0.18);
+  --shadow-rose: 0 30px 60px -30px rgba(147, 64, 90, 0.45);
+
+  /* Motion: durations and easing curves shared by every animation */
+  --transition: 200ms ease;
+  --duration-fast: 200ms;
+  --duration-base: 450ms;
+  --duration-slow: 900ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);     /* fast start, soft landing */
+  --ease-in-out: cubic-bezier(0.6, 0.05, 0.2, 1); /* for things that slide across */
 
   /* Layout */
-  --max-width: 1080px;
-  --header-height: 64px;
+  --max-width: 1120px;
+  --header-height: 68px;
+
+  color-scheme: light;  /* tells the browser to draw light scrollbars and form controls */
 }
 
-/* ---------- 2. Reset ---------- */
+/* ---------- 2. Dark theme ----------
+   Switched on by adding data-theme="dark" to <html>.
+   (The NOT gate logo will do this in Step 3.)
+   Only the colors change: every component reads these variables. */
+[data-theme="dark"] {
+  --color-bg: #141015;
+  --color-surface: #1d171d;
+  --color-text: #f6ecee;
+  --color-text-muted: #b6a5ad;
+  --color-border: #33282f;
+  --color-header-bg: rgba(20, 16, 21, 0.82);
+  --color-dot: rgba(246, 236, 238, 0.06);
+
+  --color-accent: #e597a5;        /* lighter rose, readable on dark backgrounds */
+  --color-accent-dark: #f2b6c0;
+  --color-accent-soft: #3a2630;
+  --color-on-accent: #1a1418;
+
+  --color-teal: #5fb3bb;
+  --color-teal-soft: #19302f;
+  --color-gold: #d2b07a;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  --shadow-rose: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+
+  color-scheme: dark;
+}
+
+/* ---------- 3. Reset ---------- */
 /* Make width/height include padding and border (much easier to reason about) */
 *,
 *::before,
@@ -71,7 +134,7 @@ img {
   max-width: 100%;
 }
 
-/* ---------- 3. Global typography ---------- */
+/* ---------- 4. Global typography and background ---------- */
 html {
   scroll-behavior: smooth;
 }
@@ -82,17 +145,35 @@ body {
   line-height: var(--line-height);
   color: var(--color-text);
   background-color: var(--color-bg);
+  /* "Circuit board" dot grid: one tiny dot every 24px, drawn by CSS (no image file) */
+  background-image: radial-gradient(var(--color-dot) 1px, transparent 1.5px);
+  background-size: 24px 24px;
   -webkit-font-smoothing: antialiased;
+  transition: background-color var(--duration-base) ease, color var(--duration-base) ease;
 }
 
-h1, h2, h3 {
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+/* Big headings use the elegant serif; smaller ones stay sans-serif */
+h1, h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 h1 { font-size: var(--font-size-2xl); }
 h2 { font-size: var(--font-size-xl); }
 h3 { font-size: var(--font-size-lg); }
+
+/* Italic words inside a heading get the rose color: <h1>About <em>me</em></h1> */
+h1 em,
+h2 em {
+  color: var(--color-accent);
+}
 
 a {
   color: var(--color-accent);
@@ -105,6 +186,12 @@ a:hover {
   color: var(--color-accent-dark);
 }
 
+/* Selected text in rose instead of the browser's default blue */
+::selection {
+  background-color: var(--color-accent-soft);
+  color: var(--color-text);
+}
+
 /* Visible outline for keyboard users only (not on mouse click) */
 :focus-visible {
   outline: 3px solid var(--color-accent);
@@ -112,13 +199,22 @@ a:hover {
   border-radius: var(--radius-sm);
 }
 
-/* Respect users who turned off animations in their system settings */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-    animation: none !important;
-  }
+/* Small monospace label for the "tech" details, e.g. "01 — hello, world" */
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Text only for screen readers (hidden visually) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }

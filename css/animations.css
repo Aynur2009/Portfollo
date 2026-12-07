@@ -1,0 +1,109 @@
+/* ==========================================================================
+   animations.css
+   Every animation of the site lives here, so motion is easy to find,
+   reuse and switch off.
+
+   Rules this file follows:
+   - Only "transform" and "opacity" are animated: the browser can do these
+     on the graphics card without recalculating the layout, so they stay smooth.
+   - Timing comes from the tokens in base.css (--duration-*, --ease-*).
+   - Users who turn on "reduce motion" in their system get no movement (section 4).
+   ========================================================================== */
+
+/* ---------- 1. Reusable keyframes ---------- */
+
+/* Rise up while fading in: the default entrance */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* A line of text sliding up from behind an invisible edge (used for headings) */
+@keyframes slide-up {
+  from { transform: translateY(105%); }
+  to   { transform: none; }
+}
+
+/* Draws an SVG line: needs stroke-dasharray / stroke-dashoffset on the path */
+@keyframes draw-line {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Gentle up-and-down floating */
+@keyframes float {
+  50% { transform: translateY(-8px); }
+}
+
+/* ---------- 2. Scroll reveal system ----------
+   Usage in HTML:
+     <section data-reveal>…</section>              rises in when scrolled into view
+     <section data-reveal="fade">…</section>       fades in without moving
+     <ul data-reveal-stagger> <li>…</li> … </ul>  children appear one after another
+
+   js/motion.js adds the class "motion-ready" to <html> and "is-visible"
+   to each element when it enters the screen. Without JavaScript, nothing
+   is hidden, so the content is always readable. */
+
+.motion-ready [data-reveal],
+.motion-ready [data-reveal-stagger] > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms); /* set per element by motion.js for staggers */
+}
+
+.motion-ready [data-reveal="fade"] {
+  transform: none;
+}
+
+.motion-ready [data-reveal].is-visible,
+.motion-ready [data-reveal-stagger] > .is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 3. Small utilities ---------- */
+
+/* Wrap a heading line in this to use the slide-up effect:
+   <span class="line-mask"><span>Text</span></span> */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em; /* room for letters like "g" and "y" */
+}
+
+/* ---------- 4. Reduced motion ----------
+   When the user asks their system for less motion, every animation and
+   transition finishes instantly and revealed elements are simply shown. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .motion-ready [data-reveal],
+  .motion-ready [data-reveal-stagger] > * {
+    opacity: 1;
+    transform: none;
+  }
+}

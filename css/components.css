@@ -10,7 +10,7 @@
   position: sticky;            /* stays at the top while scrolling */
   top: 0;
   z-index: 100;                /* above the page content */
-  background-color: rgba(247, 246, 242, 0.9);
+  background-color: var(--color-header-bg);
   backdrop-filter: blur(8px);  /* frosted-glass effect over content */
   border-bottom: 1px solid var(--color-border);
 }
@@ -261,12 +261,12 @@
 /* Filled button: the main action */
 .button--primary {
   background-color: var(--color-accent);
-  color: #ffffff;
+  color: var(--color-on-accent);
 }
 
 .button--primary:hover {
   background-color: var(--color-accent-dark);
-  color: #ffffff;
+  color: var(--color-on-accent);
 }
 
 /* Outlined button: the second action */
