@@ -7,7 +7,7 @@ A personal portfolio website built with plain HTML, CSS and JavaScript, as a pro
 ## Pages
 
 - **Home** (`index.html`): profile photo and a short introduction
-- **About** (`about.html`): background, education, qualifications and activities
+- **About** (`about.html`): background, education, skills and interests
 - **Projects** (`projects.html`): projects with descriptions, images and links
 
 ## Tech stack
@@ -34,14 +34,19 @@ A personal portfolio website built with plain HTML, CSS and JavaScript, as a pro
 │   └── data/           Project content
 ├── assets/             Images and icons
 └── docs/
-    └── ai-chat-log.md  Record of my conversations with an AI assistant
+    ├── ai-chat-log.md  Summary of my conversations with an AI assistant
+    └── ai-chat-full.md Full transcript of those conversations
 ```
 
 ## AI assistance
 
 I used an AI assistant (Claude) to learn the concepts and to help with the code structure.
-All my questions and a summary of each answer are in [docs/ai-chat-log.md](docs/ai-chat-log.md).
-The personal text on the site is written by me.
+
+- [docs/ai-chat-log.md](docs/ai-chat-log.md): my questions and a short summary of each answer
+- [docs/ai-chat-full.md](docs/ai-chat-full.md): the full conversation, with every answer in full
+
+The personal text on the site is written by me. The descriptions of my logic gates, teaching
+and GENIUS Olympiad projects were drafted by the AI from my own explanations, at my request.
 
 ## How to run
 
