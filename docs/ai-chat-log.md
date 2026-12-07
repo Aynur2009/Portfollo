@@ -376,3 +376,22 @@ The full conversation, with every answer in full, is in [ai-chat-full.md](ai-cha
 - Tested on Home, About and Projects, desktop and phone, light and dark, with real clicks on the copy buttons.
 
 **Files created or changed:** `js/components.js`, `css/components.css`
+
+### 23. Simpler, more minimal footer
+
+**My question:**
+> I like the overall style and animations, but I think the footer is a bit too big and doesn't look very professional. Can you make it simpler, cleaner and more minimal?
+>
+> I still want it to match the Circuit & Rose design, but without taking up too much space. Keep only the important elements, make the spacing more balanced and give it a more elegant look.
+>
+> Please don't change anything else on the website. Just improve the footer and keep it consistent with the rest of the design.
+
+**AI answer (summary):**
+- The footer is now about a third of its old height (229px on desktop instead of about 700px).
+- Desktop: "04 — contact" and a smaller "Let's *talk*" on the left, the two emails on the right, both columns ending on the same line. Phones: one column.
+- Removed the giant heading, the big drawn circuit line, the large email rows and the GitHub pill. The only circuit detail left is a short rose trace with a dot on the footer's top border.
+- The copy button is now a small round icon that turns into a rose check mark; the "Copied!" message stays.
+- The bottom line has the copyright, a simple GitHub link and "Back to top".
+- Nothing else on the website was changed. Tested on all pages, desktop and phone, light and dark, with real clicks on the copy buttons.
+
+**Files created or changed:** `js/components.js`, `css/components.css`

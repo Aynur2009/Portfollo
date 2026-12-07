@@ -100,17 +100,16 @@ const COPY_ICON = `
   </svg>`;
 
 // ---------- 3. Footer ----------
-// "04 — contact", a big "Let's talk" with a circuit trace under it,
-// one row per email (with a copy button), then the GitHub link.
+// Compact: "Let's talk" on the left, the emails (with copy buttons) on the
+// right, and a thin bottom line with copyright, GitHub and "Back to top".
 function createEmailRow(email) {
   return `
     <li class="footer__email">
       <span class="footer__label">${email.label}</span>
       <a class="footer__email-link" href="mailto:${email.address}">${email.address}</a>
       <button class="footer__copy" type="button" data-copy="${email.address}"
-              aria-label="Copy ${email.label.toLowerCase()} email address">
+              aria-label="Copy ${email.label.toLowerCase()} email address" title="Copy">
         ${COPY_ICON}
-        <span class="footer__copy-text">Copy</span>
       </button>
     </li>`;
 }
@@ -124,19 +123,14 @@ function renderFooter() {
 
   footer.innerHTML = `
     <div class="footer container" id="contact">
-      <div class="footer__intro" data-reveal="fade">
-        <p class="label footer__number" aria-hidden="true">04 — contact</p>
-        <h2 class="footer__title">
-          <span class="line-mask"><span class="footer__title-line">Let's <em>talk</em></span></span>
-        </h2>
-        <!-- A circuit trace that draws itself under the title, ending in a dot -->
-        <svg class="footer__trace" viewBox="0 0 400 24" aria-hidden="true" focusable="false">
-          <path class="footer__trace-line" pathLength="1" d="M 2 18 H 150 L 162 6 H 300 L 312 18 H 384"/>
-          <circle class="footer__trace-dot" cx="390" cy="18" r="5"/>
-        </svg>
-      </div>
+      <div class="footer__main" data-reveal>
+        <div class="footer__intro">
+          <p class="label footer__number" aria-hidden="true">04 — contact</p>
+          <h2 class="footer__title">Let's <em>talk</em></h2>
+        </div>
 
-      <ul class="footer__emails" data-reveal-stagger>${emailItems}</ul>
+        <ul class="footer__emails">${emailItems}</ul>
+      </div>
 
       <div class="footer__bottom">
         <p>&copy; ${year} ${SITE_CONFIG.name}. Built with HTML, CSS and JavaScript.</p>
@@ -200,17 +194,12 @@ async function handleCopyClick(event) {
   if (!button) return;
 
   const address = button.dataset.copy;
-  const label = button.querySelector(".footer__copy-text");
 
   try {
     await copyText(address);
-    button.classList.add("is-copied");
-    label.textContent = "Copied";
+    button.classList.add("is-copied"); // the icon turns into a check mark
     showToast(`Copied! ${address}`);
-    setTimeout(() => {
-      button.classList.remove("is-copied");
-      label.textContent = "Copy";
-    }, 2000);
+    setTimeout(() => button.classList.remove("is-copied"), 2000);
   } catch (error) {
     showToast("Could not copy. Please select the email and copy it by hand.");
   }
