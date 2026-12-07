@@ -176,3 +176,30 @@ All personal text on the site (introduction, background, project descriptions) i
 - Tested: 3 columns on desktop, 1 column on a phone.
 
 **Files created or changed:** `js/components.js`, `js/data/projects-data.js`, `js/projects.js`, `css/pages/projects.css`
+
+---
+
+## Session 2 – 2026-12-07
+
+### 13. Adding my real projects
+
+**My question** (sent with three photos):
+> Okay, now I want to add my other projects. I will send you some pictures.
+>
+> In the first picture, we were working with logic gates. We had AND, OR and NOR gates, and I personally made the NOT gate.
+>
+> In the second picture, we were teaching children how to code and helping them learn programming.
+>
+> In the third picture, we participated in the GENIUS Olympiad in the USA and represented Azerbaijan in robotics.
+>
+> I want you to add these three projects to my Projects page. Please look at the pictures and write 2-3 simple sentences for each project. Don't make the descriptions too formal or use complicated words. I want them to sound natural, like I wrote them myself.
+>
+> Also, add suitable tags for each project and use the existing structure of my projects-data.js file. Don't change anything else.
+
+**AI answer (summary):**
+- Copied the photos to `assets/images/projects/` as `logic-gates.webp`, `coding-class.webp` and `genius-olympiad.webp`.
+- Replaced the two placeholder entries in `projects-data.js` with three projects: "Building logic gates", "Teaching kids to code" and "GENIUS Olympiad in the USA". Each has a short context line, tags and alt text describing the photo. The portfolio entry was not changed.
+- **Note:** the project descriptions were drafted by the AI from my explanations, at my request. I checked them and can edit them in my own words.
+- Tested: all three photos load and the cards display correctly.
+
+**Files created or changed:** `js/data/projects-data.js`, three images in `assets/images/projects/`

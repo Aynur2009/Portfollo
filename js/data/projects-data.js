@@ -32,24 +32,45 @@ const PROJECTS = [
     },
   },
   {
-    title: "[PROJECT 2 TITLE]",
-    context: "[COURSE / PERSONAL / HACKATHON] · [YEAR]",
-    description: "[WHAT IT DOES, WHY YOU MADE IT, YOUR PART IN IT]",
-    image: "",
-    imageAlt: "[DESCRIBE THE SCREENSHOT]",
-    tags: ["[TOOL 1]", "[TOOL 2]"],
+    title: "Building logic gates",
+    context: "Team project",
+    description:
+      "In this project our team worked with logic gates. My teammates made the AND, OR " +
+      "and NOR gates, and I made the NOT gate myself. It helped me see how computers " +
+      "make simple yes-or-no decisions.",
+    image: "assets/images/projects/logic-gates.webp",
+    imageAlt: "Placing a small LEGO robot on a track made of black tape on the floor",
+    tags: ["Logic gates", "Digital logic", "Robotics", "Teamwork"],
     links: {
       codeUrl: "",
       demoUrl: "",
     },
   },
   {
-    title: "[PROJECT 3 TITLE]",
-    context: "[COURSE / PERSONAL / HACKATHON] · [YEAR]",
-    description: "[WHAT IT DOES, WHY YOU MADE IT, YOUR PART IN IT]",
-    image: "",
-    imageAlt: "[DESCRIBE THE SCREENSHOT]",
-    tags: ["[TOOL 1]", "[TOOL 2]"],
+    title: "Teaching kids to code",
+    context: "Volunteering · CS Education Week 2026",
+    description:
+      "During CS Education Week we spent a lesson with school kids and taught them the " +
+      "basics of coding. We helped them with their first programs, and at the end " +
+      "everyone got a certificate. Seeing them get excited about programming was the best part.",
+    image: "assets/images/projects/coding-class.webp",
+    imageAlt: "Group selfie with a class of school students holding their certificates",
+    tags: ["Teaching", "Coding for kids", "Hour of AI", "Volunteering"],
+    links: {
+      codeUrl: "",
+      demoUrl: "",
+    },
+  },
+  {
+    title: "GENIUS Olympiad in the USA",
+    context: "International competition · Robotics",
+    description:
+      "Our team went to the GENIUS Olympiad in the USA and represented Azerbaijan in " +
+      "robotics. It was amazing to meet students from so many different countries and " +
+      "see what they had built.",
+    image: "assets/images/projects/genius-olympiad.webp",
+    imageAlt: "Students on stage at the GENIUS Olympiad holding their countries' flags, including Azerbaijan",
+    tags: ["Robotics", "Competition", "Teamwork", "International"],
     links: {
       codeUrl: "",
       demoUrl: "",
