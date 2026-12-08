@@ -197,23 +197,36 @@ main:focus {
     opacity var(--duration-fast) ease;
 }
 
-/* GitHub icon link */
-.navbar__github {
+/* GitHub and LinkedIn icon links, side by side */
+.navbar__socials {
+  display: flex;
+  gap: var(--space-1);
+  margin-left: var(--space-2);
+}
+
+.navbar__github,
+.navbar__linkedin {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 40px;
-  margin-left: var(--space-2);
   border-radius: var(--radius-full);
   color: var(--color-text);
   transition: background-color var(--transition), color var(--transition), transform var(--duration-base) var(--ease-out);
 }
 
-.navbar__github:hover {
+.navbar__github:hover,
+.navbar__linkedin:hover {
   color: var(--color-accent);
   background-color: var(--color-accent-soft);
   transform: rotate(-8deg) scale(1.08);
+}
+
+.navbar__linkedin svg {
+  width: 20px;                 /* the square logo looks bigger than GitHub's round one */
+  height: 20px;
+  fill: currentColor;
 }
 
 .navbar__github svg {
@@ -292,7 +305,7 @@ main:focus {
     background-color: var(--color-accent-soft);
   }
 
-  .navbar__github {
+  .navbar__socials {
     margin: var(--space-2) 0 0 var(--space-2);
   }
 }

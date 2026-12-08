@@ -10,6 +10,7 @@ const SITE_CONFIG = {
   name: "Aynur Mammadzade",
   shortName: "Aynur",            // shown next to the NOT gate logo in the navbar
   repoUrl: "https://github.com/Aynur2009/Portfollo",
+  linkedinUrl: "https://www.linkedin.com/in/aynur-mammadzade/",
   emails: [
     { label: "University", address: "amammadzada27813@ada.edu.az" },
     { label: "Personal", address: "aynurkin999@gmail.com" },
@@ -35,6 +36,12 @@ const GITHUB_ICON = `
     .64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08
     2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01
     1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+  </svg>`;
+
+// LinkedIn logo ("in" in a rounded square), same size grid as the GitHub logo
+const LINKEDIN_ICON = `
+  <svg viewBox="0 0 16 16" aria-hidden="true">
+    <path fill-rule="evenodd" d="M1.2 0h13.6C15.46 0 16 .54 16 1.2v13.6c0 .66-.54 1.2-1.2 1.2H1.2C.54 16 0 15.46 0 14.8V1.2C0 .54.54 0 1.2 0zM2.4 6.1v7.4h2.45V6.1H2.4zm1.23-3.7a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM6.6 6.1v7.4h2.45V9.6c0-1.02.4-1.7 1.3-1.7.85 0 1.15.7 1.15 1.7v3.9h2.45V9.15c0-2.1-1.1-3.2-2.75-3.2-1.2 0-1.85.6-2.15 1.15V6.1H6.6z"/>
   </svg>`;
 
 // NOT gate symbol: input wire, triangle (the gate), small circle (the "NOT"), output wire
@@ -80,10 +87,14 @@ function renderHeader() {
         <!-- The pill that slides behind the links (moved by js/nav.js) -->
         <li class="navbar__pill" aria-hidden="true"></li>
         ${linkItems}
-        <li>
+        <li class="navbar__socials">
           <a class="navbar__github" href="${SITE_CONFIG.repoUrl}"
              target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub">
             ${GITHUB_ICON}
+          </a>
+          <a class="navbar__linkedin" href="${SITE_CONFIG.linkedinUrl}"
+             target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)" title="LinkedIn">
+            ${LINKEDIN_ICON}
           </a>
         </li>
       </ul>
@@ -130,7 +141,14 @@ function renderFooter() {
           <h2 class="footer__title">Let's <em>talk</em></h2>
         </div>
 
-        <ul class="footer__emails">${emailItems}</ul>
+        <ul class="footer__emails">
+          ${emailItems}
+          <li class="footer__email">
+            <span class="footer__label">LinkedIn</span>
+            <a class="footer__email-link" href="${SITE_CONFIG.linkedinUrl}" target="_blank" rel="noopener"
+               aria-label="LinkedIn profile: aynur-mammadzade (opens in a new tab)">linkedin.com/in/aynur-mammadzade</a>
+          </li>
+        </ul>
       </div>
 
       <div class="footer__bottom">

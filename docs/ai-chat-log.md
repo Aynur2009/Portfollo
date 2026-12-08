@@ -517,3 +517,85 @@ The full conversation, with every answer in full, is in [ai-chat-full.md](ai-cha
 - The AI's GitHub login on this computer belongs to a different account without admin rights, so I have to turn on Pages myself: Settings → Pages → Source "Deploy from a branch" → `main` / `(root)` → Save.
 
 **Files created or changed:** none on the website (only this log)
+
+### 28. I handle Git myself from now on
+
+**My question:**
+> Before doing anything else, please do NOT commit or push any further changes to GitHub.
+> I want to handle the remaining Git and GitHub operations myself. From now on:
+>
+> 1. Do not run `git add`, `git commit`, or `git push`.
+> 2. Do not modify Git configuration or Git author information.
+> 3. Do not create, amend, or rewrite any commits.
+> 4. You may continue helping me inspect the project, but ask for my approval before making any changes.
+>
+> For the current unfinished work, please:
+>
+> * Check `git status`.
+> * Show me which files are modified or untracked.
+> * Confirm whether the latest changes have already been committed or pushed.
+> * Do not stage, commit, or push anything.
+>
+> I will review everything and perform the Git operations myself.
+
+**AI answer (summary):**
+- `git status`: working tree clean, no modified or untracked files.
+- The local `main` and GitHub (`origin/main`) were at the same commit (`de0c83c`), so everything was already committed and pushed.
+- From now on the AI only uses read-only Git commands (`status`, `log`, `diff`, `fetch`) and asks before changing files.
+
+**Files created or changed:** none
+
+### 29. LinkedIn link and documentation after the GitHub Pages deployment
+
+**My question:**
+> The website has now been successfully deployed using GitHub Pages. The deployment has started from the `main` branch, and the website is available at:
+> https://aynur2009.github.io/Portfollo/
+> Now I want you to make two updates:
+> 1. Add LinkedIn profile
+> Add Aynur's LinkedIn profile to the website using this URL:
+> https://www.linkedin.com/in/aynur-mammadzade/
+>
+> * Integrate it naturally into the existing website design.
+> * Add a LinkedIn icon/link in an appropriate location, preferably alongside the other social links or in the contact section.
+> * Make sure it opens in a new tab.
+> * Keep the existing visual style and responsive layout.
+> * Do not redesign unrelated parts of the website.
+>
+> 2. Update the Markdown documentation and AI chat logs
+> Update the relevant `.md` files to reflect the latest project progress:
+>
+> * Mention that the LinkedIn profile has been added.
+> * Record that GitHub Pages deployment was successfully configured and initiated.
+> * Include the deployed website URL.
+> * Update the project status and any relevant development notes.
+> * Keep the documentation accurate and consistent with the actual project state.
+>
+> IMPORTANT — Git restrictions:
+>
+> * Do NOT run `git add`.
+> * Do NOT run `git commit`.
+> * Do NOT run `git push`.
+> * Do NOT perform any automatic Git operations.
+> * Do NOT change Git configuration or author identity.
+> * Do NOT publish or upload anything.
+>
+> You are only allowed to modify the necessary website files and Markdown documentation locally.
+> After finishing, provide:
+>
+> 1. A list of all modified files.
+> 2. A short explanation of each change.
+> 3. Confirmation that the LinkedIn link works and the website remains responsive.
+> 4. Confirmation that all changes are local only and nothing has been committed or pushed.
+>
+> Stop after completing these tasks and wait for my approval before performing any Git operations.
+
+**AI answer (summary):**
+- **GitHub Pages:** I turned on Pages (branch `main`, root folder). The live site is https://aynur2009.github.io/Portfollo/. The AI checked that the four pages and their CSS, JavaScript and image files load there (all returned "200 OK").
+- **LinkedIn in the navbar:** a LinkedIn icon next to the GitHub icon, with the same round rose hover effect. On phones both icons sit side by side at the bottom of the menu.
+- **LinkedIn in the footer:** a third row in the "Let's talk" contact list: "LinkedIn · linkedin.com/in/aynur-mammadzade", styled like the email rows.
+- Both links open in a new tab (`target="_blank"` with `rel="noopener"`). The address is stored once in `SITE_CONFIG.linkedinUrl` in `js/components.js`, so it appears on every page.
+- **README:** added the live URL, LinkedIn, a "Deployment" section and a "Project status" section.
+- Tested locally: desktop, the narrowest desktop navbar (721px), tablet and phone, no horizontal scrolling. LinkedIn shows a sign-in page to visitors who are not logged in, so the profile itself could not be viewed without an account.
+- Nothing was committed or pushed: I will review and do the Git steps myself.
+
+**Files created or changed:** `js/components.js`, `css/components.css`, `README.md`, `docs/ai-chat-log.md`, `docs/ai-chat-full.md`

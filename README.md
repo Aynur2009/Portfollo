@@ -3,6 +3,8 @@
 A personal portfolio website built with plain HTML, CSS and JavaScript, as a project for ADA University.
 No frameworks or libraries: every animation and interaction is written by hand.
 
+**Live website:** https://aynur2009.github.io/Portfollo/
+
 ## Pages
 
 - **Home** (`index.html`): profile photo and a short introduction
@@ -17,7 +19,7 @@ No frameworks or libraries: every animation and interaction is written by hand.
     gates in a row), 10 questions per round, a score, and after every answer the gate's rule
     and truth table
 
-The navbar and the footer (with my contact emails) are shared by all pages.
+The navbar and the footer (with my contact emails and LinkedIn) are shared by all pages.
 
 ## Design: "Circuit & Rose"
 
@@ -31,7 +33,9 @@ The design mixes a soft rose color palette with ideas from my robotics and logic
 - **Self-drawing timeline** on the About page: the line grows while you scroll through my education.
 - **Project cards**: black-and-white photos that get their color back on hover, a small 3D tilt and a
   rose spotlight that follows the mouse.
-- **Footer**: "Let's talk" with a copy button next to each email address.
+- **Footer**: "Let's talk" with a copy button next to each email address, and a link to my
+  [LinkedIn profile](https://www.linkedin.com/in/aynur-mammadzade/). The navbar has GitHub and
+  LinkedIn icons; both open in a new tab.
 
 ### Accessibility
 
@@ -84,7 +88,7 @@ The design mixes a soft rose color palette with ideas from my robotics and logic
 ```
 
 To add a project, copy one block in `js/data/projects-data.js` and change the values.
-To change the contact emails or the GitHub link, edit `SITE_CONFIG` at the top of `js/components.js`.
+To change the contact emails, the GitHub link or the LinkedIn link, edit `SITE_CONFIG` at the top of `js/components.js`.
 
 ## How to run
 
@@ -98,6 +102,23 @@ To change the contact emails or the GitHub link, edit `SITE_CONFIG` at the top o
 Opening `index.html` directly in the browser also works, but Live Server is recommended:
 it reloads the page automatically after every change, and the copy-email button works best
 on `http://localhost` or `https://`.
+
+## Deployment
+
+The site is published with **GitHub Pages** from the `main` branch, root folder
+(Settings → Pages → "Deploy from a branch"). Every push to `main` updates the live site
+after a minute or two: https://aynur2009.github.io/Portfollo/
+
+All links and file paths are relative (for example `css/base.css`, not `/css/base.css`), so the
+site works both locally and inside the `/Portfollo/` folder on GitHub Pages. File names must
+match exactly, including upper and lower case, because GitHub's servers are case-sensitive.
+
+## Project status
+
+- Done: Home, About, Projects and Game pages (Memory match and Logic gate challenge),
+  light/dark mode, responsive layout, LinkedIn link, GitHub Pages deployment.
+- To do: replace the two placeholders in `js/data/projects-data.js`
+  (`[COURSE NAME]` and `[IN YOUR OWN WORDS: …]`) with my own text.
 
 ## AI assistance
 
