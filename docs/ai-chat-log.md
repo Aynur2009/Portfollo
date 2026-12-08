@@ -489,3 +489,31 @@ The full conversation, with every answer in full, is in [ai-chat-full.md](ai-cha
 - Tested: full rounds on every level (answers checked against an independent calculation), keyboard keys, tabs, desktop/tablet/phone, light and dark mode, no console errors. Fixed during testing: the "Restart round" button was visible before starting, and the feedback box was too tall.
 
 **Files created or changed:** `game.html`, `css/pages/game.css`, `js/logic-game.js` (new), `js/game-tabs.js` (new), `js/data/logic-gates.js` (new), `README.md`
+
+### 27. Deploying the website with GitHub Pages
+
+**My question:**
+> Now I want to deploy this portfolio website using GitHub Pages.
+> My GitHub repository belongs to this account:
+> https://github.com/Aynur2009/
+> Please inspect the repository, identify the correct repository name and configure GitHub Pages for this project.
+> I want the final website to be publicly accessible through a GitHub Pages URL, following this format:https://github.com/Aynur2009/Portfollo
+> Please make sure that:
+>
+> * The website opens correctly from the public URL.
+> * All pages, including Home, About, Projects and Game, work properly.
+> * All CSS, JavaScript, images and other assets load correctly.
+> * Both games and the light/dark mode work after deployment.
+> * Navigation links and internal paths are correct.
+>
+> Use GitHub Pages only. Don't redesign the website or make unnecessary changes.
+> After configuring everything, commit and push any necessary changes, wait for the deployment to finish, and verify that the website is actually accessible.
+> Finally, send me the exact working website URL. If you need me to enable GitHub Pages manually in repository settings, explain the steps clearly.
+
+**AI answer (summary):**
+- The repository is `Aynur2009/Portfollo` (public, branch `main`, the only repository on the account). GitHub Pages was not turned on yet.
+- `https://github.com/Aynur2009/Portfollo` is the address of the code. The website address will be `https://aynur2009.github.io/Portfollo/` (GitHub Pages always uses `<username>.github.io/<repository>/`).
+- The AI checked every path in the site: all links, CSS, scripts and images use relative paths (no `/` at the start) and match the file names exactly, including upper/lower case (GitHub's servers are case-sensitive, Windows is not). So no code changes were needed.
+- The AI's GitHub login on this computer belongs to a different account without admin rights, so I have to turn on Pages myself: Settings → Pages → Source "Deploy from a branch" → `main` / `(root)` → Save.
+
+**Files created or changed:** none on the website (only this log)
