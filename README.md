@@ -116,9 +116,8 @@ match exactly, including upper and lower case, because GitHub's servers are case
 ## Project status
 
 - Done: Home, About, Projects and Game pages (Memory match and Logic gate challenge),
-  light/dark mode, responsive layout, LinkedIn link, GitHub Pages deployment.
-- To do: replace the two placeholders in `js/data/projects-data.js`
-  (`[COURSE NAME]` and `[IN YOUR OWN WORDS: …]`) with my own text.
+  light/dark mode, responsive layout, LinkedIn link, GitHub Pages deployment, and the
+  descriptions of all four project cards (no placeholders left).
 
 ## AI assistance
 

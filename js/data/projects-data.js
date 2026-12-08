@@ -19,12 +19,15 @@
 const PROJECTS = [
   {
     title: "Personal portfolio website",
-    context: "[COURSE NAME] · ADA University · 2026",
+    context: "Web development project · ADA University · 2026",
     description:
-      "[IN YOUR OWN WORDS: why you built this site, what was new or hard for you, " +
-      "and what you learned about HTML, CSS, JavaScript and Git]",
-    image: "",
-    imageAlt: "Home page of the portfolio website",
+      "I made this site so people can get to know me and see my projects in one place. " +
+      "I built it with plain HTML, CSS and JavaScript, and used Git and GitHub to save " +
+      "every step. The hardest part was making it look right on both phones and laptops. " +
+      "I also learned how JavaScript makes a page interactive, like the NOT gate logo " +
+      "that switches dark mode and the two mini games.",
+    image: "assets/images/projects/portfolio-home.jpg",
+    imageAlt: "Home page of the portfolio website in dark mode, with my name, a short introduction and my photo",
     tags: ["HTML", "CSS", "JavaScript", "Git"],
     links: {
       codeUrl: "https://github.com/Aynur2009/Portfollo",

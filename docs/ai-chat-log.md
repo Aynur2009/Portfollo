@@ -626,3 +626,50 @@ The full conversation, with every answer in full, is in [ai-chat-full.md](ai-cha
 - Nothing was committed or pushed.
 
 **Files created or changed:** `assets/images/projects/logic-gates.webp` (deleted), `docs/ai-chat-log.md`, `docs/ai-chat-full.md`
+
+### 32. Text for the portfolio project card
+
+**My question:**
+> I want to make the Personal Portfolio Website project card feel more complete and personal.
+> Please look at the project card shown in the Projects section. It currently contains these placeholders:
+>
+> * [COURSE NAME]
+> * [IN YOUR OWN WORDS: why you built this site, what was new or hard for you, and what you learned about HTML, CSS, JavaScript and Git]
+>
+> Replace these placeholders with natural, student-written wording that sounds like Aynur genuinely wrote it herself.
+> Requirements:
+>
+> * Keep the project title as "Personal portfolio website".
+> * Replace [COURSE NAME] with an appropriate, accurate label. Do not invent a course name. If the exact course name is unknown, use a neutral label such as "WEB DEVELOPMENT PROJECT".
+> * Write a short first-person description explaining why she created the portfolio, what she found challenging, and what she learned.
+> * Mention HTML, CSS, JavaScript and Git naturally.
+> * Use simple, authentic English suitable for a university student.
+> * Avoid exaggerated achievements, corporate language, generic AI phrases, and overly polished wording.
+> * Keep the description concise enough to fit the existing project card design.
+> * Preserve the current visual style, layout, and responsive behavior.
+>
+> Do not invent personal experiences or achievements that are not supported by the existing project files.
+> After making the changes, show me the exact new text and list the modified files.
+> IMPORTANT: Do not run git add, commit, push, pull, or any other Git operation. Only make local changes and wait for my approval.
+
+**AI answer (summary):**
+- Label: "Web development project · ADA University · 2026" (no course name was invented; the card shows it in capital letters).
+- Description, drafted by the AI at my request: "I made this site so people can get to know me and see my projects in one place. I built it with plain HTML, CSS and JavaScript, and used Git and GitHub to save every step. The hardest part was making it look right on both phones and laptops. I also learned how JavaScript makes a page interactive, like the NOT gate logo that switches dark mode and the two mini games."
+- Everything in it matches what the project really contains. The "hardest part" sentence is a guess based on how much work went into the phone layout, so I should check that it is true for me.
+- README: the "Project status" no longer lists the placeholders as a to-do.
+- Checked on desktop and a narrow screen: the card fits and the cards in the same row keep the same height. No Git commands were run.
+
+**Files created or changed:** `js/data/projects-data.js`, `README.md`, `docs/ai-chat-log.md`, `docs/ai-chat-full.md`
+
+### 33. Home page screenshot for the portfolio project card
+
+**My question:**
+> Please add Home screen screenshot to project photo
+
+**AI answer (summary):**
+- The AI opened the Home page at laptop size (1280 × 800), waited for the entrance animations to finish, hid the browser's scrollbar for the picture, and took a screenshot in dark mode.
+- Saved as `assets/images/projects/portfolio-home.jpg` (800 × 500 px, 16:10 like the other project photos, about 52 KB).
+- The "Personal portfolio website" card now shows this screenshot instead of the plain "P" placeholder. Like the other photos, it is grey until you hover over it. The alt text now describes it: "Home page of the portfolio website in dark mode, with my name, a short introduction and my photo".
+- No Git commands were run.
+
+**Files created or changed:** `assets/images/projects/portfolio-home.jpg` (new), `js/data/projects-data.js`, `docs/ai-chat-log.md`, `docs/ai-chat-full.md`
