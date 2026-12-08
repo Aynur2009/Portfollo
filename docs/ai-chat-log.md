@@ -599,3 +599,30 @@ The full conversation, with every answer in full, is in [ai-chat-full.md](ai-cha
 - Nothing was committed or pushed: I will review and do the Git steps myself.
 
 **Files created or changed:** `js/components.js`, `css/components.css`, `README.md`, `docs/ai-chat-log.md`, `docs/ai-chat-full.md`
+
+### 30. New photo for the logic gates project
+
+**My question:**
+> Can you change logic gate project's picture to this one?
+>
+> (I attached a photo of us building a circuit on a breadboard.)
+
+**AI answer (summary):**
+- The attached picture was a phone screenshot with black bars on the left and right. The AI cut off the bars and cropped it to 16:10, the shape of the project card photos, keeping the breadboard and hands in view.
+- Saved as `assets/images/projects/logic-gates.jpg` (1178 × 736 px, about 70 KB). It is a JPEG because no tool for making `.webp` files was available on this computer.
+- The "Building logic gates" card now uses the new photo. The old alt text described a LEGO robot on a tape track, which did not match, so it now says: "Hands building a logic gate circuit on a breadboard with yellow wires and a red LED".
+- The old photo `logic-gates.webp` is no longer used, but it was left in the folder.
+- Nothing was committed or pushed.
+
+**Files created or changed:** `assets/images/projects/logic-gates.jpg` (new), `js/data/projects-data.js`, `docs/ai-chat-log.md`, `docs/ai-chat-full.md`
+
+### 31. Deleting the old logic gates photo
+
+**My question:**
+> Yes, delete it
+
+**AI answer (summary):**
+- The AI checked that no HTML, CSS or JavaScript file still used `logic-gates.webp`, then deleted it. It can still be restored from Git history if needed.
+- Nothing was committed or pushed.
+
+**Files created or changed:** `assets/images/projects/logic-gates.webp` (deleted), `docs/ai-chat-log.md`, `docs/ai-chat-full.md`

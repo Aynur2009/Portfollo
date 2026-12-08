@@ -38,8 +38,8 @@ const PROJECTS = [
       "In this project our team worked with logic gates. My teammates made the AND, OR " +
       "and NOR gates, and I made the NOT gate myself. It helped me see how computers " +
       "make simple yes-or-no decisions.",
-    image: "assets/images/projects/logic-gates.webp",
-    imageAlt: "Placing a small LEGO robot on a track made of black tape on the floor",
+    image: "assets/images/projects/logic-gates.jpg",
+    imageAlt: "Hands building a logic gate circuit on a breadboard with yellow wires and a red LED",
     tags: ["Logic gates", "Digital logic", "Robotics", "Teamwork"],
     links: {
       codeUrl: "",
