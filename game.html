@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Memory match: a small programming-themed card game on Aynur Mammadzade's portfolio.">
+  <title>Aynur | Game</title>
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages/game.css">
+  <!-- Loaded early so the saved light/dark theme is applied before the page is drawn -->
+  <script src="js/theme.js"></script>
+</head>
+<body data-page="game">
+
+  <!-- First thing keyboard users reach: jumps over the navbar to the content -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <!-- Page title: same style as the About and Projects pages -->
+    <section class="page-intro">
+      <p class="label page-intro__label" aria-hidden="true">05 — game</p>
+      <h1 class="page-intro__title">
+        <span class="line-mask"><span class="page-intro__title-line">Memory <em>match</em></span></span>
+      </h1>
+      <p class="page-intro__text">
+        Flip two cards at a time and find all 8 matching pairs. Fewer moves give a better score.
+      </p>
+    </section>
+
+    <section class="game" aria-label="Memory game">
+      <!-- Left (desktop) / top (phone): stats and the start button -->
+      <div class="game__panel">
+        <dl class="game__stats">
+          <div class="game__stat">
+            <dt class="game__stat-label">Time</dt>
+            <dd class="game__stat-value" id="game-time">0:00</dd>
+          </div>
+          <div class="game__stat">
+            <dt class="game__stat-label">Moves</dt>
+            <dd class="game__stat-value" id="game-moves">0</dd>
+          </div>
+          <div class="game__stat">
+            <dt class="game__stat-label">Pairs</dt>
+            <dd class="game__stat-value"><span id="game-pairs">0</span> / <span id="game-total">8</span></dd>
+          </div>
+        </dl>
+
+        <!-- Progress bar: fills up as pairs are found -->
+        <div class="game__progress" role="progressbar" aria-label="Pairs found"
+             aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
+          <span class="game__progress-fill"></span>
+        </div>
+
+        <button class="button button--primary game__start" id="game-start" type="button">
+          Start game <span class="button__arrow" aria-hidden="true">→</span>
+        </button>
+
+        <p class="game__best" id="game-best">Best: no result yet</p>
+      </div>
+
+      <!-- The board: js/game.js creates the 16 cards here -->
+      <div class="game__board-wrap">
+        <ul class="game__board" id="game-board" aria-label="Memory cards"></ul>
+
+        <!-- Shown when all pairs are found -->
+        <div class="game__win" id="game-win" hidden>
+          <p class="label">all pairs found</p>
+          <h2 class="game__win-title">You <em>won!</em></h2>
+          <p class="game__win-stars" id="game-stars" aria-hidden="true"></p>
+          <p class="game__win-text" id="game-win-text"></p>
+          <button class="button button--primary" id="game-again" type="button">
+            Play again <span class="button__arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Screen readers hear "Match!", "No match" and the result here -->
+      <p class="visually-hidden" id="game-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <noscript>
+      <p>Please enable JavaScript to play the game.</p>
+    </noscript>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <!-- Order matters: the card data must load before the game that uses it -->
+  <script src="js/components.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/data/game-cards.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/motion.js"></script>
+</body>
+</html>

@@ -21,6 +21,7 @@ const NAV_LINKS = [
   { label: "Home", href: "index.html", page: "home" },
   { label: "About", href: "about.html", page: "about" },
   { label: "Projects", href: "projects.html", page: "projects" },
+  { label: "Game", href: "game.html", page: "game" },
   { label: "Contact", href: "#contact", page: "contact" }, // jumps to the footer
 ];
 

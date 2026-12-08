@@ -2050,3 +2050,65 @@ One claim in the README needs correcting: without JavaScript the navbar and foot
 
 A final check on the faster mobile menu (open, then screenshot after 300ms) and the console:
 
+I've finished the final review. I fixed 4 small issues and updated the README, without changing the design. Everything is committed as `669b18f` and pushed to GitHub, and there are no uncommitted changes left.
+
+#### What I checked
+- **Layout:** all 3 pages at phone (375px), tablet (768px) and desktop (1280px) sizes. Nothing makes the page scroll sideways or sticks out of the screen.
+- **Links and images:** every file and photo loads, every image has a description for screen readers, and each page has exactly one main heading.
+- **Light and dark mode:** both work on every page, and the chosen theme is remembered when you switch pages.
+- **Navigation and buttons:** the navbar shows the current page, and the phone menu opens, closes and responds to Escape. The copy buttons, "Contact" and "Back to top" all work.
+- **Animations:** all elements appear as you scroll through each page.
+- **Reduced motion:** I checked this in the code, because this test browser can't switch on the "reduce motion" system setting. When it's on, animations stop and everything shows straight away.
+
+#### What I fixed
+1. **Page labels:** "02 — about" and "03 — projects" were large and gray, while "01 — hi, I'm" on Home is small and rose. A stronger CSS rule was overriding the label style. They now match.
+2. **"Skip to content" link:** it appears only when you press Tab and lets keyboard users jump past the menu.
+3. **Browser tab icon:** your NOT gate now appears in the browser tab. Without an icon, browsers show a "file not found" error in the console.
+4. **Phone menu speed:** it now opens in 200ms instead of 450ms, so it feels quicker.
+
+I updated the **README** to explain the Circuit & Rose design ideas, the accessibility features, the full file structure, how to add projects or change your emails, and how to run the site with Live Server.
+
+#### What needs your input
+Two placeholders in the portfolio card in `js/data/projects-data.js`:
+- `[COURSE NAME]`: the name of the course this portfolio is for.
+- `[IN YOUR OWN WORDS: …]`: why you built the site, what was new or hard for you, and what you learned.
+
+Nothing else on the site has placeholder or made-up text.
+
+I didn't add the page-to-page fade from the original Step 7 plan, because you asked for no new design changes. I can add it later if you'd like.
+
+---
+
+## 26. Me  (2026-12-08)
+
+> Now I want to add a small game to the portfolio to make the website more interactive and hopefully get some extra points for the course.
+> I have a Game page in the navigation, so let's use that page instead of creating a new one.
+> I was thinking about a memory matching game where the player has to find matching pairs of cards. The cards can contain programming-related icons or symbols, such as HTML, CSS, JavaScript, Python, databases and robotics.
+> Please make the game fun but keep it simple and make sure it matches the existing Circuit & Rose design. Use the same colors, fonts, animations and light/dark themes as the rest of the website.
+> The game should include:
+> 
+> * A start/restart button.
+> * A timer.
+> * A move counter.
+> * A score or progress indicator.
+> * A winning message when all pairs are found.
+> 
+> Make it responsive for both desktop and mobile.
+> Use only HTML, CSS and vanilla JavaScript. Don't add any frameworks or unnecessary libraries.
+> Before coding, inspect the existing Game page and project structure. Don't change other pages or existing features unless absolutely necessary.
+> After finishing, test the game, check git status, commit the relevant changes and push them to GitHub. If anything is unclear, ask me before making assumptions.
+
+### Claude
+
+Now the styles:
+
+All four guard lines are in place. Testing. First the page itself and the navbar:
+
+The "Game" link now appears in the navbar on every page. The browser pane was hidden last time, which made animations unreliable, so I'll bring it on screen for the game test:
+
+The tablet board is now 560px and centered (131px cards, like on desktop), and the phone board still uses the full width with no overflow. Cleaning up the test data, then logs:
+
+The README lists the pages and files, so it needs the Game page too, otherwise it's out of date. That's a documentation update, not a change to any page:
+
+PowerShell 5 misread the tree-drawing characters (the script file has no UTF-8 marker), and the script failed before writing anything. I'll use the Edit tool instead:
+

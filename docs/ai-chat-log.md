@@ -426,3 +426,36 @@ The full conversation, with every answer in full, is in [ai-chat-full.md](ai-cha
 - **Still needs my input**: the course name and my own description in the portfolio project card (`js/data/projects-data.js`).
 
 **Files created or changed:** `index.html`, `about.html`, `projects.html`, `css/layout.css`, `css/components.css`, `assets/icons/favicon.svg` (new), `README.md`
+
+### 25. Memory matching game
+
+**My question:**
+> Now I want to add a small game to the portfolio to make the website more interactive and hopefully get some extra points for the course.
+> I have a Game page in the navigation, so let's use that page instead of creating a new one.
+> I was thinking about a memory matching game where the player has to find matching pairs of cards. The cards can contain programming-related icons or symbols, such as HTML, CSS, JavaScript, Python, databases and robotics.
+> Please make the game fun but keep it simple and make sure it matches the existing Circuit & Rose design. Use the same colors, fonts, animations and light/dark themes as the rest of the website.
+> The game should include:
+>
+> * A start/restart button.
+> * A timer.
+> * A move counter.
+> * A score or progress indicator.
+> * A winning message when all pairs are found.
+>
+> Make it responsive for both desktop and mobile.
+> Use only HTML, CSS and vanilla JavaScript. Don't add any frameworks or unnecessary libraries.
+> Before coding, inspect the existing Game page and project structure. Don't change other pages or existing features unless absolutely necessary.
+> After finishing, test the game, check git status, commit the relevant changes and push them to GitHub. If anything is unclear, ask me before making assumptions.
+
+**AI answer (summary):**
+- The AI checked first and found that there was no Game page or Game link yet, so it asked me. I chose: create `game.html` and add "Game" to the navbar between Projects and Contact.
+- **Memory match** ("05 — game"): 16 cards, 8 pairs: HTML `</>`, CSS `{ }`, JavaScript, Python `>>>`, Database, Robotics, Git and my NOT gate ("Logic gate").
+- Start/Restart button, timer (starts with the first card), move counter, "Pairs 3 / 8" with a rose progress bar, and a win message with 1–3 stars (fewer moves = more stars). The best result is saved in the browser.
+- Design: card backs with the rose dot grid and a small circuit line, 3D flip, found pairs turn teal, wrong pairs shake with a rose edge. Works in light and dark mode.
+- Desktop: stats on the left, board on the right. Tablet and phone: stats in one row above the board.
+- Can be played with the keyboard (Tab + Enter); screen readers hear "Match!", "No match" and the result.
+- The symbols are in `js/data/game-cards.js` (content) and the logic in `js/game.js`, like the projects.
+- README updated with the new page and files.
+- Tested: a full game, wrong pairs, Restart in the middle of a move, keyboard play, desktop/tablet/phone, light and dark mode.
+
+**Files created or changed:** `game.html` (new), `css/pages/game.css` (new), `js/game.js` (new), `js/data/game-cards.js` (new), `js/components.js` (one navbar link), `README.md`

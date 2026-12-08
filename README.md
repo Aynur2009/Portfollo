@@ -8,6 +8,9 @@ No frameworks or libraries: every animation and interaction is written by hand.
 - **Home** (`index.html`): profile photo and a short introduction
 - **About** (`about.html`): background, education, skills and interests
 - **Projects** (`projects.html`): projects with descriptions, images and links
+- **Game** (`game.html`): a memory matching game with programming symbols (HTML, CSS, JavaScript,
+  Python, databases, robotics, Git and my NOT gate), with a timer, move counter, progress bar,
+  star score and a best result saved in the browser
 
 The navbar and the footer (with my contact emails) are shared by all pages.
 
@@ -47,20 +50,23 @@ The design mixes a soft rose color palette with ideas from my robotics and logic
 ├── index.html            Home page
 ├── about.html            About page
 ├── projects.html         Projects page
+├── game.html             Memory game page
 ├── css/
 │   ├── base.css          Colors, fonts, light/dark theme values, reset
 │   ├── layout.css        Page structure, page titles, responsive rules
 │   ├── components.css    Navbar, footer, buttons
 │   ├── animations.css    All keyframes, scroll reveals, reduced-motion rules
-│   └── pages/            Styles for one page each (home, about, projects)
+│   └── pages/            Styles for one page each (home, about, projects, game)
 ├── js/
 │   ├── theme.js          Light/dark mode (loaded first, so there is no flash)
 │   ├── components.js     Builds the shared navbar and footer, copy-email button
 │   ├── nav.js            Active link, mobile menu, sliding navbar pill
 │   ├── projects.js       Builds the project cards, hover effects
+│   ├── game.js           Memory game logic (shuffle, timer, moves, score)
 │   ├── motion.js         Scroll animations and the About timeline
 │   └── data/
-│       └── projects-data.js  The content of the project cards
+│       ├── projects-data.js  The content of the project cards
+│       └── game-cards.js     The 8 symbols of the memory game
 ├── assets/
 │   ├── icons/            Browser tab icon (favicon)
 │   └── images/           Profile photo and project photos
