@@ -2112,3 +2112,127 @@ The README lists the pages and files, so it needs the Game page too, otherwise i
 
 PowerShell 5 misread the tree-drawing characters (the script file has no UTF-8 marker), and the script failed before writing anything. I'll use the Edit tool instead:
 
+The only change to an existing feature is the single navbar line. Committing and pushing:
+
+The memory game is finished. I tested it on desktop, tablet and phone in light and dark mode, committed it as `ec41406` and pushed it to GitHub.
+
+#### What I added
+- **New page `game.html`** with a "Game" link in the navbar between Projects and Contact, as you chose. Outside the new files, the only change is that one navbar line in `components.js`, plus the README.
+- **"05 — game / Memory *match*"**: a heading in the same style as your other pages, with a one-line explanation of how to play.
+- **16 cards, 8 pairs:** HTML `</>`, CSS `{ }`, JavaScript `JS`, Python `>>>`, Database, Robotics, Git, and your **NOT gate** as "Logic gate".
+- **Everything you asked for:**
+  - a **Start / Restart** button
+  - a **timer** (it starts with your first card, so reading the page isn't counted)
+  - a **move counter**
+  - **"Pairs 3 / 8"** with a rose progress bar
+  - a **win message** with a 1–3 star score: 12 moves or fewer earns 3 stars, up to 18 earns 2, more earns 1
+- **One extra:** your best result is saved in the browser ("Best: 9 moves · 0:12").
+
+#### Design
+- **Cards:** the backs show the rose dot grid with a small circuit trace, and the cards turn over with a 3D flip.
+- **Matches and misses:** found pairs turn teal, and wrong pairs shake with a rose edge before turning back.
+- **Layout:** on desktop the stats sit on the left and the board on the right. On tablets and phones the stats are in one row above the board.
+- **Keyboard and screen readers:** you can play with Tab and Enter, and screen readers announce "Match!", "No match" and the final result.
+
+#### Problems I fixed while building and testing
+- **Restart mid-move:** pressing Restart during a wrong pair let the old 1-second timer change the new game. Each game now has its own round number, so old timers are ignored.
+- **Hover lift:** a finished card-dealing animation would have blocked the lift when you hover over a card. I set it so the animation doesn't hold on to its end position.
+- **Tablet board size:** the board was too big to fit on screen, so it now uses the same 560px size as on desktop, centered.
+
+`★ Insight ─────────────────────────────────────`
+- **Same structure as the Projects page:** the card symbols live in `js/data/game-cards.js` and the logic in `js/game.js`. To change a symbol, you only edit the data file.
+- **Fisher–Yates shuffle:** `memoryShuffle()` goes through the deck from the end and swaps each card with a random earlier one. This gives every possible order the same chance. The common shortcut `sort(() => Math.random() - 0.5)` is noticeably biased.
+`─────────────────────────────────────────────────`
+
+#### How to test with Live Server
+1. Open any page and click **Game** in the navbar.
+2. Click **Start game** and play a round. Try a wrong pair, then **Restart** during it.
+3. Finish a game to see the win message and stars, then play again to try to beat your best result.
+4. Switch to dark mode with the NOT gate, and use F12 → device toolbar to check a phone size.
+
+**Still to do before you submit:** replace the `[COURSE NAME]` and `[IN YOUR OWN WORDS…]` placeholders in the portfolio card in `js/data/projects-data.js`.
+
+---
+
+## 27. Me  (2026-12-08)
+
+> The memory game works well, but I have two things I'd like to improve.
+> First, the desktop layout feels too empty. There is too much unused space around the game, and the board looks a bit small. Please make better use of the available screen width. Make the game area larger, improve the balance between the stats and the board, and make the overall layout feel more complete and professional. Don't just stretch everything randomly; keep the design clean and balanced.
+> Second, I'd like to add another game called Logic Gate Challenge. This would be a separate game on the same Game page, so visitors can choose between Memory Match and Logic Gate Challenge.
+> The logic game should be based on basic digital logic gates:
+> 
+> * AND
+> * OR
+> * NOT
+> * NAND
+> * NOR
+> * XOR
+> 
+> Show a simple gate question with its inputs and ask the player to select the correct output (0 or 1). Include different levels of difficulty, a score counter, and feedback for correct and incorrect answers. At the end, show the final score and a Play Again button.
+> Please make the logic game visually interesting, with clear gate symbols and simple circuit-style diagrams. It should feel like a small educational game, not just a plain quiz.
+> Keep both games consistent with the existing Circuit & Rose design, including light and dark mode. Make sure the layout works properly on desktop, tablet and mobile.
+> Use only HTML, CSS and vanilla JavaScript. Keep the existing Memory Match game working exactly as it does now. Don't change unrelated parts of the website.
+> After implementation, test both games, check for layout issues and console errors, then commit the relevant changes and push them to GitHub. Give me a summary of what you changed.
+
+### Claude
+
+This is a bigger change, so here's the plan before I code.
+
+**1. Fuller desktop layout.** Right now the board is capped at 560px, which leaves about 200px of empty space to its right. I'll put each game inside a framed **"game console"** panel that spans the full content width:
+- **Left column:** the game's title, how to play, the stats and the buttons, with a thin divider line.
+- **Right column:** the game itself.
+
+On desktop the memory board grows from 560px to about 680px wide, with square cards and larger symbols. The panel gets the same small rose circuit detail as the footer. Tablet and phone layouts stay one column.
+
+**2. Switching games.** A two-option switch above the console: **01 Memory match** / **02 Logic gate challenge**. It's keyboard-accessible (arrow keys move between the two options), and `game.html#logic` opens the logic game directly.
+
+**3. Logic Gate Challenge:**
+- **Levels:** Easy (AND, OR, NOT), Medium (all six gates), and Hard (two gates in a row: you follow the signal through both).
+- **The diagram:** a circuit drawn like a small breadboard. Input boxes A and B (and C on Hard) are lit rose when they're 1. Wires carrying a 1 are rose, with small signal dots flowing along them. The gates use the standard symbols, and the output shows **?** until you answer.
+- **Answering:** big **0** and **1** buttons (the 0 and 1 keys work too).
+- **Feedback:** teal for correct, rose for wrong. It includes a one-line rule ("XOR gives 1 when the inputs are different") and the gate's **truth table with the current row highlighted**, so it teaches, not just tests. On Hard it shows both steps.
+- **Score:** 10 questions per round, a score counter, and a row of 10 progress dots that turn teal or rose.
+- **End screen:** your score, stars, a message, **Play again** and **Change level**.
+
+Memory Match's logic (`game.js`) stays exactly the same: the same IDs, and only its surroundings change.
+
+I'll rewrite the page content. Every Memory Match ID (`game-board`, `game-time`, `game-start`, …) and the `.game__progress` class that `game.js` looks for stay exactly the same:
+
+Now the logic game: first the content (gates, rules, levels), then the logic:
+
+---
+
+*(The chat got too long here, so the AI continued from an automatic summary of the conversation above.)*
+
+### Claude
+
+Both game scripts are written; now testing them in the browser.
+
+The memory board is 704px tall, so its last row falls below a 1280×800 screen. I'm making the desktop cards a little wider than they are tall so the whole board fits in one screen.
+
+Memory now fits one screen and looks balanced. Next I'm checking that Memory still plays, then testing the Logic game.
+
+Memory works end to end. Now switching to the Logic gate tab with a real click.
+
+Found one bug: the "Restart round" button shows before the game starts, because `.button`'s `display` beats the `hidden` attribute. Fixing that.
+
+The fix works, and `#logic` in the URL opens the right tab. Now playing a Medium round with real clicks.
+
+The circuit looks right: XOR with A=1, B=0, and a rose wire carrying the signal. Next I'm answering wrong on purpose to check the feedback.
+
+Answer colors and dots work; the first screenshot was taken mid-animation. The real issue is height: with feedback open, the panel grows to 954px. I'm tightening the feedback layout.
+
+Reloading to check the more compact feedback layout. Then I'll play full rounds on all three levels.
+
+Feedback is now 235px tall instead of 321. Next: a full Hard round, checking the answers independently.
+
+All answers match an independent check on Easy and Hard. Score, dots, end screen and screen-reader messages are correct. Next I'm looking at the end screen and a Hard circuit.
+
+State is correct; that screenshot just lagged behind. Next: mobile and tablet, in light mode.
+
+Mobile start view looks clean in light mode. Checking a Hard question with feedback on mobile:
+
+Hard mode works on mobile: the middle signal value appears between the gates, and the feedback explains both steps. Last checks: tablet, Memory on mobile, and console errors.
+
+Testing is done with no console errors. Next I'm updating the README and chat logs.
+

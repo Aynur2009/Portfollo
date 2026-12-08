@@ -459,3 +459,33 @@ The full conversation, with every answer in full, is in [ai-chat-full.md](ai-cha
 - Tested: a full game, wrong pairs, Restart in the middle of a move, keyboard play, desktop/tablet/phone, light and dark mode.
 
 **Files created or changed:** `game.html` (new), `css/pages/game.css` (new), `js/game.js` (new), `js/data/game-cards.js` (new), `js/components.js` (one navbar link), `README.md`
+
+### 26. Bigger game layout and a Logic gate challenge
+
+**My question:**
+> The memory game works well, but I have two things I'd like to improve.
+>
+> First, the desktop layout feels too empty. There is too much unused space, and the game section doesn't look balanced on larger screens. Please make better use of the available screen width. Make the game area larger, improve the balance between the stats and the board, and keep the design clean and professional. Don't just stretch everything randomly.
+>
+> Second, I'd like to add another game called Logic Gate Challenge. It should be a separate game on the same Game page, so visitors can choose between Memory Match and Logic Gate Challenge.
+>
+> The idea is to show logic gates such as AND, OR, NOT, NAND, NOR and XOR with input values, and the player has to select the correct output (0 or 1). Include different levels of difficulty, a score counter, and feedback for correct and incorrect answers. At the end, show the final score and a Play Again button.
+>
+> Make it visually interesting, with clear gate symbols and simple circuit-style diagrams. It should feel like an educational game, not just a plain quiz. It should work in light and dark mode and on desktop, tablet and mobile.
+>
+> Keep the existing Memory Match game working exactly as it does now. Don't change unrelated parts of the website. After implementation, test both games, check for layout issues and console errors, then commit the relevant changes and push them to GitHub. Give me a summary of what you changed.
+
+**AI answer (summary):**
+- **Game switcher:** two tabs at the top of the Game page ("01 Memory match", "02 Logic gate challenge"). The arrow keys move between them, and `game.html#logic` opens the logic game directly.
+- **New layout:** each game sits in one wide card with the rose circuit line on top: a fixed 320px info column (title, how to play, stats, buttons) on the left and the game on the right. The memory board is now about 640px wide instead of a small square in the corner. The cards are a bit wider than tall, so the whole board fits on one laptop screen. On tablet and phone the info goes above the game.
+- **Memory match:** the game logic was not changed. Tested a full game again (timer, moves, win message, best result).
+- **Logic gate challenge:**
+  - Three levels: Easy (AND, OR, NOT), Medium (all six gates), Hard (two gates in a row with three inputs: "follow the signal").
+  - 10 questions per round. Each question is a small circuit drawn in SVG: input boxes, wires (rose with a moving signal for 1, grey for 0), the real gate symbol and a "?" output.
+  - Answer with the 0/1 buttons or the 0 and 1 keys. The output gets filled in, the right button turns teal (and a wrong choice turns rose and shakes), and a feedback box shows the calculation, the gate's rule and its truth table with the current row highlighted. On Hard it shows both steps and the value between the gates.
+  - The score, the question number and 10 progress dots (teal = right, rose = wrong) are shown next to the game.
+  - End screen: final score out of 10, 1–3 stars, a short message, "Play again" and "Change level".
+- Gate rules and levels are in `js/data/logic-gates.js` (content), the game in `js/logic-game.js`, the tabs in `js/game-tabs.js`. README updated.
+- Tested: full rounds on every level (answers checked against an independent calculation), keyboard keys, tabs, desktop/tablet/phone, light and dark mode, no console errors. Fixed during testing: the "Restart round" button was visible before starting, and the feedback box was too tall.
+
+**Files created or changed:** `game.html`, `css/pages/game.css`, `js/logic-game.js` (new), `js/game-tabs.js` (new), `js/data/logic-gates.js` (new), `README.md`

@@ -8,9 +8,14 @@ No frameworks or libraries: every animation and interaction is written by hand.
 - **Home** (`index.html`): profile photo and a short introduction
 - **About** (`about.html`): background, education, skills and interests
 - **Projects** (`projects.html`): projects with descriptions, images and links
-- **Game** (`game.html`): a memory matching game with programming symbols (HTML, CSS, JavaScript,
-  Python, databases, robotics, Git and my NOT gate), with a timer, move counter, progress bar,
-  star score and a best result saved in the browser
+- **Game** (`game.html`): two mini games, chosen with tabs at the top of the page
+  - *Memory match*: find the pairs of programming symbols (HTML, CSS, JavaScript, Python,
+    databases, robotics, Git and my NOT gate), with a timer, move counter, progress bar,
+    star score and a best result saved in the browser
+  - *Logic gate challenge*: a circuit diagram shows the inputs of an AND, OR, NOT, NAND, NOR or
+    XOR gate and you choose the output (0 or 1). Three levels (Easy, Medium, and Hard with two
+    gates in a row), 10 questions per round, a score, and after every answer the gate's rule
+    and truth table
 
 The navbar and the footer (with my contact emails) are shared by all pages.
 
@@ -50,7 +55,7 @@ The design mixes a soft rose color palette with ideas from my robotics and logic
 ├── index.html            Home page
 ├── about.html            About page
 ├── projects.html         Projects page
-├── game.html             Memory game page
+├── game.html             Game page (Memory match + Logic gate challenge)
 ├── css/
 │   ├── base.css          Colors, fonts, light/dark theme values, reset
 │   ├── layout.css        Page structure, page titles, responsive rules
@@ -63,10 +68,13 @@ The design mixes a soft rose color palette with ideas from my robotics and logic
 │   ├── nav.js            Active link, mobile menu, sliding navbar pill
 │   ├── projects.js       Builds the project cards, hover effects
 │   ├── game.js           Memory game logic (shuffle, timer, moves, score)
+│   ├── logic-game.js     Logic gate challenge (circuit drawings, questions, feedback)
+│   ├── game-tabs.js      Switches between the two games on the Game page
 │   ├── motion.js         Scroll animations and the About timeline
 │   └── data/
 │       ├── projects-data.js  The content of the project cards
-│       └── game-cards.js     The 8 symbols of the memory game
+│       ├── game-cards.js     The 8 symbols of the memory game
+│       └── logic-gates.js    The gates, their rules and the levels of the logic game
 ├── assets/
 │   ├── icons/            Browser tab icon (favicon)
 │   └── images/           Profile photo and project photos

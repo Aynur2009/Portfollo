@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Memory match: a small programming-themed card game on Aynur Mammadzade's portfolio.">
+  <meta name="description" content="Two small games on Aynur Mammadzade's portfolio: Memory match and Logic gate challenge.">
   <title>Aynur | Game</title>
 
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
@@ -27,16 +27,38 @@
     <section class="page-intro">
       <p class="label page-intro__label" aria-hidden="true">05 — game</p>
       <h1 class="page-intro__title">
-        <span class="line-mask"><span class="page-intro__title-line">Memory <em>match</em></span></span>
+        <span class="line-mask"><span class="page-intro__title-line">Mini <em>games</em></span></span>
       </h1>
       <p class="page-intro__text">
-        Flip two cards at a time and find all 8 matching pairs. Fewer moves give a better score.
+        Pick a game: find the matching pairs in Memory match, or work out what a logic gate
+        outputs in the Logic gate challenge.
       </p>
     </section>
 
-    <section class="game" aria-label="Memory game">
-      <!-- Left (desktop) / top (phone): stats and the start button -->
+    <!-- Game switcher (tabs). js/game-tabs.js shows one game at a time. -->
+    <div class="game-tabs" role="tablist" aria-label="Choose a game">
+      <button class="game-tabs__tab" id="tab-memory" type="button" role="tab"
+              aria-selected="true" aria-controls="panel-memory" data-game="memory">
+        <span class="game-tabs__number" aria-hidden="true">01</span> Memory match
+      </button>
+      <button class="game-tabs__tab" id="tab-logic" type="button" role="tab"
+              aria-selected="false" aria-controls="panel-logic" data-game="logic" tabindex="-1">
+        <span class="game-tabs__number" aria-hidden="true">02</span> Logic gate challenge
+      </button>
+    </div>
+
+    <!-- ===================== Game 01: Memory match (js/game.js) ===================== -->
+    <section class="game-shell" id="panel-memory" role="tabpanel" aria-labelledby="tab-memory">
+      <!-- Left (desktop) / top (phone): title, stats and the start button -->
       <div class="game__panel">
+        <div class="game__intro">
+          <p class="label">game 01</p>
+          <h2 class="game__title">Memory <em>match</em></h2>
+          <p class="game__how">
+            Flip two cards at a time and find all 8 matching pairs. Fewer moves give a better score.
+          </p>
+        </div>
+
         <dl class="game__stats">
           <div class="game__stat">
             <dt class="game__stat-label">Time</dt>
@@ -58,26 +80,29 @@
           <span class="game__progress-fill"></span>
         </div>
 
-        <button class="button button--primary game__start" id="game-start" type="button">
-          Start game <span class="button__arrow" aria-hidden="true">→</span>
-        </button>
-
-        <p class="game__best" id="game-best">Best: no result yet</p>
+        <div class="game__actions">
+          <button class="button button--primary game__start" id="game-start" type="button">
+            Start game <span class="button__arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="game__best" id="game-best">Best: no result yet</p>
+        </div>
       </div>
 
-      <!-- The board: js/game.js creates the 16 cards here -->
-      <div class="game__board-wrap">
-        <ul class="game__board" id="game-board" aria-label="Memory cards"></ul>
+      <!-- Right (desktop) / bottom (phone): the board. js/game.js creates the 16 cards. -->
+      <div class="game__stage">
+        <div class="game__board-wrap">
+          <ul class="game__board" id="game-board" aria-label="Memory cards"></ul>
 
-        <!-- Shown when all pairs are found -->
-        <div class="game__win" id="game-win" hidden>
-          <p class="label">all pairs found</p>
-          <h2 class="game__win-title">You <em>won!</em></h2>
-          <p class="game__win-stars" id="game-stars" aria-hidden="true"></p>
-          <p class="game__win-text" id="game-win-text"></p>
-          <button class="button button--primary" id="game-again" type="button">
-            Play again <span class="button__arrow" aria-hidden="true">→</span>
-          </button>
+          <!-- Shown when all pairs are found -->
+          <div class="game__win" id="game-win" hidden>
+            <p class="label">all pairs found</p>
+            <h2 class="game__win-title">You <em>won!</em></h2>
+            <p class="game__win-stars" id="game-stars" aria-hidden="true"></p>
+            <p class="game__win-text" id="game-win-text"></p>
+            <button class="button button--primary" id="game-again" type="button">
+              Play again <span class="button__arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -85,18 +110,102 @@
       <p class="visually-hidden" id="game-status" role="status" aria-live="polite"></p>
     </section>
 
+    <!-- ================= Game 02: Logic gate challenge (js/logic-game.js) ================= -->
+    <section class="game-shell" id="panel-logic" role="tabpanel" aria-labelledby="tab-logic" hidden>
+      <div class="game__panel">
+        <div class="game__intro">
+          <p class="label">game 02</p>
+          <h2 class="game__title">Logic gate <em>challenge</em></h2>
+          <p class="game__how">
+            Look at the inputs, follow the signal through the gate and choose the output: 0 or 1.
+            You can also press the 0 and 1 keys.
+          </p>
+        </div>
+
+        <dl class="game__stats">
+          <div class="game__stat">
+            <dt class="game__stat-label">Level</dt>
+            <dd class="game__stat-value" id="logic-level">Easy</dd>
+          </div>
+          <div class="game__stat">
+            <dt class="game__stat-label">Score</dt>
+            <dd class="game__stat-value" id="logic-score">0</dd>
+          </div>
+          <div class="game__stat">
+            <dt class="game__stat-label">Question</dt>
+            <dd class="game__stat-value"><span id="logic-number">0</span> / <span id="logic-total">10</span></dd>
+          </div>
+        </dl>
+
+        <!-- One dot per question: teal = right, rose = wrong -->
+        <ol class="logic-dots" id="logic-dots" aria-label="Answers in this round"></ol>
+
+        <div class="game__actions">
+          <button class="button button--secondary" id="logic-restart" type="button" hidden>
+            Restart round
+          </button>
+        </div>
+      </div>
+
+      <div class="game__stage logic-stage">
+        <!-- 1. Before playing: choose a level -->
+        <div class="logic-start" id="logic-start">
+          <p class="label">choose a level</p>
+          <div class="logic-levels" id="logic-levels" role="group" aria-label="Difficulty"></div>
+          <button class="button button--primary" id="logic-begin" type="button">
+            Start challenge <span class="button__arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <!-- 2. Playing: question, circuit diagram, answer buttons, feedback -->
+        <div class="logic-play" id="logic-play" hidden>
+          <p class="label" id="logic-count">question 1 of 10</p>
+          <h3 class="logic-play__question" id="logic-question"></h3>
+          <div class="logic-board" id="logic-circuit"></div>
+
+          <div class="logic-answers" role="group" aria-label="Your answer">
+            <span class="logic-answers__label" aria-hidden="true">output =</span>
+            <button class="logic-answer" type="button" data-answer="0" aria-label="Answer 0">0</button>
+            <button class="logic-answer" type="button" data-answer="1" aria-label="Answer 1">1</button>
+          </div>
+
+          <div class="logic-feedback" id="logic-feedback" hidden></div>
+        </div>
+
+        <!-- 3. End of the round -->
+        <div class="logic-end" id="logic-end" hidden>
+          <p class="label">round complete · <span id="logic-end-level"></span></p>
+          <p class="logic-end__score"><span id="logic-end-score">0</span> <span class="logic-end__of">/ 10</span></p>
+          <p class="game__win-stars" id="logic-end-stars" aria-hidden="true"></p>
+          <p class="logic-end__message" id="logic-end-message"></p>
+          <div class="logic-end__actions">
+            <button class="button button--primary" id="logic-again" type="button">
+              Play again <span class="button__arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="button button--secondary" id="logic-change" type="button">Change level</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen readers hear "Correct!" / "Not quite" and the result here -->
+      <p class="visually-hidden" id="logic-status" role="status" aria-live="polite"></p>
+    </section>
+
     <noscript>
-      <p>Please enable JavaScript to play the game.</p>
+      <p>Please enable JavaScript to play the games.</p>
     </noscript>
   </main>
 
   <footer id="site-footer" class="site-footer"></footer>
 
-  <!-- Order matters: the card data must load before the game that uses it -->
+  <!-- Order matters: each game's data loads before the game that uses it -->
   <script src="js/components.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/data/game-cards.js"></script>
   <script src="js/game.js"></script>
+  <script src="js/data/logic-gates.js"></script>
+  <script src="js/logic-game.js"></script>
+  <script src="js/game-tabs.js"></script>
   <script src="js/motion.js"></script>
 </body>
 </html>
