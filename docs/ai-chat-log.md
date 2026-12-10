@@ -673,3 +673,38 @@ The full conversation, with every answer in full, is in [ai-chat-full.md](ai-cha
 - No Git commands were run.
 
 **Files created or changed:** `assets/images/projects/portfolio-home.jpg` (new), `js/data/projects-data.js`, `docs/ai-chat-log.md`, `docs/ai-chat-full.md`
+
+### 34. YouTube videos on the project cards
+
+**My question:**
+> I have YouTube videos for my three projects. Please add them to the
+> project cards on the Projects page (js/data/projects-data.js and
+> js/projects.js). Don't change my titles, descriptions or photos.
+>
+> - Project 1: Logic Gates → https://www.youtube.com/watch?v=P3U-ShjQXOs
+> - Project 2: Hour of Code → https://www.youtube.com/watch?v=RF95Dk0avrs
+> - Project 3: Robotics → https://www.youtube.com/watch?v=jeVi4x_jpzk&t=53s
+>   (this one should start at 0:53)
+>
+> How I want it:
+> - Add a "video" field for each project in projects-data.js
+> - On each card, show the YouTube video embedded under the description
+>   (responsive 16:9 iframe, loading="lazy", with a title for accessibility)
+> - Keep the photo on the card too
+> - It should look good on phone and laptop and match the current design
+>   in light and dark mode
+>
+> Then check that all three videos play, commit with the message
+> "Add YouTube videos to project cards" and push to GitHub.
+>
+> Important: do NOT run any git commands. Don't commit and don't push.
+> I will check the changes myself and do it on my own.
+
+**AI answer (summary):**
+- Each of the three projects got a `video` field with the normal YouTube link: "Building logic gates", "Teaching kids to code" (Hour of Code) and "GENIUS Olympiad in the USA" (Robotics, the link keeps `&t=53s`).
+- `js/projects.js` reads the video ID and start time from the link and builds a 16:9 YouTube player under the description, with `loading="lazy"` and a title like "Video: Building logic gates". It uses `youtube-nocookie.com`, YouTube's privacy mode. The robotics video starts at 0:53 (`?start=53`).
+- The player has rounded corners and a thin border like the rest of the card. The photo stays at the top of each card. While the mouse is over a video, the card stops tilting.
+- Tested: all three players load my videos (the YouTube titles match), desktop and phone, light and dark mode, no console errors. The AI could not press play inside the browser pane, so playback has to be checked by clicking once.
+- Following my second message, no Git commands were run.
+
+**Files created or changed:** `js/data/projects-data.js`, `js/projects.js`, `css/pages/projects.css`, `docs/ai-chat-log.md`, `docs/ai-chat-full.md`

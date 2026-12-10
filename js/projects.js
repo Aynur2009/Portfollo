@@ -26,6 +26,29 @@ function createImageHTML(project) {
           </div>`;
 }
 
+// YouTube video: turns a normal link ("watch?v=ID&t=53s") into an embedded player.
+// URL reads the link for us; "t" (start time) can be "53s", "53" or "1m30s".
+function createVideoHTML(project) {
+  if (!project.video) return "";
+  const url = new URL(project.video);
+  const id = url.hostname === "youtu.be" ? url.pathname.slice(1) : url.searchParams.get("v");
+  if (!id) return "";
+
+  const time = url.searchParams.get("t") || "";
+  const minutes = Number((time.match(/(\d+)m/) || [0, 0])[1]);
+  const seconds = Number((time.match(/(\d+)s?$/) || [0, 0])[1]);
+  const start = minutes * 60 + seconds;
+
+  // youtube-nocookie.com: YouTube's privacy mode, no tracking cookies until you press play
+  const src = `https://www.youtube-nocookie.com/embed/${id}${start ? `?start=${start}` : ""}`;
+  return `
+    <div class="project-card__video">
+      <iframe src="${src}" title="Video: ${project.title}" loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>`;
+}
+
 // List of tools used, shown as small tags
 function createTagsHTML(tags) {
   if (!tags || tags.length === 0) return "";
@@ -66,6 +89,7 @@ function createProjectCard(project, index, allProjects) {
           ${context}
           <h2 class="project-card__title">${project.title}</h2>
           <p class="project-card__description">${project.description}</p>
+          ${createVideoHTML(project)}
           ${createTagsHTML(project.tags)}
           ${createLinksHTML(project.links)}
         </div>
@@ -132,10 +156,16 @@ function initCardEffects() {
     });
 
     // Back to flat when the mouse leaves
-    card.addEventListener("pointerleave", () => {
+    function resetTilt() {
       card.style.setProperty("--tilt-x", "0deg");
       card.style.setProperty("--tilt-y", "0deg");
-    });
+    }
+    card.addEventListener("pointerleave", resetTilt);
+
+    // Inside a video the page gets no mouse events, so the card would stay
+    // tilted: flatten it while the mouse is over the player
+    const video = card.querySelector(".project-card__video");
+    if (video) video.addEventListener("pointerenter", resetTilt);
   });
 }
 

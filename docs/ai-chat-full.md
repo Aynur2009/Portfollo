@@ -2629,3 +2629,44 @@ Clean, with no scrollbar and exactly 16:10. I'm saving it into the project.
 
 The screenshot now shows on the portfolio card, in grey until hovered like the other photos. The card heights didn't change. Last step: the chat logs.
 
+
+## 36. Me  (2026-12-11)
+
+> I have YouTube videos for my three projects. Please add them to the
+> project cards on the Projects page (js/data/projects-data.js and
+> js/projects.js). Don't change my titles, descriptions or photos.
+>
+> - Project 1: Logic Gates → https://www.youtube.com/watch?v=P3U-ShjQXOs
+> - Project 2: Hour of Code → https://www.youtube.com/watch?v=RF95Dk0avrs
+> - Project 3: Robotics → https://www.youtube.com/watch?v=jeVi4x_jpzk&t=53s
+>   (this one should start at 0:53)
+>
+> How I want it:
+> - Add a "video" field for each project in projects-data.js
+> - On each card, show the YouTube video embedded under the description
+>   (responsive 16:9 iframe, loading="lazy", with a title for accessibility)
+> - Keep the photo on the card too
+> - It should look good on phone and laptop and match the current design
+>   in light and dark mode
+>
+> Then check that all three videos play, commit with the message
+> "Add YouTube videos to project cards" and push to GitHub.
+>
+> Important: do NOT run any git commands. Don't commit and don't push.
+> I will check the changes myself and do it on my own.
+
+### Claude
+
+All three YouTube videos are now embedded on their project cards, under the description, and the photos stay at the top. Every player loads the right video. I couldn't press play from my browser pane, so please click play once on each to confirm. No Git commands were run.
+
+The videos go on these cards (the YouTube titles match):
+- "Logic gates" → **Building logic gates**
+- "Hour of Code" → **Teaching kids to code**
+- "PROJECT #3 ROBOTICS" → **GENIUS Olympiad in the USA**, the card tagged Robotics. This one starts at 0:53.
+
+What changed:
+- `js/data/projects-data.js`: a `video` field with the normal YouTube link on the three cards, plus a comment explaining the field. Titles, descriptions and photos are unchanged.
+- `js/projects.js`: a new `createVideoHTML()` function reads the video ID and start time out of the link and builds the player. It's a 16:9 iframe with `loading="lazy"` and a title like "Video: Building logic gates", using `youtube-nocookie.com` (YouTube's privacy mode). The card also stops tilting while the mouse is over a video.
+- `css/pages/projects.css`: the player is always 16:9, with rounded corners, a thin border and the dotted background while it loads.
+
+Tested: all three players load, on desktop and phone, in light and dark mode, with no console errors.

@@ -12,6 +12,8 @@
 //   image        path to a screenshot in assets/images/projects/
 //                (leave "" to show a colored placeholder)
 //   imageAlt     short description of the screenshot, for screen readers
+//   video        YouTube link, shown under the description (leave out if none).
+//                Add "&t=53s" to the link to start the video at 0:53.
 //   tags         tools and languages you used
 //   links        codeUrl = GitHub repo, demoUrl = live version (leave "" if none)
 // ==========================================================================
@@ -43,6 +45,7 @@ const PROJECTS = [
       "make simple yes-or-no decisions.",
     image: "assets/images/projects/logic-gates.jpg",
     imageAlt: "Hands building a logic gate circuit on a breadboard with yellow wires and a red LED",
+    video: "https://www.youtube.com/watch?v=P3U-ShjQXOs",
     tags: ["Logic gates", "Digital logic", "Robotics", "Teamwork"],
     links: {
       codeUrl: "",
@@ -58,6 +61,7 @@ const PROJECTS = [
       "everyone got a certificate. Seeing them get excited about programming was the best part.",
     image: "assets/images/projects/coding-class.webp",
     imageAlt: "Group selfie with a class of school students holding their certificates",
+    video: "https://www.youtube.com/watch?v=RF95Dk0avrs",
     tags: ["Teaching", "Coding for kids", "Hour of AI", "Volunteering"],
     links: {
       codeUrl: "",
@@ -73,6 +77,7 @@ const PROJECTS = [
       "see what they had built.",
     image: "assets/images/projects/genius-olympiad.webp",
     imageAlt: "Students on stage at the GENIUS Olympiad holding their countries' flags, including Azerbaijan",
+    video: "https://www.youtube.com/watch?v=jeVi4x_jpzk&t=53s",
     tags: ["Robotics", "Competition", "Teamwork", "International"],
     links: {
       codeUrl: "",
