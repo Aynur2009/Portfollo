@@ -52,7 +52,7 @@ const PROJECT_SECTIONS = [
         },
       },
       {
-        title: "Teaching kids to code",
+        title: "Hour of Code",
         context: "Volunteering · CS Education Week 2026",
         description:
           "During CS Education Week we spent a lesson with school kids and taught them the " +
@@ -89,7 +89,7 @@ const PROJECT_SECTIONS = [
   {
     id: "personal",
     number: "03.2",
-    label: "",
+    label: "Personal",
     title: "Personal projects & achievements",
     numbered: false,
     projects: [

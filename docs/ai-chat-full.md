@@ -2737,3 +2737,22 @@ Files: `projects.html`, `js/data/projects-data.js`, `js/projects.js`, `css/pages
 ### Claude
 
 Deleted `assets/images/projects/logic-gates.jpg` and `coding-class.webp`, after checking that no page, style or script still uses them. The folder now has only `genius-olympiad.webp` and `portfolio-home.jpg`, the two photos the personal cards use. No Git commands were run; when you commit, include the two deletions.
+
+## 39. Me  (2026-12-11)
+
+> Two small fixes in js/data/projects-data.js:
+> 1. Change the title "Teaching kids to code" to "Hour of Code".
+>    Keep its description and everything else the same.
+> 2. In the "personal" section, set label to "Personal" so it shows
+>    "03.2 · PERSONAL" like the first section.
+>
+> Do NOT run any git commands. I will commit and push myself.
+
+### Claude
+
+Both fixes are done in `js/data/projects-data.js`:
+
+1. The Project 2 card is now titled **"Hour of Code"**. Its description, video, tags and label are unchanged. The play button's screen-reader label updated automatically too: "Play video: Hour of Code".
+2. The second section now shows **"03.2 · PERSONAL"**, matching "03.1 · ADA UNIVERSITY".
+
+I checked both on the Projects page, with no console errors. No Git commands were run.

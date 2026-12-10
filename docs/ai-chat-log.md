@@ -776,3 +776,21 @@ The full conversation, with every answer in full, is in [ai-chat-full.md](ai-cha
 - No Git commands were run.
 
 **Files created or changed:** `assets/images/projects/logic-gates.jpg` (deleted), `assets/images/projects/coding-class.webp` (deleted), `docs/ai-chat-log.md`, `docs/ai-chat-full.md`
+
+### 37. Two small fixes on the Projects page
+
+**My question:**
+> Two small fixes in js/data/projects-data.js:
+> 1. Change the title "Teaching kids to code" to "Hour of Code".
+>    Keep its description and everything else the same.
+> 2. In the "personal" section, set label to "Personal" so it shows
+>    "03.2 · PERSONAL" like the first section.
+>
+> Do NOT run any git commands. I will commit and push myself.
+
+**AI answer (summary):**
+- The Project 2 card is now called "Hour of Code"; its description, video, tags and label are unchanged. The play button's screen reader label changed with it ("Play video: Hour of Code").
+- The second section's label now shows "03.2 · PERSONAL".
+- Checked in the browser, no console errors. No Git commands were run.
+
+**Files created or changed:** `js/data/projects-data.js`, `docs/ai-chat-log.md`, `docs/ai-chat-full.md`
