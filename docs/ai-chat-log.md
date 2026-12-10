@@ -811,3 +811,28 @@ The full conversation, with every answer in full, is in [ai-chat-full.md](ai-cha
 - Checked all four pages in the browser: both LinkedIn links point to the new URL and open in a new tab, and no page contains the old URL. No Git commands were run.
 
 **Files created or changed:** `js/components.js`, `README.md`, `docs/ai-chat-log.md`, `docs/ai-chat-full.md`
+
+### 39. Moving the portfolio card into Course projects
+
+**My question:**
+> Please move the "Personal portfolio website" card from the "Personal projects & achievements" section into the "Course projects" section, as Project 4.
+>
+> (After Robotics, with a "Project 4" pill; no video, keep the portfolio-home.jpg screenshot and no play button; keep title, description, tags and "Code →" link; the personal section keeps only GENIUS Olympiad, without a number; the course section must look balanced with 4 cards on desktop, tablet and phone, light and dark. Do NOT run any git commands.)
+
+**AI answer (summary):**
+- Moved the card's data block in `js/data/projects-data.js` to the end of the course section, unchanged. The "Project 4" pill comes automatically, because course cards are numbered by their position.
+- No CSS change was needed: the 3-column layout only applies to sections with exactly 3 cards, so 4 cards fall back to a 2 × 2 grid on desktop and tablet and 1 column on phones. Cards in each row have the same height.
+- Checked desktop (1280), tablet (768) and phone (375) in light and dark mode: no sideways scrolling, and the personal section shows only GENIUS Olympiad without a pill.
+- Updated the Projects description in README.md. No Git commands were run.
+
+**Files created or changed:** `js/data/projects-data.js`, `README.md`, `docs/ai-chat-log.md`, `docs/ai-chat-full.md`
+
+### 40. GENIUS Olympiad card width
+
+**My question:**
+> Keep it as is
+
+**AI answer (summary):**
+- The single GENIUS Olympiad card keeps its normal half-row width on desktop and tablet. No website files were changed and no Git commands were run.
+
+**Files created or changed:** `docs/ai-chat-log.md`, `docs/ai-chat-full.md`

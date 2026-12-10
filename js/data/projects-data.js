@@ -84,6 +84,23 @@ const PROJECT_SECTIONS = [
           demoUrl: "",
         },
       },
+      {
+        title: "Personal portfolio website",
+        context: "Web development project · ADA University · 2026",
+        description:
+          "I made this site so people can get to know me and see my projects in one place. " +
+          "I built it with plain HTML, CSS and JavaScript, and used Git and GitHub to save " +
+          "every step. The hardest part was making it look right on both phones and laptops. " +
+          "I also learned how JavaScript makes a page interactive, like the NOT gate logo " +
+          "that switches dark mode and the two mini games.",
+        image: "assets/images/projects/portfolio-home.jpg",
+        imageAlt: "Home page of the portfolio website in dark mode, with my name, a short introduction and my photo",
+        tags: ["HTML", "CSS", "JavaScript", "Git"],
+        links: {
+          codeUrl: "https://github.com/Aynur2009/Portfollo",
+          demoUrl: "",
+        },
+      },
     ],
   },
   {
@@ -105,23 +122,6 @@ const PROJECT_SECTIONS = [
         tags: ["Robotics", "Competition", "Teamwork", "International"],
         links: {
           codeUrl: "",
-          demoUrl: "",
-        },
-      },
-      {
-        title: "Personal portfolio website",
-        context: "Web development project · ADA University · 2026",
-        description:
-          "I made this site so people can get to know me and see my projects in one place. " +
-          "I built it with plain HTML, CSS and JavaScript, and used Git and GitHub to save " +
-          "every step. The hardest part was making it look right on both phones and laptops. " +
-          "I also learned how JavaScript makes a page interactive, like the NOT gate logo " +
-          "that switches dark mode and the two mini games.",
-        image: "assets/images/projects/portfolio-home.jpg",
-        imageAlt: "Home page of the portfolio website in dark mode, with my name, a short introduction and my photo",
-        tags: ["HTML", "CSS", "JavaScript", "Git"],
-        links: {
-          codeUrl: "https://github.com/Aynur2009/Portfollo",
           demoUrl: "",
         },
       },

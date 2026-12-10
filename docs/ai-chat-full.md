@@ -2781,3 +2781,33 @@ Before changing anything, I searched the whole project. The old URL appeared in:
 - Older entries of `docs/ai-chat-log.md` and `docs/ai-chat-full.md`. I left these as they are because they are history: they quote your earlier message, which used the old URL.
 
 I replaced the URL in the three website and README places and changed nothing else. I checked all four pages in the browser: the navbar icon and the footer row both point to https://www.linkedin.com/in/aynurmammadzade/ with `target="_blank"` and `rel="noopener"`, and no page contains the old URL. No Git commands were run.
+
+## 41. Me  (2026-12-11)
+
+> Please move the "Personal portfolio website" card from the
+> "Personal projects & achievements" section into the "Course projects"
+> section, as Project 4.
+>
+> Requirements:
+> - Place it after Project 3 (Robotics), so the course section shows Project 1, 2, 3 and 4 in order.
+> - It should get a "Project 4" pill on its image, the same style as the other course cards.
+> - This card has no video: keep its current screenshot (assets/images/projects/portfolio-home.jpg) as the image, with no play button.
+> - Keep its title, description, tags and "Code →" link exactly as they are.
+> - The "Personal projects & achievements" section should then contain only "GENIUS Olympiad in the USA", without a number.
+> - Make sure the course section layout still looks balanced with 4 cards on desktop, tablet and phone, in light and dark mode.
+>
+> Do NOT run any git commands. I will review, commit and push myself.
+
+### Claude
+
+The portfolio card is now Project 4 in "Course projects", right after Robotics. I moved its data block in `js/data/projects-data.js` without changing it. The "Project 4" pill appears automatically because course cards are numbered by position. It keeps its screenshot, has no play button, and keeps its title, description, tags and "Code →" link. "Personal projects & achievements" now holds only GENIUS Olympiad, with no pill.
+
+No CSS change was needed: the 3-column layout only applies when a section has exactly 3 cards, so with 4 the course section becomes a 2 × 2 grid on desktop and tablet and a single column on phones. I checked 1280, 768 and 375 px in light and dark mode. The cards in each row have the same height and nothing scrolls sideways. I also updated the Projects description in README.md. No Git commands were run.
+
+## 42. Me  (2026-12-11)
+
+> Keep it as is
+
+### Claude
+
+Okay, the GENIUS Olympiad card stays as it is, at its normal half-row width. No website files were changed and no Git commands were run.

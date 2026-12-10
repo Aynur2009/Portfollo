@@ -10,8 +10,8 @@ No frameworks or libraries: every animation and interaction is written by hand.
 - **Home** (`index.html`): profile photo and a short introduction
 - **About** (`about.html`): background, education, skills and interests
 - **Projects** (`projects.html`): two sections, "Course projects" (Logic gates, Hour of Code and
-  Robotics at ADA University, each with its YouTube video) and "Personal projects & achievements"
-  (GENIUS Olympiad and this website)
+  Robotics at ADA University, each with its YouTube video, plus this website as Project 4) and
+  "Personal projects & achievements" (GENIUS Olympiad)
 - **Game** (`game.html`): two mini games, chosen with tabs at the top of the page
   - *Memory match*: find the pairs of programming symbols (HTML, CSS, JavaScript, Python,
     databases, robotics, Git and my NOT gate), with a timer, move counter, progress bar,
@@ -34,8 +34,8 @@ The design mixes a soft rose color palette with ideas from my robotics and logic
 - **Numbered sections** (01 Home, 02 About, 03 Projects, 04 Contact) and large serif headings.
 - **Self-drawing timeline** on the About page: the line grows while you scroll through my education.
 - **Project cards**: black-and-white pictures that get their color back on hover, a small 3D tilt and a
-  rose spotlight that follows the mouse. Course projects show their YouTube thumbnail with a
-  round play button; the video plays right on the card (one at a time).
+  rose spotlight that follows the mouse. Course projects with a video show their YouTube thumbnail
+  with a round play button; the video plays right on the card (one at a time).
 - **Footer**: "Let's talk" with a copy button next to each email address, and a link to my
   [LinkedIn profile](https://www.linkedin.com/in/aynurmammadzade/). The navbar has GitHub and
   LinkedIn icons; both open in a new tab.
