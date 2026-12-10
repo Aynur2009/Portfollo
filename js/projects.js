@@ -1,21 +1,49 @@
 // ==========================================================================
 // projects.js
-// Turns the PROJECTS list (from js/data/projects-data.js) into cards
-// inside <section id="project-list"> on projects.html, and adds the
-// mouse effects on the cards (rose spotlight + small 3D tilt).
+// Turns PROJECT_SECTIONS (from js/data/projects-data.js) into sections
+// with a heading and a grid of cards inside <div id="project-list"> on
+// projects.html. Adds the mouse effects on the cards (rose spotlight +
+// small 3D tilt) and plays a card's YouTube video when its ▶ is clicked.
 // This file has no project content, only the logic to display it.
 // ==========================================================================
 
 // ---------- Small helpers: each builds one part of a card ----------
 
-// "01 / 04": the card's place in the list, shown on the photo
-function createNumberHTML(index, total) {
-  const pad = (n) => String(n).padStart(2, "0");
-  return `<span class="project-card__number" aria-hidden="true">${pad(index + 1)} / ${pad(total)}</span>`;
+// "Project 1" pill on the image (only in numbered sections)
+function createNumberHTML(number) {
+  if (!number) return "";
+  return `<span class="project-card__number">Project ${number}</span>`;
+}
+
+// Reads a normal YouTube link ("watch?v=ID&t=53s" or "youtu.be/ID").
+// Gives back the video ID and the start time in seconds.
+// "t" can be "53s", "53" or "1m30s".
+function parseYouTubeLink(link) {
+  const url = new URL(link);
+  const id = url.hostname === "youtu.be" ? url.pathname.slice(1) : url.searchParams.get("v");
+  const time = url.searchParams.get("t") || "";
+  const minutes = Number((time.match(/(\d+)m/) || [0, 0])[1]);
+  const seconds = Number((time.match(/(\d+)s?$/) || [0, 0])[1]);
+  return { id, start: minutes * 60 + seconds };
+}
+
+// Video projects: YouTube's thumbnail with a round ▶ button on top.
+// The video itself is only loaded when the button is clicked (playVideo).
+function createVideoThumbnailHTML(project) {
+  const { id, start } = parseYouTubeLink(project.video);
+  return `
+    <img class="project-card__image" src="https://img.youtube.com/vi/${id}/hqdefault.jpg"
+         alt="${project.imageAlt}" loading="lazy" decoding="async">
+    <button class="project-card__play" type="button"
+            data-video-id="${id}" data-start="${start}" data-title="${project.title}"
+            aria-label="Play video: ${project.title}">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>
+    </button>`;
 }
 
 // Photo, or a colored box with the project's first letter if there is none
 function createImageHTML(project) {
+  if (project.video) return createVideoThumbnailHTML(project);
   if (project.image) {
     return `<img class="project-card__image" src="${project.image}"
                  alt="${project.imageAlt}" loading="lazy" decoding="async">`;
@@ -24,29 +52,6 @@ function createImageHTML(project) {
   return `<div class="project-card__image project-card__image--placeholder" aria-hidden="true">
             <span>${firstLetter}</span>
           </div>`;
-}
-
-// YouTube video: turns a normal link ("watch?v=ID&t=53s") into an embedded player.
-// URL reads the link for us; "t" (start time) can be "53s", "53" or "1m30s".
-function createVideoHTML(project) {
-  if (!project.video) return "";
-  const url = new URL(project.video);
-  const id = url.hostname === "youtu.be" ? url.pathname.slice(1) : url.searchParams.get("v");
-  if (!id) return "";
-
-  const time = url.searchParams.get("t") || "";
-  const minutes = Number((time.match(/(\d+)m/) || [0, 0])[1]);
-  const seconds = Number((time.match(/(\d+)s?$/) || [0, 0])[1]);
-  const start = minutes * 60 + seconds;
-
-  // youtube-nocookie.com: YouTube's privacy mode, no tracking cookies until you press play
-  const src = `https://www.youtube-nocookie.com/embed/${id}${start ? `?start=${start}` : ""}`;
-  return `
-    <div class="project-card__video">
-      <iframe src="${src}" title="Video: ${project.title}" loading="lazy"
-              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    </div>`;
 }
 
 // List of tools used, shown as small tags
@@ -72,24 +77,24 @@ function createLinksHTML(links) {
 // ---------- One full card ----------
 // Two layers: the <article> is what scrolls into view (motion.js),
 // the inner <div> is what tilts under the mouse (see initCardEffects).
-// .map() gives each card its index and the whole list, used for the number.
-function createProjectCard(project, index, allProjects) {
+// number: 1, 2, 3 … in numbered sections, null otherwise.
+function createProjectCard(project, number) {
   const context = project.context
     ? `<p class="project-card__context">${project.context}</p>`
     : "";
+  const mediaClass = project.video ? " project-card__media--video" : "";
 
   return `
     <article class="project-card">
       <div class="project-card__inner">
-        <div class="project-card__media">
+        <div class="project-card__media${mediaClass}">
           ${createImageHTML(project)}
-          ${createNumberHTML(index, allProjects.length)}
+          ${createNumberHTML(number)}
         </div>
         <div class="project-card__body">
           ${context}
-          <h2 class="project-card__title">${project.title}</h2>
+          <h3 class="project-card__title">${project.title}</h3>
           <p class="project-card__description">${project.description}</p>
-          ${createVideoHTML(project)}
           ${createTagsHTML(project.tags)}
           ${createLinksHTML(project.links)}
         </div>
@@ -98,18 +103,78 @@ function createProjectCard(project, index, allProjects) {
     </article>`;
 }
 
-// ---------- Put all cards on the page ----------
+// ---------- One section: small label, heading, grid of cards ----------
+// data-reveal / data-reveal-stagger: js/motion.js fades them in while scrolling
+function createProjectSection(section) {
+  const label = section.label ? ` · ${section.label}` : "";
+  const cards = section.projects
+    .map((project, index) => createProjectCard(project, section.numbered ? index + 1 : null))
+    .join("");
+  // Three cards in a row on wide screens when the section has three projects
+  const gridClass = section.projects.length === 3 ? " project-grid--three" : "";
+
+  return `
+    <section class="project-section" aria-labelledby="${section.id}-title">
+      <header class="project-section__header" data-reveal>
+        <p class="label">${section.number}${label}</p>
+        <h2 id="${section.id}-title">${section.title}</h2>
+      </header>
+      <div class="project-grid${gridClass}" data-reveal-stagger>${cards}</div>
+    </section>`;
+}
+
+// ---------- Put all sections on the page ----------
 function renderProjects() {
   const container = document.getElementById("project-list");
   if (!container) return; // not on the projects page
 
-  // PROJECTS comes from projects-data.js. If that file failed to load, show a message.
-  if (typeof PROJECTS === "undefined" || PROJECTS.length === 0) {
+  // PROJECT_SECTIONS comes from projects-data.js. If that file failed to load, show a message.
+  if (typeof PROJECT_SECTIONS === "undefined" || PROJECT_SECTIONS.length === 0) {
     container.innerHTML = `<p class="project-grid__empty">Projects are coming soon.</p>`;
     return;
   }
 
-  container.innerHTML = PROJECTS.map(createProjectCard).join("");
+  container.innerHTML = PROJECT_SECTIONS.map(createProjectSection).join("");
+}
+
+// ---------- Play a video on its card ----------
+// The ▶ button is swapped for YouTube's player (16:9) with autoplay on.
+// youtube-nocookie.com: YouTube's privacy mode, no tracking cookies.
+// The thumbnail + ▶ of each playing card, to put back when another video starts
+const videoThumbnails = new Map();
+
+function stopOtherVideos() {
+  videoThumbnails.forEach((thumbnailHTML, media) => {
+    media.classList.remove("is-playing");
+    media.innerHTML = thumbnailHTML;   // removing the player also stops the sound
+  });
+  videoThumbnails.clear();
+}
+
+function playVideo(button) {
+  const media = button.closest(".project-card__media");
+  const { videoId, start, title } = button.dataset;
+  const params = `autoplay=1&rel=0${Number(start) ? `&start=${start}` : ""}`;
+
+  stopOtherVideos();                   // only one video plays at a time
+  videoThumbnails.set(media, media.innerHTML);
+  media.classList.add("is-playing");
+  media.innerHTML = `
+    <iframe src="https://www.youtube-nocookie.com/embed/${videoId}?${params}"
+            title="Video: ${title}"
+            allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  media.querySelector("iframe").focus(); // keyboard users land on the player
+}
+
+function initVideoButtons() {
+  const container = document.getElementById("project-list");
+  if (!container) return;
+  // One listener for all ▶ buttons ("event delegation")
+  container.addEventListener("click", (event) => {
+    const button = event.target.closest(".project-card__play");
+    if (button) playVideo(button);
+  });
 }
 
 // ---------- Mouse effects: spotlight + 3D tilt ----------
@@ -138,7 +203,10 @@ function initCardEffects() {
       card.style.setProperty("--spot-x", `${x}px`);
       card.style.setProperty("--spot-y", `${y}px`);
 
-      if (allowTilt) {
+      // While a video plays on this card, the card stays flat (easier to watch)
+      if (card.querySelector(".is-playing")) {
+        resetTilt();
+      } else if (allowTilt) {
         // -0.5 … 0.5 from one edge to the other, times the max angle
         const tiltY = (x / rect.width - 0.5) * CARD_MAX_TILT;
         const tiltX = (y / rect.height - 0.5) * -CARD_MAX_TILT;
@@ -162,12 +230,15 @@ function initCardEffects() {
     }
     card.addEventListener("pointerleave", resetTilt);
 
-    // Inside a video the page gets no mouse events, so the card would stay
-    // tilted: flatten it while the mouse is over the player
-    const video = card.querySelector(".project-card__video");
-    if (video) video.addEventListener("pointerenter", resetTilt);
+    // Inside a playing video the page gets no mouse events, so the card
+    // would stay tilted: flatten it when the mouse moves onto the player
+    const media = card.querySelector(".project-card__media");
+    media.addEventListener("pointerenter", () => {
+      if (media.classList.contains("is-playing")) resetTilt();
+    });
   });
 }
 
 renderProjects();
+initVideoButtons();
 initCardEffects();

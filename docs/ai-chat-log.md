@@ -708,3 +708,71 @@ The full conversation, with every answer in full, is in [ai-chat-full.md](ai-cha
 - Following my second message, no Git commands were run.
 
 **Files created or changed:** `js/data/projects-data.js`, `js/projects.js`, `css/pages/projects.css`, `docs/ai-chat-log.md`, `docs/ai-chat-full.md`
+
+### 35. Projects page in two sections, with videos on the course projects
+
+**My question:**
+> I want to update the Projects page. Please split it into two sections:
+>
+> SECTION 1: "Course projects" (ADA University)
+> - Project 1: Logic Gates
+> - Project 2: Hour of Code
+> - Project 3: Robotics
+>
+> For these three cards, use the YouTube video thumbnail as the card image
+> instead of my current photo:
+> - Use https://img.youtube.com/vi/VIDEO_ID/hqdefault.jpg as the image
+> - Put a play button (▶) on top of the thumbnail
+> - When I click it, the video plays right there on the card
+>   (16:9 iframe with autoplay)
+> - Alt text like "Video thumbnail: Logic Gates project"
+>
+> Videos:
+> - Project 1: Logic Gates → https://www.youtube.com/watch?v=P3U-ShjQXOs
+> - Project 2: Hour of Code → https://www.youtube.com/watch?v=RF95Dk0avrs
+> - Project 3: Robotics → https://www.youtube.com/watch?v=jeVi4x_jpzk&t=53s
+>   (start at 0:53)
+>
+> Keep the current descriptions of Project 1 and Project 2.
+> For Project 3, use exactly this description (don't rewrite it):
+> "Our team (Team 16) built a LEGO line-follower robot. It follows the edge
+> of black tape using a color sensor, and a gyro sensor helps it find the
+> line again if it gets lost. We tested it in a simulation first, found
+> mistakes in our code and fixed them. Our first code didn't work on the
+> harder track, so we wrote a second version that handles sharp corners
+> better."
+> Context label: "Team project · ADA University"
+> Tags: Robotics, LEGO, Sensors, Teamwork
+>
+> SECTION 2: "Personal projects & achievements"
+> - "GENIUS Olympiad in the USA": this is NOT a course project, it's my own
+>   achievement (I represented Azerbaijan in robotics). Keep its title
+>   without any "Project" number, and keep its current photo and description.
+> - "Personal portfolio website": keep it here too, with its photo.
+>
+> Keep the same card design for both sections, in light and dark mode,
+> and make sure it looks good on phone and laptop.
+>
+> Do NOT run any git commands. I will commit and push myself.
+
+**AI answer (summary):**
+- The AI asked me two things first. I chose the title "Robotics" for the new card, and a "Project 1 / 2 / 3" pill on the course cards (the personal cards have no number).
+- **03.1 · ADA University, "Course projects":** Building logic gates (Project 1), Teaching kids to code (Project 2, the Hour of Code video) and the new Robotics card (Project 3) with my description, label and tags exactly as I wrote them. Three cards in a row on laptops, two on tablets, one on phones.
+- Each course card shows its YouTube thumbnail (`img.youtube.com/vi/ID/hqdefault.jpg`, cropped to 16:9) with a round rose ▶ button and alt text like "Video thumbnail: Logic Gates project". Clicking ▶ plays the video right on the card (autoplay, Robotics starts at 0:53). Starting another video puts the first one back to its thumbnail, so only one plays at a time.
+- **03.2, "Personal projects & achievements":** GENIUS Olympiad in the USA and Personal portfolio website, with their photos and descriptions unchanged.
+- The previous version (videos under the descriptions) was replaced by the play-on-the-card version. The photos `logic-gates.jpg` and `coding-class.webp` are no longer used but were left in the folder.
+- Tested: all three videos play on their cards, desktop/tablet/phone, light and dark mode, keyboard focus on the player, no console errors. README updated. No Git commands were run.
+
+**Files created or changed:** `projects.html`, `js/data/projects-data.js`, `js/projects.js`, `css/pages/projects.css`, `README.md`, `docs/ai-chat-log.md`, `docs/ai-chat-full.md`
+
+### 36. Deleting the two unused project photos
+
+**My question:**
+> Yes, delete them
+
+**AI answer (summary):**
+- The AI checked that no HTML, CSS or JavaScript file still used `logic-gates.jpg` or `coding-class.webp`, then deleted both. They can be restored from Git history if needed.
+- `assets/images/projects/` now has only `genius-olympiad.webp` and `portfolio-home.jpg`.
+- No Git commands were run.
+
+**Files created or changed:** `assets/images/projects/logic-gates.jpg` (deleted), `assets/images/projects/coding-class.webp` (deleted), `docs/ai-chat-log.md`, `docs/ai-chat-full.md`

@@ -1,16 +1,40 @@
 /* ==========================================================================
    projects.css
-   Styles used only on projects.html: the grid and the project cards.
-   The cards are created by js/projects.js. Each card has two layers:
+   Styles used only on projects.html: the two sections, the grids and the
+   project cards. Everything is created by js/projects.js. Each card has two layers:
      .project-card          appears when scrolled into view (motion.js)
      .project-card__inner   the visible card; tilts and glows under the mouse
    ========================================================================== */
+
+/* ---------- 0. Sections: "Course projects", "Personal projects & achievements" ---------- */
+.project-sections {
+  display: grid;
+  gap: var(--space-16);
+}
+
+/* Small label + big serif heading, with a thin line above (like the About page) */
+.project-section__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+}
 
 /* Two big cards per row on desktop, one on phones */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-8);
+}
+
+/* A section with three projects: three cards in a row on wide screens */
+@media (min-width: 1100px) {
+  .project-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
 }
 
 /* ---------- 1. The card ---------- */
@@ -99,7 +123,89 @@
   color: var(--color-accent);
 }
 
-/* "01 / 04" pill on the top-left of the photo */
+/* ---------- 2b. Video cards: YouTube thumbnail, ▶ button, player ---------- */
+/* 16:9 like the video. The thumbnail has black bars at the top and bottom;
+   object-fit: cover (above) cuts them off at this shape. */
+.project-card__media--video {
+  aspect-ratio: 16 / 9;
+}
+
+/* Round rose button in the middle of the thumbnail */
+.project-card__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  translate: -50% -50%;              /* centers it; "scale" below stays free for hover */
+  transition:
+    scale var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.project-card__play svg {
+  width: 30px;
+  height: 30px;
+  margin-left: 3px;                  /* the triangle looks centered when nudged right */
+  fill: currentColor;
+}
+
+.project-card__play:hover,
+.project-card__play:focus-visible {
+  scale: 1.1;
+  box-shadow: var(--shadow-rose);
+}
+
+.project-card__play:active {
+  scale: 0.95;
+}
+
+/* A thin ring that softly pulses around the button, so it reads as "press me" */
+.project-card__play::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: play-ring 2.4s var(--ease-out) infinite;
+}
+
+@keyframes play-ring {
+  0%   { scale: 0.9; opacity: 0.6; }
+  70%  { scale: 1.25; opacity: 0; }
+  100% { scale: 1.25; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card__play::before {
+    animation: none;
+  }
+}
+
+/* After clicking ▶: YouTube's player fills the whole 16:9 frame */
+.project-card__media.is-playing {
+  background-color: #000;
+}
+
+.project-card__media iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* "Project 1" pill on the top-left of the photo */
 .project-card__number {
   position: absolute;
   top: var(--space-3);
@@ -133,34 +239,16 @@
 }
 
 .project-card__title {
+  font-family: var(--font-serif);    /* an h3 now (the section titles are h2): same look as before */
+  font-weight: 400;
   font-size: clamp(1.5rem, 2.4vw, 1.875rem);   /* 24px → 30px, serif like other headings */
   line-height: 1.2;
+  letter-spacing: -0.025em;
 }
 
 .project-card__description {
   color: var(--color-text-muted);
   line-height: 1.7;
-}
-
-/* YouTube video under the description: always 16:9, rounded like the cards */
-.project-card__video {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  margin-top: var(--space-2);
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background:                        /* shown while the player loads */
-    radial-gradient(var(--color-dot) 1.2px, transparent 1.2px) 0 0 / 16px 16px,
-    var(--color-bg);
-}
-
-.project-card__video iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
 }
 
 .project-card__tags {
@@ -237,5 +325,13 @@
 
   .project-card__body {
     padding: var(--space-6);
+  }
+
+  .project-sections {
+    gap: var(--space-12);
+  }
+
+  .project-section__header {
+    margin-bottom: var(--space-6);
   }
 }

@@ -9,7 +9,9 @@ No frameworks or libraries: every animation and interaction is written by hand.
 
 - **Home** (`index.html`): profile photo and a short introduction
 - **About** (`about.html`): background, education, skills and interests
-- **Projects** (`projects.html`): projects with descriptions, images and links
+- **Projects** (`projects.html`): two sections, "Course projects" (Logic gates, Hour of Code and
+  Robotics at ADA University, each with its YouTube video) and "Personal projects & achievements"
+  (GENIUS Olympiad and this website)
 - **Game** (`game.html`): two mini games, chosen with tabs at the top of the page
   - *Memory match*: find the pairs of programming symbols (HTML, CSS, JavaScript, Python,
     databases, robotics, Git and my NOT gate), with a timer, move counter, progress bar,
@@ -31,8 +33,9 @@ The design mixes a soft rose color palette with ideas from my robotics and logic
   driving along it, like the line-follower robot from my robotics project.
 - **Numbered sections** (01 Home, 02 About, 03 Projects, 04 Contact) and large serif headings.
 - **Self-drawing timeline** on the About page: the line grows while you scroll through my education.
-- **Project cards**: black-and-white photos that get their color back on hover, a small 3D tilt and a
-  rose spotlight that follows the mouse.
+- **Project cards**: black-and-white pictures that get their color back on hover, a small 3D tilt and a
+  rose spotlight that follows the mouse. Course projects show their YouTube thumbnail with a
+  round play button; the video plays right on the card (one at a time).
 - **Footer**: "Let's talk" with a copy button next to each email address, and a link to my
   [LinkedIn profile](https://www.linkedin.com/in/aynur-mammadzade/). The navbar has GitHub and
   LinkedIn icons; both open in a new tab.
@@ -70,13 +73,13 @@ The design mixes a soft rose color palette with ideas from my robotics and logic
 │   ├── theme.js          Light/dark mode (loaded first, so there is no flash)
 │   ├── components.js     Builds the shared navbar and footer, copy-email button
 │   ├── nav.js            Active link, mobile menu, sliding navbar pill
-│   ├── projects.js       Builds the project cards, hover effects
+│   ├── projects.js       Builds the project sections and cards, hover effects, video player
 │   ├── game.js           Memory game logic (shuffle, timer, moves, score)
 │   ├── logic-game.js     Logic gate challenge (circuit drawings, questions, feedback)
 │   ├── game-tabs.js      Switches between the two games on the Game page
 │   ├── motion.js         Scroll animations and the About timeline
 │   └── data/
-│       ├── projects-data.js  The content of the project cards
+│       ├── projects-data.js  The two project sections and their cards (text, videos, photos)
 │       ├── game-cards.js     The 8 symbols of the memory game
 │       └── logic-gates.js    The gates, their rules and the levels of the logic game
 ├── assets/
@@ -87,7 +90,8 @@ The design mixes a soft rose color palette with ideas from my robotics and logic
     └── ai-chat-full.md   Full transcript of those conversations
 ```
 
-To add a project, copy one block in `js/data/projects-data.js` and change the values.
+To add a project, copy one block inside the right section of `js/data/projects-data.js` and change
+the values. For a video, paste its YouTube link into `video`.
 To change the contact emails, the GitHub link or the LinkedIn link, edit `SITE_CONFIG` at the top of `js/components.js`.
 
 ## How to run
@@ -117,7 +121,7 @@ match exactly, including upper and lower case, because GitHub's servers are case
 
 - Done: Home, About, Projects and Game pages (Memory match and Logic gate challenge),
   light/dark mode, responsive layout, LinkedIn link, GitHub Pages deployment, and the
-  descriptions of all four project cards (no placeholders left).
+  Projects page with two sections and YouTube videos on the course projects (no placeholders left).
 
 ## AI assistance
 

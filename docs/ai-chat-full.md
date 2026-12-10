@@ -2670,3 +2670,70 @@ What changed:
 - `css/pages/projects.css`: the player is always 16:9, with rounded corners, a thin border and the dotted background while it loads.
 
 Tested: all three players load, on desktop and phone, in light and dark mode, with no console errors.
+
+## 37. Me  (2026-12-11)
+
+> I want to update the Projects page. Please split it into two sections:
+>
+> SECTION 1: "Course projects" (ADA University)
+> - Project 1: Logic Gates
+> - Project 2: Hour of Code
+> - Project 3: Robotics
+>
+> For these three cards, use the YouTube video thumbnail as the card image
+> instead of my current photo:
+> - Use https://img.youtube.com/vi/VIDEO_ID/hqdefault.jpg as the image
+> - Put a play button (▶) on top of the thumbnail
+> - When I click it, the video plays right there on the card
+>   (16:9 iframe with autoplay)
+> - Alt text like "Video thumbnail: Logic Gates project"
+>
+> Videos:
+> - Project 1: Logic Gates → https://www.youtube.com/watch?v=P3U-ShjQXOs
+> - Project 2: Hour of Code → https://www.youtube.com/watch?v=RF95Dk0avrs
+> - Project 3: Robotics → https://www.youtube.com/watch?v=jeVi4x_jpzk&t=53s
+>   (start at 0:53)
+>
+> Keep the current descriptions of Project 1 and Project 2.
+> For Project 3, use exactly this description (don't rewrite it):
+> "Our team (Team 16) built a LEGO line-follower robot. It follows the edge
+> of black tape using a color sensor, and a gyro sensor helps it find the
+> line again if it gets lost. We tested it in a simulation first, found
+> mistakes in our code and fixed them. Our first code didn't work on the
+> harder track, so we wrote a second version that handles sharp corners
+> better."
+> Context label: "Team project · ADA University"
+> Tags: Robotics, LEGO, Sensors, Teamwork
+>
+> SECTION 2: "Personal projects & achievements"
+> - "GENIUS Olympiad in the USA": this is NOT a course project, it's my own
+>   achievement (I represented Azerbaijan in robotics). Keep its title
+>   without any "Project" number, and keep its current photo and description.
+> - "Personal portfolio website": keep it here too, with its photo.
+>
+> Keep the same card design for both sections, in light and dark mode,
+> and make sure it looks good on phone and laptop.
+>
+> Do NOT run any git commands. I will commit and push myself.
+
+### Claude
+
+Before building, I asked two things you hadn't specified. You chose the title "Robotics" for the new card, and a "Project 1 / 2 / 3" pill on the course-card thumbnails, with no number on the personal cards.
+
+The Projects page now has two sections:
+- **03.1 · ADA University, "Course projects":** Building logic gates (Project 1), Teaching kids to code (Project 2, the Hour of Code video) and the new Robotics card (Project 3). The Robotics card has your description, label and tags exactly as written.
+- **03.2, "Personal projects & achievements":** GENIUS Olympiad in the USA and Personal portfolio website, with their photos and descriptions unchanged.
+
+Each course card shows its YouTube thumbnail with a round rose ▶ button. Clicking it plays the video right on the card, with autoplay; Robotics starts at 0:53. Starting a second video puts the first back to its thumbnail, so only one plays at a time.
+
+Tested: all three videos play on their cards (Robotics showed 0:56 a few seconds after starting), on desktop, tablet and phone, in light and dark mode, with no console errors. No Git commands were run.
+
+Files: `projects.html`, `js/data/projects-data.js`, `js/projects.js`, `css/pages/projects.css`, `README.md`, `docs/ai-chat-log.md`, `docs/ai-chat-full.md`. The photos `logic-gates.jpg` and `coding-class.webp` are no longer used, but they were left in the folder.
+
+## 38. Me  (2026-12-11)
+
+> Yes, delete them
+
+### Claude
+
+Deleted `assets/images/projects/logic-gates.jpg` and `coding-class.webp`, after checking that no page, style or script still uses them. The folder now has only `genius-olympiad.webp` and `portfolio-home.jpg`, the two photos the personal cards use. No Git commands were run; when you commit, include the two deletions.
