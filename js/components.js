@@ -10,7 +10,7 @@ const SITE_CONFIG = {
   name: "Aynur Mammadzade",
   shortName: "Aynur",            // shown next to the NOT gate logo in the navbar
   repoUrl: "https://github.com/Aynur2009/Portfollo",
-  linkedinUrl: "https://www.linkedin.com/in/aynur-mammadzade/",
+  linkedinUrl: "https://www.linkedin.com/in/aynurmammadzade/",
   emails: [
     { label: "University", address: "amammadzada27813@ada.edu.az" },
     { label: "Personal", address: "aynurkin999@gmail.com" },
@@ -146,7 +146,7 @@ function renderFooter() {
           <li class="footer__email">
             <span class="footer__label">LinkedIn</span>
             <a class="footer__email-link" href="${SITE_CONFIG.linkedinUrl}" target="_blank" rel="noopener"
-               aria-label="LinkedIn profile: aynur-mammadzade (opens in a new tab)">linkedin.com/in/aynur-mammadzade</a>
+               aria-label="LinkedIn profile: aynurmammadzade (opens in a new tab)">linkedin.com/in/aynurmammadzade</a>
           </li>
         </ul>
       </div>

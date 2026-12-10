@@ -794,3 +794,20 @@ The full conversation, with every answer in full, is in [ai-chat-full.md](ai-cha
 - Checked in the browser, no console errors. No Git commands were run.
 
 **Files created or changed:** `js/data/projects-data.js`, `docs/ai-chat-log.md`, `docs/ai-chat-full.md`
+
+### 38. New LinkedIn profile URL
+
+**My question:**
+> Please update my LinkedIn profile URL across the entire project.
+>
+> Old URL: https://www.linkedin.com/in/aynur-mammadzade/
+> New URL: https://www.linkedin.com/in/aynurmammadzade/
+>
+> (Replace every occurrence, including SITE_CONFIG.linkedinUrl, the navbar icon, the footer contact row and its visible text, and README.md; list every file and line first; change nothing else; confirm no old URL remains and both links open in a new tab. Do NOT run any git commands.)
+
+**AI answer (summary):**
+- Searched the whole project first. The old URL was in `js/components.js` (line 13, `SITE_CONFIG.linkedinUrl`, which feeds both the navbar icon and the footer link; line 149, the footer's visible text and aria-label) and `README.md` (line 40). It also appears in older entries of both chat logs, which were left as they are because they record what was said at the time.
+- Replaced it in those three places. Design, labels, icons, `target="_blank"` and `rel="noopener"` are unchanged.
+- Checked all four pages in the browser: both LinkedIn links point to the new URL and open in a new tab, and no page contains the old URL. No Git commands were run.
+
+**Files created or changed:** `js/components.js`, `README.md`, `docs/ai-chat-log.md`, `docs/ai-chat-full.md`

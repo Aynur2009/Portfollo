@@ -37,7 +37,7 @@ The design mixes a soft rose color palette with ideas from my robotics and logic
   rose spotlight that follows the mouse. Course projects show their YouTube thumbnail with a
   round play button; the video plays right on the card (one at a time).
 - **Footer**: "Let's talk" with a copy button next to each email address, and a link to my
-  [LinkedIn profile](https://www.linkedin.com/in/aynur-mammadzade/). The navbar has GitHub and
+  [LinkedIn profile](https://www.linkedin.com/in/aynurmammadzade/). The navbar has GitHub and
   LinkedIn icons; both open in a new tab.
 
 ### Accessibility

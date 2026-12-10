@@ -2756,3 +2756,28 @@ Both fixes are done in `js/data/projects-data.js`:
 2. The second section now shows **"03.2 · PERSONAL"**, matching "03.1 · ADA UNIVERSITY".
 
 I checked both on the Projects page, with no console errors. No Git commands were run.
+
+## 40. Me  (2026-12-11)
+
+> Please update my LinkedIn profile URL across the entire project.
+>
+> Old URL: https://www.linkedin.com/in/aynur-mammadzade/
+> New URL: https://www.linkedin.com/in/aynurmammadzade/
+>
+> Requirements:
+> - Replace every occurrence of the old URL with the new one, including SITE_CONFIG.linkedinUrl in js/components.js, the navbar icon, the footer contact row (including its visible text) and README.md.
+> - Search the whole project first and list every file and line where the old URL appears before making changes.
+> - Do not change anything else: keep the design, labels, icons, target="_blank" and rel attributes exactly as they are.
+> - After the change, confirm that no reference to the old URL remains in the website files, and that both LinkedIn links (navbar and footer) point to the new URL and open in a new tab.
+>
+> Do NOT run any git commands. I will review, commit and push myself.
+
+### Claude
+
+Before changing anything, I searched the whole project. The old URL appeared in:
+- `js/components.js` line 13: `SITE_CONFIG.linkedinUrl`, which both the navbar icon and the footer link use as their `href`.
+- `js/components.js` line 149: the footer row's visible text and its aria-label.
+- `README.md` line 40: the LinkedIn profile link.
+- Older entries of `docs/ai-chat-log.md` and `docs/ai-chat-full.md`. I left these as they are because they are history: they quote your earlier message, which used the old URL.
+
+I replaced the URL in the three website and README places and changed nothing else. I checked all four pages in the browser: the navbar icon and the footer row both point to https://www.linkedin.com/in/aynurmammadzade/ with `target="_blank"` and `rel="noopener"`, and no page contains the old URL. No Git commands were run.
